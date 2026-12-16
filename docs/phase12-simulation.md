@@ -13,6 +13,16 @@ MPLBACKEND=Agg uv run --frozen --extra trial python benchmarks/fleet_figures.py 
 
 Use a fresh tracking directory. Omit `--tracking` for just the figure. Each MLflow run represents three paired scenario repeats, including their minimum and maximum goodput and attainment. The compressed archive contains every offer and outcome keyed by run and request. Times are milliseconds. Null deadline or withdrawal means no such limit. Worker indices are local simulation indices.
 
+## Check the replay
+
+The published run used an earlier version of [fleet_sim.py](../benchmarks/fleet_sim.py). Phase 13 added optional priority matching and a dispatch margin. Both are inactive in this Phase 12 configuration. The six CSV files and the compressed outcome digest match the original run. The simulator source digest in newly generated provenance differs. Keep the original provenance as the record of that run.
+
+```bash
+for table in results/2026-12-11-simulated-fleet/*.csv; do
+    cmp "$table" ".lab/fleet/tables/${table##*/}" || exit 1
+done
+```
+
 ## Where the numbers come from
 
 - [Phase 4](../results/2026-12-09-l4-scheduling/report.md) supplies isolated cold and warm time to first token by prompt and hit length. One active stream uses the remaining isolated time divided by output length minus one. With two through eight active streams, the [portable anchors](../experiments/fleet-anchors.json) use native FCFS token delivery times. At each full single-token interval, the lowest-index stream active across the interval supplies the clock. Group by repeat, active count and 8,192-token bins of aggregate live context. Preserve groups of at least 20 intervals. Use groups of at least 100 for decode interpolation to reduce contamination by prefill bursts. Median repeat values define each fitted point. Clamp outside the measured range. Client delivery can include scheduling and transport noise.

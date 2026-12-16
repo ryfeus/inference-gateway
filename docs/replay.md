@@ -6,7 +6,7 @@ The raw SSE events retain token IDs when supplied. Client gaps between single-to
 
 [Gateway feature contract](../plans/gateway-contract.md)
 
-### Phase 8.5 decision context replay
+## Phase 8.5 decision context replay
 
 [Phase 8.5 results and Qwen3 prefix-cache comparison](../results/2026-12-11-l4-decision-context/report.md)
 
@@ -31,7 +31,7 @@ Pass `--phase7-control .lab/<historical-split-run>/out/qwen` to also check all 1
 
 Each session starts with an empty application cache. The first decision is offered at session start and the second immediately after its predecessor returns. Registry cleanup counts toward measured session elapsed time. Model startup and instrumentation between sessions are outside the timed interval. Relative arrivals represent causal ordering in constructed traces. The experiment measures one client and imposes no competing background load.
 
-### Phase 9A generative decision replay
+## Phase 9A generative decision replay
 
 [Measured outcomes, historical controls and teardown](../results/2026-12-11-l4-generative-decisions/report.md)
 
@@ -59,7 +59,7 @@ uv run --frozen --extra trial python benchmarks/generative_decision_figures.py \
 
 The reducer also writes per-question ticket choices and probability drift against each model’s own fresh single-question reference. The registration crossover table charges one client-observed registration to the first query and accumulates the measured serial request times. A sustained crossover is the first question at which cumulative time is lower and stays lower through the last observed question.
 
-### Phase 9B candidate reuse
+## Phase 9B candidate reuse
 
 [Phase 9B results and paired catalog controls](../results/2026-12-11-l4-candidate-reuse/report.md)
 
@@ -73,7 +73,7 @@ uv run --frozen --extra trial python benchmarks/candidate_figures.py .lab/phase9
 
 The reducer checks every offered session, candidate order, hit count, cached vector byte count and held-out payload digest against the published Phase 9A reference.
 
-### Phase 9C realistic agent trace replay
+## Phase 9C realistic agent trace replay
 
 The [measurements and crossover analysis](../results/2026-12-11-l4-trace-replay/report.md) cover eight decision paths on one NVIDIA L4. The [versioned fixture](../experiments/agent-replay-v1.json) contains constructed handoffs and artifact-verification sessions. Use the [contract](../plans/phase9c-trace-replay.md) for deadlines, cache lifetime and cancellation semantics. Each backend runs a development replay before the held-out serial and four-agent arrival profiles. The cold cohort starts with an empty application cache. The warm cohort immediately repeats those offers. Both include client waiting and drain already dispatched calls.
 
@@ -90,7 +90,7 @@ uv run --frozen --extra trial python benchmarks/trace_figures.py \
 
 The reducer reconstructs the offered case set, visible evidence, catalog and input hashes from the fixture. It checks responses against the native candidate catalog and includes every offer in attainment. The crossover table compares elapsed time since the same trace’s root arrival at two, four and six offered decisions. Use the [live run procedure](live.md) for provisioning, archive verification and teardown.
 
-### Phase 8.6 decision scheduling and overload
+## Phase 8.6 decision scheduling and overload
 
 [Live measurements, policy tradeoffs and teardown](../results/2026-12-11-l4-decision-scheduling/report.md) · [State API and scheduling flags](../docs/phase8-state-reuse.md#phase-86-scheduling-extensions)
 
@@ -107,7 +107,7 @@ uv run --frozen --extra trial python benchmarks/dispatch_figures.py \
 
 Each policy sees the same held-out handoff and verification offers in two passes. The replay preloads the two or twelve trace states and independently offers seven cold registrations per ramp. Fixed stage offsets allow later arrivals even while an earlier request is queued. The [workload definition](../benchmarks/dispatch_cases.py) pins the rates and service classes. Every decision stays in its class denominator, including rejected and withdrawn requests.
 
-### Phase 11 unified inference gateway
+## Phase 11 unified inference gateway
 
 [Results and archive verification](../results/2026-12-11-l4-unified-gateway/report.md) · [API, trust boundary and admission settings](../docs/phase11-gateway.md) · [Contract](../plans/gateway-contract.md)
 
@@ -121,7 +121,7 @@ uv run --frozen --extra trial python benchmarks/gateway_figures.py \
 
 The paired comparison uses 48 held-out decisions per pass in waves of 1, 4 and 24. Tables retain every offer in the delivery denominator. Only matched completions enter latency and probability deltas. The [historical archive note](../results/2026-12-11-l4-unified-gateway/report.md#archive-integrity) explains the separate final log checksum for the December 11 run.
 
-### Phase 2B sustained cache pressure and storage tiers
+## Phase 2B sustained cache pressure and storage tiers
 
 [Measured results](../results/2026-12-11-l4-cache-pressure/report.md) · [Procedure, workload and historical retry](../docs/phase2b-cache-pressure.md) · [Experiment contract](../plans/phase2b-cache-pressure.md)
 
@@ -133,19 +133,19 @@ uv run --frozen --extra trial python benchmarks/pressure_figures.py \
   .lab/phase2b-tables --tracking .lab/phase2b-tracking
 ```
 
-### Phase 10 focused SGLang comparison
+## Phase 10 focused SGLang comparison
 
 [Measured results](../results/2026-12-11-l4-sglang/report.md) · [Matched controls and replay](../docs/phase10-sglang.md) · [Experiment contract](../plans/phase10-sglang.md)
 
 Run `make live-phase10` on a single authorized lab worker. SGLang runs six configurations sequentially. The comparison uses the existing vLLM archives for cache pressure, prefill contention and scheduling. The [reproduction guide](../docs/phase10-sglang.md#restoring-measurements) lists the four verified control directories needed for offline analysis. The normal test suite needs neither the archives nor a GPU.
 
-### Phase 12 calibrated fleet simulation
+## Phase 12 calibrated fleet simulation
 
 [Simulated policy comparisons and holdouts](../results/2026-12-11-simulated-fleet/report.md) · [CPU replay and assumptions](../docs/phase12-simulation.md) · [Validation contract](../plans/phase12-fleet.md)
 
 Run `uv run --frozen python benchmarks/fleet_report.py .lab/fleet/tables --archive .lab/fleet/outcomes.jsonl.gz` from the repository root. All calibration inputs are local. Phase 12 launches zero workers. It models shared GPU time, cache pressure, decision queues and transfers across virtual workers. Decision p95 missed its held-out error target.
 
-### Phase 13 decision latency
+## Phase 13 decision latency
 
 [Why the simulator missed p95](../results/2026-12-11-l4-decision-tail/report.md) · [Reproduction guide](../docs/phase13-decision-tail.md) · [Experiment contract](../plans/phase13-decision-tail.md)
 

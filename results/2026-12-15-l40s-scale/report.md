@@ -100,6 +100,6 @@ The scaled cap saved **35.9% per timely answer** versus uncapped. The original c
 
 The [December 15 preflight](../../plans/phase26-scale.md#december-15-preflight) found the instance type offered in four Oregon zones. The December 14 Linux on-demand rate was $2.24208/hour. The four-hour plan allowed $9.09 for the instance, encrypted 220 GiB gp3 volume and public IPv4 address. The [disk and address rates](../2026-12-14-l4-validation/provenance.json) were $0.08/GiB-month over 720 hours and $0.005/hour.
 
-From the Terraform clock at 21:03:29 UTC until independent verification at 23:04:15 UTC, 2 h 00 min 46 s elapsed. Pricing every component through that final check gives a conservative **$4.58** estimate, rounded up. This excludes private archive charges. Bedrock spend was zero.
+From the Terraform clock at 21:03:29 UTC until independent verification at 23:04:15 UTC, 2 h 00 min 46 s elapsed. Pricing every component through that final check gives a conservative **$4.58** estimate, rounded up. This excludes private archive charges.
 
 After the archive check, Terraform removed the worker, termination schedule, temporary IAM policy and clock. The first follow-up still saw a residual resource. A second check [confirmed termination and zero remaining volumes, schedules, policies or trial state entries](provenance.json). The private archive remains available for replay.

@@ -6,10 +6,13 @@ umask 077
 export AWS_PROFILE="${AWS_PROFILE:-default}" AWS_SDK_LOAD_CONFIG=1
 export AWS_REGION="${AWS_REGION:-us-west-2}"
 [[ "$AWS_REGION" == us-west-2 ]] || { echo "Use us-west-2 for this kit" >&2; exit 1; }
-account=$(aws sts get-caller-identity --query Account --output text)
+account=$(aws sts get-caller-identity --profile "$AWS_PROFILE" --query Account --output text)
 expected=${LAB_ACCOUNT_ID:-$(aws configure get sso_account_id --profile "$AWS_PROFILE")}
 [[ -n "$expected" && "$account" == "$expected" ]] || { echo "Unexpected AWS account" >&2; exit 1; }
-eval "$(aws configure export-credentials --profile "$AWS_PROFILE" --format env)"
+credentials=$(aws configure export-credentials --profile "$AWS_PROFILE" --format env)
+[[ -n "$credentials" ]] || { echo "No profile credentials" >&2; exit 1; }
+eval "$credentials"
+unset credentials
 export TF_VAR_account="$account" TF_VAR_region="$AWS_REGION" TF_DATA_DIR="$PWD/.lab/terraform"
 mkdir -p "$TF_DATA_DIR"
 tf=(terraform -chdir=infra/app)
@@ -103,7 +106,7 @@ case "${1:-}" in
     bucket=$("${tf[@]}" output -raw artifact_bucket)
     pair=$("${tf[@]}" output -json pair)
     unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION
-    printf '%s' "$pair" | python3 scripts/run_pair.py "${options[@]}" "$bucket" "${@:2}" ;;
+    printf '%s' "$pair" | python3 scripts/run_pair.py ${options[@]+"${options[@]}"} "$bucket" "${@:2}" ;;
   plan) "${tf[@]}" plan -var=create_host=true ;;
   provision)
     if "${tf[@]}" output -json | jq -e '.pair.value' >/dev/null; then

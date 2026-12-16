@@ -15,7 +15,7 @@ LESSONS = sorted(Path("labs").glob("[0-9][0-9]-*.md"))
 def test_course():
     assert [p.name[:2] for p in LESSONS] == [f"{i:02}" for i in range(1, 11)]
     course = "\n".join(p.read_text() for p in LESSONS)
-    assert all(f"({p.name})" in Path("README.md").read_text().replace("labs/", "") for p in LESSONS)
+    assert all(f"({p})" in Path("README.md").read_text() for p in LESSONS)
     reports = set(Path("results").glob("*/report.md"))
     assert len(reports) == 39
     assert all(f"(../{p})" in course for p in reports)
@@ -64,3 +64,37 @@ def test_default_source_excludes_unlisted_files(tmp_path, monkeypatch):
         assert {"scripts/trial.sh", "serving/models.env", "benchmarks/trial.py"} <= members
         assert members <= allowed
         assert all(m.isfile() for m in tf.getmembers())
+
+
+def test_state_backend_and_account_guard(tmp_path):
+    # Put fake CLIs first and run a copy of the wrapper in a disposable root.
+    wrapper = tmp_path / "scripts/lab"
+    wrapper.parent.mkdir()
+    wrapper.write_bytes(Path("scripts/lab").read_bytes())
+    wrapper.chmod(0o755)
+    env = dict(
+        PATH=f"{tmp_path}:/usr/bin:/bin",
+        LAB_STATE_BUCKET="fixture-state",
+        AWS_PROFILE="reader",
+        LAB_ACCOUNT_ID="different",
+    )
+    aws = tmp_path / "aws"
+    aws.write_text("""#!/bin/sh
+case "$1 $2" in
+  "sts get-caller-identity") echo fixture ;;
+  "configure export-credentials") echo 'export MOCK_AUTH=1' ;;
+  *) exit 2 ;;
+esac
+""")
+    tf = tmp_path / "terraform"
+    tf.write_text('#!/bin/sh\ntest "$MOCK_AUTH" = 1 || exit 2\necho "$@" >> calls\n')
+    for exe in (aws, tf):
+        exe.chmod(0o755)
+    commands = tmp_path / "calls"
+    assert subprocess.run([wrapper, "plan-storage"], env=env).returncode != 0
+    assert not commands.exists()
+    env["LAB_ACCOUNT_ID"] = "fixture"
+    subprocess.run([wrapper, "plan-storage"], env=env, check=True)
+    init, plan = commands.read_text().splitlines()
+    assert "-backend-config=bucket=fixture-state" in init
+    assert "plan -var=create_host=false" in plan
