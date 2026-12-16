@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "candidate": "selective",
+  "seeds": [
+    18401, 18402, 18403, 18404, 18405, 18406, 18407, 18408, 18409, 18410,
+    18411, 18412, 18413, 18414, 18415, 18416, 18417, 18418, 18419, 18420,
+    18421, 18422, 18423, 18424, 18425, 18426, 18427, 18428, 18429, 18430,
+    18431, 18432, 18433, 18434, 18435, 18436, 18437, 18438, 18439, 18440
+  ],
+  "controls": ["recurring", "shift_6h", "unpredictable", "temporary"],
+  "primary": {
+    "interactive_one": {"start": 4, "end": 20, "delta": [1, 0, 0, 0]},
+    "urgent_one": {"start": 4, "end": 20, "delta": [0, 0, 1, 0]},
+    "interactive_down": {"start": 28, "end": 44, "delta": [-1, 0, 0, 0]},
+    "interactive_two": {"start": 4, "end": 20, "delta": [2, 0, 0, 0]},
+    "both_one": {"start": 4, "end": 20, "delta": [1, 0, 1, 0]},
+    "mix": {"start": 4, "end": 20, "delta": [1, -1, 0, 0]}
+  },
+  "sensitivity": {
+    "boundary": {"start": 4, "end": 20, "delta": [2, 0, 1, 0]},
+    "one_1h": {"start": 60, "end": 64, "delta": [1, 0, 0, 0]},
+    "one_4h": {"start": 60, "end": 76, "delta": [1, 0, 0, 0]},
+    "one_8h": {"start": 60, "end": 92, "delta": [1, 0, 0, 0]},
+    "two_1h": {"start": 60, "end": 64, "delta": [2, 0, 0, 0]},
+    "two_4h": {"start": 60, "end": 76, "delta": [2, 0, 0, 0]},
+    "two_8h": {"start": 60, "end": 92, "delta": [2, 0, 0, 0]}
+  },
+  "min_coverage_pct": 75
+}

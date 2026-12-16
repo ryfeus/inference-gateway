@@ -1,0 +1,59 @@
+{
+  "date_pacific": "2026-12-10",
+  "region": "us-west-2",
+  "instance_type": "g6.2xlarge",
+  "instances": 1,
+  "gpu": "NVIDIA L4",
+  "gpu_total_mib": 23034,
+  "driver": "620.70.10",
+  "decider": {
+    "model": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+    "revision": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+    "packages": {
+      "torch": "2.15.0",
+      "transformers": "5.27.0",
+      "strands-decider": "0.4.0"
+    },
+    "backend": "transformers",
+    "dtype": "bfloat16",
+    "max_concurrency": 1,
+    "queue_timeout_s": 300
+  },
+  "qwen": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "image": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "vllm": "0.35.0",
+    "dtype": "bfloat16",
+    "max_num_seqs": 16,
+    "max_batched_tokens": 2048,
+    "prefix_caching": false,
+    "max_model_length": 32768,
+    "kv_capacity_tokens": 76800
+  },
+  "primary_archive": {
+    "files": 539,
+    "bytes": 20693852,
+    "manifest_sha256": "aea3c6a7c102e19e892545c33af7cd08d5ff681f0a8b5528b1638d67274b0bd1",
+    "source_sha256": "e94242ce81947b207f71277e79b6840e5512881b9f1a163536c4a433d149e908"
+  },
+  "representation_archive": {
+    "files": 23,
+    "bytes": 193098,
+    "manifest_sha256": "d00f7fa72593af51544efa90222558949a291da9bb711a512b267d3575658bed",
+    "source_sha256": "b9df13e43087563ef04e2c5dafdfec3c09c871d8d59fc92b2d7200f19dba147a"
+  },
+  "mlflow_finished_runs": [
+    "decider",
+    "qwen"
+  ],
+  "resource_verification": {
+    "started_pacific": "2026-12-10T13:31:21-08:00",
+    "teardown_verified_pacific": "2026-12-10T16:30:34-08:00",
+    "elapsed_seconds_to_verification": 10753,
+    "instance_state": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_schedule_removed": true,
+    "on_demand_compute_usd_per_hour": 0.9776
+  }
+}

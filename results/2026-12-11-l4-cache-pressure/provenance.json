@@ -1,0 +1,196 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_total": "23034 MiB",
+  "runtime_source_commit": "3afda128c16631911bc632eb920a3abd5234f908",
+  "workload_sha256": "fcda7a6af2f9f8eafb5588597abddfbca6ad28a7b0aa34f17abd79e034c7408f",
+  "original_hashes_sha256": "aa7bd6f49b2f987bee51574dcc0c4a84c737d9a2d5f5e192f624c9984b45243e",
+  "models": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "CACHE_IMAGE": "lmcache/vllm-openai@sha256:f9ee2d9fcd06091acaa6aad738b3ac467502979cee773a41b25332f4a7860324",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "current_versions": "0.35.0 2.14.0+cu132 5.25.1 13.2",
+    "prior_versions": "0.34.0 2.14.0+cu130 5.22.2 13.0"
+  },
+  "private_archives": [
+    {
+      "arm": "pressure",
+      "exit_code": 1,
+      "commit": "3afda128c16631911bc632eb920a3abd5234f908",
+      "source_sha256": "f94223f94351bd797089f42de7ddf72f9fb1bf7150f1d7e28b336fc281beca01",
+      "manifest_sha256": "485d0b0e1f1bfd1ca9c3c3d845012f1f52729592251ab083babc24345b26658e",
+      "files": 39,
+      "bytes": 6655784
+    },
+    {
+      "arm": "old-off",
+      "exit_code": 0,
+      "commit": "c36af80d99d7ad8784992f473c5542c0e558d3a5",
+      "source_sha256": "e320ddde798fc9c77a0da5418790864fbfeef5ed7d1fc946320f8569ace07805",
+      "manifest_sha256": "f97647b6e997e4e43ddc1b64e1b6b0779ba407aa3700dd9a15200fc87e4d027a",
+      "files": 15,
+      "bytes": 1588711
+    }
+  ],
+  "engines": {
+    "pressure": {
+      "gpu_samples": 1489,
+      "peak_gpu_used_mib": 19480
+    },
+    "old-off": {
+      "gpu_samples": 309,
+      "peak_gpu_used_mib": 19088
+    },
+    "vllm": {
+      "bf16": {
+        "version": "0.35.0",
+        "connector": null,
+        "max_len": 8448,
+        "max_sequences": 16,
+        "token_budget": 2048,
+        "kv_dtype": "auto",
+        "prefix_caching": true,
+        "slots": 18432
+      },
+      "off": {
+        "version": "0.35.0",
+        "connector": null,
+        "max_len": 8448,
+        "max_sequences": 16,
+        "token_budget": 2048,
+        "kv_dtype": "auto",
+        "prefix_caching": false,
+        "slots": 18432
+      },
+      "fp8": {
+        "version": "0.35.0",
+        "connector": null,
+        "max_len": 8448,
+        "max_sequences": 16,
+        "token_budget": 2048,
+        "kv_dtype": "fp8",
+        "prefix_caching": true,
+        "slots": 36864
+      },
+      "old-native": {
+        "version": "0.34.0",
+        "connector": null,
+        "max_len": 33792,
+        "max_sequences": 256,
+        "token_budget": 2048,
+        "kv_dtype": "auto",
+        "prefix_caching": true,
+        "slots": 75264
+      },
+      "old-off": {
+        "version": "0.34.0",
+        "connector": null,
+        "max_len": 33792,
+        "max_sequences": 256,
+        "token_budget": 2048,
+        "kv_dtype": "auto",
+        "prefix_caching": false,
+        "slots": 75264
+      },
+      "lmcache": {
+        "version": "0.34.0",
+        "connector": "LMCache 0.5.9",
+        "max_len": 33792,
+        "max_sequences": 256,
+        "token_budget": 2048,
+        "kv_dtype": "auto",
+        "prefix_caching": true,
+        "slots": 75264
+      }
+    }
+  },
+  "lifecycle": {
+    "launch_utc": "2026-12-12T00:01:23+00:00",
+    "termination_requested_utc": "2026-12-12T00:40:59+00:00",
+    "teardown_verified_utc": "2026-12-12T00:47:51+00:00",
+    "seconds_to_termination_request": 2376.0,
+    "seconds_to_verification": 2788.0,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.645216,
+    "upper_through_verification_usd": 0.7570968888888889,
+    "excludes": "EBS, IPv4 and retained S3 storage"
+  },
+  "workload": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "kv_bytes": 2717908992,
+    "lengths": [
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "prefix": 1024,
+    "working_sets": [
+      4,
+      16,
+      24,
+      40,
+      4
+    ],
+    "sweeps": 3,
+    "deadline_ms": 150,
+    "tier_repeats": 3,
+    "historical": [
+      [
+        4096,
+        0
+      ],
+      [
+        8192,
+        1
+      ],
+      [
+        8192,
+        2
+      ],
+      [
+        32768,
+        1
+      ]
+    ],
+    "historical_replay": "20261209T204720Z-f2e16601"
+  },
+  "pressure_offers": 1080,
+  "storage_predictions": 91,
+  "restart_predictions": 7,
+  "historical_offers": 48,
+  "shape_offers": 252,
+  "connector_probes": 135,
+  "incomplete_iteration_logs": [
+    "off/1-mixed",
+    "bf16/1-mixed",
+    "fp8/1-mixed"
+  ],
+  "storage": "instance-store direct IO",
+  "mlflow_windows": 15,
+  "recovery": {
+    "failure": "The non-root user could not create the initial old-off settings file. No requests were measured on that arm before the failure.",
+    "scoped_fix": "Pre-created per-arm files owned by the container user on the same worker. Repeated only old-off in a fresh invocation.",
+    "source_change": "Only scripts/phase2b-trial.sh changed between the archived runtime commits.",
+    "config_verified": [
+      "tokenizer SHA-256",
+      "model configuration",
+      "historical runtime versions"
+    ]
+  }
+}

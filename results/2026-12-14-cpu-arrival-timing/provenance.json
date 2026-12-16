@@ -1,0 +1,51 @@
+{
+  "environment": "local fixed responders",
+  "paid_workers": 0,
+  "seeds": [
+    2111,
+    2112,
+    2113
+  ],
+  "runtime": {
+    "uvicorn": "0.56.0",
+    "fastapi": "0.166.0",
+    "httpx": "0.28.1",
+    "starlette": "1.10.0",
+    "anyio": "4.16.0",
+    "system": "Darwin",
+    "python": "3.12.1"
+  },
+  "blocks_per_repeat": 48,
+  "spans_ms": [
+    0,
+    25,
+    100
+  ],
+  "waves": 864,
+  "pairs": 10368,
+  "decision": {
+    "pooled_half": true,
+    "repeats_half": 3,
+    "all_timely": true,
+    "passed": true
+  },
+  "inputs": {
+    "results/2026-12-14-l4-gateway-overhead/provenance.json": "a70cae6521831b025fa0aef50c93be8ddac4c8247c5818cff6fbdf3694806e4b",
+    "plans/phase21-arrival-timing.md": "32eeec4edebf5a188a3e471c678ee7ea9f4a18b3d488349fad3d110dce097483",
+    "benchmarks/arrival_trial.py": "873c54c0f607ad8aff77b02f127f8a59c3e3414d06446a052da3e4486143e223",
+    "benchmarks/arrival_report.py": "fc42e0130c581ccc7e6f12ac688b4e56c0c38bb69e51eb82d05ca46e3d7d485c",
+    "benchmarks/arrival_figure.py": "dca3aaeb61afc028e8dfa410d933e5f3d0ff51a22ae9061624ebdda4eb8fe321"
+  },
+  "capture": {
+    "runtime.json": "5bc03df8babc5f128864bca74d53b0dadad1166641426877f9f75b7b8032df2d",
+    "waves-0.jsonl.gz": "5c7add9753a93b5f92ca4bde40081f1088b7a9c00c991ea07b762377008d3f82",
+    "waves-1.jsonl.gz": "f7bc463caa7631a75ce6669728612062dd913bac46dc132f6326b9063e209f83",
+    "waves-2.jsonl.gz": "ecb08f674a8c620869293f53eb28a02493ea7cc31ac0eb57360eb3b1d70879b0"
+  },
+  "tables": {
+    "waves.csv": "8093f633abbd8b3d5619fab3cfaf364f28d4793f09b7a2229a8277d6354a854b",
+    "pairs.csv": "dda67d15d289ce778ea6cf852f11724227dac5cf5eec57b000367478017ccfcc",
+    "delivery.csv": "b1a07297148af21654b4eac793b83fdc18cd0c60990aa8294da7a2eb9d880eaa",
+    "added.csv": "d7bf206558dae0a24819eb2222776af3ca3e5ef02e8c90a1c0adc2c097baf9e1"
+  }
+}

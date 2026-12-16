@@ -1,0 +1,88 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_total": "23034 MiB",
+  "runtime_source_commit": "2fd91bb06c9599c78d5275d2afa08fe5b362f2b3",
+  "fixture_version": "agent-replay-v1",
+  "fixture_sha256": "571c1b846f3c5c6a480ebe1b4978e3719c76e103638732e7f36d4680446b5058",
+  "models": {
+    "DEC_MODEL": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+    "DEC_REV": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+    "requirements_sha256": "50da04daaeb76da7e4a4954eeb0ff9532213805ae622ba263efc90f1a0eec4d1",
+    "dockerfile_sha256": "197711fe1bae1c207d6639caf7b396b61c36c7aba57f900c6ce3c7689b7d2042"
+  },
+  "private_archives": [
+    {
+      "arm": "decider",
+      "source_sha256": "70dfb24e7c4727f42690c18eaba5e3e4fabc196e1f1150759217e3e785d074fa",
+      "manifest_sha256": "4d71acd1ed257cd0f2d3531e20e277b3889c00f5f730111181073ece90f95d82",
+      "files": 7,
+      "bytes": 3041414
+    }
+  ],
+  "engines": {
+    "decider": {
+      "gpu_samples": 337,
+      "peak_gpu_used_mib": 13570,
+      "backend_namespace": "09b8bc1f973bc809516c1137d448af0dd9c206552b152b02972b1ae9fc477565",
+      "calibration": {
+        "experiment": "costs",
+        "query_ms": 49.63691950001703,
+        "encode_ms_per_k": 133.67520677498555,
+        "restore_ms_per_mib": 0.1401042493046987
+      },
+      "peak_allocated_bytes": 11987346944,
+      "ooms": 0
+    }
+  },
+  "lifecycle": {
+    "launch_utc": "2026-12-11T22:37:12+00:00",
+    "termination_requested_utc": "2026-12-11T22:51:08+00:00",
+    "teardown_verified_utc": "2026-12-11T22:58:04+00:00",
+    "seconds_to_termination_request": 836.0,
+    "seconds_to_verification": 1252.0,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.22702044444444444,
+    "upper_through_verification_usd": 0.3399875555555556,
+    "excludes": "EBS, IPv4 and retained S3 storage"
+  },
+  "offers": {
+    "labeled_decisions": 1920,
+    "cold_registrations": 140,
+    "unique_heldout": 48
+  },
+  "source_type": "constructed",
+  "repeats": 2,
+  "controls": {
+    "blocking_sizes": [
+      1024,
+      4096,
+      8192,
+      16384
+    ],
+    "budget_mib": [
+      48,
+      128,
+      256
+    ],
+    "batch_windows_ms": [
+      0,
+      1,
+      4,
+      8,
+      "adaptive"
+    ],
+    "max_queue": 12,
+    "work_ms": 650,
+    "urgent_reserve": 3
+  }
+}

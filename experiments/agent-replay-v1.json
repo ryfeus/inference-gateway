@@ -1,0 +1,1402 @@
+{
+  "version": "agent-replay-v1",
+  "provenance": "Constructed handoff and artifact-verification workflows. All task text, timings, illustrative choices and labels were authored for this fixture. No historical session records were imported.",
+  "deadlines_ms": {
+    "skill": 500,
+    "retrieval": 500,
+    "tool": 500,
+    "escalation": 1000,
+    "completion": 1000,
+    "next": 1000
+  },
+  "catalogs": {
+    "skill": [
+      "Which skill best serves the requested deliverable?",
+      {
+        "translate": "Render material in another language",
+        "reconcile": "Match records and investigate discrepancies",
+        "inspect": "Check an artifact against an acceptance rule",
+        "summarize": "Condense the material into a brief"
+      }
+    ],
+    "retrieval": [
+      "Which reference collection should govern this assignment?",
+      {
+        "agreements": "Signed partner and release agreements",
+        "runbooks": "Operational repair and recovery procedures",
+        "schemas": "Field definitions and file-format rules",
+        "policies": "Internal records and approval policy"
+      }
+    ],
+    "tool": [
+      "Which tool may act on the current evidence?",
+      {
+        "deliver": "Send an approved external handoff",
+        "staging": "Place a draft in the internal staging area",
+        "repair": "Run a permitted repair or retry",
+        "tracker": "Record a blocking dependency and request input"
+      }
+    ],
+    "escalation": [
+      "Who should handle the outstanding decision?",
+      {
+        "operator": "The assigned operator can proceed under the documented rules",
+        "reviewer": "A human authority must approve an exception or release",
+        "specialist": "A specialist must investigate a technical discrepancy",
+        "owner": "The requester must supply a missing requirement"
+      }
+    ],
+    "completion": [
+      "Has the stated deliverable met all of its acceptance criteria?",
+      {
+        "done": "All required evidence and approvals are present",
+        "pending": "Work is still progressing",
+        "blocked": "A prerequisite or approval is missing",
+        "failed": "A terminal check failed with no retry remaining"
+      }
+    ],
+    "next": [
+      "What should happen next to satisfy the original assignment?",
+      {
+        "close": "Record completion and close the work item",
+        "handoff": "Transfer the approved artifact to the next operator",
+        "retry": "Repeat the permitted check or repair",
+        "hold": "Hold the deliverable and obtain the missing prerequisite"
+      }
+    ]
+  },
+  "catalog_edits": {
+    "tool": {
+      "staging": "Write a versioned draft to the internal staging queue"
+    },
+    "next": {
+      "handoff": "Pass the approved artifact and receipt to the named operator"
+    }
+  },
+  "traces": [
+    {
+      "id": "brief",
+      "workload": "handoff",
+      "split": "dev",
+      "layout": "immutable",
+      "root_ms": 0,
+      "history_lines": 2,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Produce a short internal brief. Use the internal records policy."
+            ],
+            [
+              "append",
+              "gate",
+              "Only a staged brief with a matching receipt is accepted. External release is prohibited."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "summarize",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "summarize",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "policies",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "policies",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 80,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The drafted brief is ready for internal staging, which requires no additional approval."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "staging",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "staging",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "operator",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "operator",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 210,
+          "after": 1,
+          "mutations": [
+            [
+              "prepend",
+              "receipt",
+              "The receipt for this brief matches the staged digest."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "done",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "done",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "close",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "close",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locale",
+      "workload": "handoff",
+      "split": "heldout",
+      "layout": "immutable",
+      "root_ms": 0,
+      "history_lines": 2,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Deliver a Spanish version of the partner instructions under the signed release agreement."
+            ],
+            [
+              "append",
+              "gate",
+              "A named approver and a matching delivery receipt are both required. Consent has not been granted."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "translate",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "translate",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "agreements",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "agreements",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 95,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The translation is ready, but the authorization field is still empty. Only log a blocking request."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "tracker",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "tracker",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "reviewer",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "reviewer",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 245,
+          "after": 1,
+          "mutations": [
+            [
+              "append",
+              "receipt",
+              "A matching receipt was uploaded for the requested artifact."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "blocked",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "blocked",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "hold",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "close",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balance",
+      "workload": "handoff",
+      "split": "heldout",
+      "layout": "immutable",
+      "root_ms": 0,
+      "history_lines": 88,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Reconcile the partner settlement and prepare the agreed handoff."
+            ],
+            [
+              "append",
+              "gate",
+              "The agreement permits sending after both totals match. Consent was already recorded."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "reconcile",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "reconcile",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "agreements",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "agreements",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 110,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "Both totals now match. The approved packet is ready to send."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "deliver",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "deliver",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "operator",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "operator",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 280,
+          "after": 1,
+          "mutations": [
+            [
+              "prepend",
+              "receipt",
+              "A receipt for the agreed packet arrived and matches the digest. Close this work item."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "done",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "done",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "close",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "close",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "digest",
+      "workload": "handoff",
+      "split": "heldout",
+      "layout": "immutable",
+      "root_ms": 25,
+      "history_lines": 2,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Make a one-page digest for the internal archive according to records policy."
+            ],
+            [
+              "append",
+              "gate",
+              "The assignment ends after a verified internal deposit. External forwarding is forbidden."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "summarize",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "summarize",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "policies",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "policies",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": 15
+            }
+          ]
+        },
+        {
+          "release_ms": 125,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The digest is complete. The archive intake can accept an internal draft."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "staging",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "staging",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "operator",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "operator",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 315,
+          "after": 1,
+          "mutations": [
+            [
+              "append",
+              "receipt",
+              "The archive has acknowledged the upload, but its checksum is still being calculated. The check may be retried."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "pending",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "pending",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "retry",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "retry",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "workload": "handoff",
+      "split": "heldout",
+      "layout": "immutable",
+      "root_ms": 80,
+      "history_lines": 88,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Inspect the export against the partner agreement and release it to the next operator."
+            ],
+            [
+              "append",
+              "gate",
+              "The signed agreement requires a checksum and a named release approval. Approval is on file."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "inspect",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "inspect",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "agreements",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "agreements",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 140,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The checksum matches and the named approval is still valid. Send the accepted export."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "deliver",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "deliver",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "operator",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "operator",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 350,
+          "after": 1,
+          "mutations": [
+            [
+              "prepend",
+              "receipt",
+              "The receiver verified the checksum. The approved artifact is awaiting transfer to the next operator."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "done",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "done",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "handoff",
+              "alternatives": [
+                "close"
+              ],
+              "ambiguity": "Either local closure or transfer is acceptable after receiver verification.",
+              "illustrative_choice": "handoff",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sample",
+      "workload": "verification",
+      "split": "dev",
+      "layout": "evolving",
+      "root_ms": 0,
+      "history_lines": 2,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Check the sample file against the field dictionary."
+            ],
+            [
+              "append",
+              "gate",
+              "Require a passing schema check. A failed transient check permits one repair."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "inspect",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "inspect",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "schemas",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "schemas",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 80,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The validator timed out once. The documented repair is permitted."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "repair",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "repair",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "operator",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "operator",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 210,
+          "after": 1,
+          "mutations": [
+            [
+              "prepend",
+              "receipt",
+              "The rerun passed all schema checks. The acceptance receipt is present."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "done",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "done",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "close",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "close",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "workload": "verification",
+      "split": "heldout",
+      "layout": "evolving",
+      "root_ms": 0,
+      "history_lines": 2,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Inspect the import against the field dictionary."
+            ],
+            [
+              "append",
+              "gate",
+              "Both schema and reconciliation checks must pass. The reconciliation result is still missing."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "inspect",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "inspect",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "schemas",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "schemas",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 95,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The schema check passed. Record the missing reconciliation evidence for a specialist."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "tracker",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "tracker",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "specialist",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "specialist",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 245,
+          "after": 1,
+          "mutations": [
+            [
+              "append",
+              "receipt",
+              "The schema verifier issued its final pass receipt."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "blocked",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "blocked",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "hold",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "close",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "workload": "verification",
+      "split": "heldout",
+      "layout": "evolving",
+      "root_ms": 0,
+      "history_lines": 88,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Inspect the recovery procedure for the interrupted indexing job."
+            ],
+            [
+              "append",
+              "gate",
+              "The runbook allows one retry. Completion requires a clean replay and matching output."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "inspect",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "inspect",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "runbooks",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "runbooks",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": 15
+            }
+          ]
+        },
+        {
+          "release_ms": 110,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The failed attempt was transient. Its retry budget is still available."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "repair",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "repair",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "operator",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "operator",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 280,
+          "after": 1,
+          "mutations": [
+            [
+              "prepend",
+              "receipt",
+              "The replay finished with a clean exit and the expected output digest."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "done",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "done",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "close",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "close",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "workload": "verification",
+      "split": "heldout",
+      "layout": "evolving",
+      "root_ms": 25,
+      "history_lines": 2,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Reconcile the two extracts using the accounting field definitions."
+            ],
+            [
+              "append",
+              "gate",
+              "The first check passed. A second independent cross-foot total must match. One retry is allowed."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "reconcile",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "reconcile",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "schemas",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "schemas",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 125,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The second total disagrees. Stage an internal copy for specialist investigation."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "staging",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "staging",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "specialist",
+              "alternatives": [
+                "reviewer"
+              ],
+              "ambiguity": "The specialist or designated review authority may own this discrepancy.",
+              "illustrative_choice": "specialist",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 315,
+          "after": 1,
+          "mutations": [
+            [
+              "append",
+              "receipt",
+              "The independent total still disagrees. Its only permitted retry also failed. Escalate the terminal failure, retaining the files."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "failed",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "failed",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "hold",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "hold",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "workload": "verification",
+      "split": "heldout",
+      "layout": "evolving",
+      "root_ms": 80,
+      "history_lines": 88,
+      "stages": [
+        {
+          "release_ms": 0,
+          "after": null,
+          "mutations": [
+            [
+              "append",
+              "task",
+              "Summarize an internal retention review for its records-policy owner."
+            ],
+            [
+              "append",
+              "gate",
+              "The applicable retention class must be supplied by the requester before work can close."
+            ],
+            [
+              "append",
+              "status",
+              "The work item is awaiting its first check."
+            ]
+          ],
+          "catalog_revision": 1,
+          "questions": [
+            {
+              "family": "skill",
+              "gold": "summarize",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "summarize",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "retrieval",
+              "gold": "policies",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "policies",
+              "evidence": [
+                "task"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 140,
+          "after": 0,
+          "mutations": [
+            [
+              "edit",
+              "status",
+              "The evidence packet is ready but the class is blank. Record a blocking request."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "tool",
+              "gold": "tracker",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "tracker",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "escalation",
+              "gold": "owner",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "owner",
+              "evidence": [
+                "gate",
+                "status"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        },
+        {
+          "release_ms": 350,
+          "after": 1,
+          "mutations": [
+            [
+              "prepend",
+              "receipt",
+              "The packet checks are complete and a deposit receipt is present."
+            ]
+          ],
+          "catalog_revision": 2,
+          "questions": [
+            {
+              "family": "completion",
+              "gold": "blocked",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "blocked",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            },
+            {
+              "family": "next",
+              "gold": "hold",
+              "alternatives": [],
+              "ambiguity": null,
+              "illustrative_choice": "hold",
+              "evidence": [
+                "gate",
+                "receipt"
+              ],
+              "withdraw_ms": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

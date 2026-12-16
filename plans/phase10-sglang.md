@@ -1,0 +1,13 @@
+# Phase 10 · Focused SGLang comparison
+
+Use one approved Oregon L4 for the SGLang side of three experiments. Keep Qwen3-4B-Instruct-2507 at the revision in `serving/models.env`, BF16 weights and KV, greedy decoding, eager execution and a 64-token page. Match against the verified vLLM 0.35.0 archives. Run each SGLang configuration in its own process. Record actual resolved settings. A configured 2,048-token prefill chunk and vLLM's 2,048-token total scheduler budget have different semantics.
+
+1. Replay the full Phase 2B trace on RadixAttention and on write-through HiCache with an 8 GiB host tier. Give both 18,432 device slots. Report per-tier tokens, repeat misses, label accuracy and correct delivery by 150 ms per offer and per elapsed second. Compare with the archived cache-off and BF16 arms. Contrast natural host restores with the Phase 2B LMCache reset experiment separately.
+2. Replay the 2,048-token, eight-slot Phase 3 control with caching disabled. Test separate prefill and decode batches and explicit mixed batches. Keep all three quiet, burst-only and 24-token barrier repeats. Reuse the delivery-gap window and report incoming p95 time to first token and incumbent stalls together.
+3. Replay all three Phase 4 traces for native longest-prefix match and native priority. Enable mixed batches and eight slots. Use the original priorities with smaller numbers first and permit preemption on a strict priority difference. Measure service by class, hot and cold latency, missed first-token deadlines, waits over 30 seconds, output throughput and observed reuse. Flush before priming each repeat. Keep all offers, including misses.
+
+Use the SGLang native streaming API on loopback. Retain incremental token IDs, monotonic timings, final usage and metrics only in private evidence. Never treat synthetic random-token agreement as semantic quality. Reject incomplete or duplicated observations, mismatched inputs, missing tier attribution and incomplete streams. Preserve any failed invocation. A new invocation can rerun a failed arm on the same worker. Never silently retry a request in a timed group.
+
+Check CPU fixtures and error cases before launch. Verify release, image digest, device compatibility, archive manifests, effective settings and output lengths. The existing lab provisions and tears down the sole host with a 239-minute cutoff. The expected run is 40–90 minutes plus cleanup. No gateway or public serving changes.
+
+After the pressure replay, use the same three 4K Phase 2B connector records and suffixes. Insert five distinct 4K distractors before each final query to exceed device capacity on both SGLang paths. Check actual device and host hits before calling a result a restore.

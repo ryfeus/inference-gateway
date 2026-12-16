@@ -1,0 +1,8 @@
+{
+  "seed": 70717,
+  "state_tokens": [1024, 4096, 8192, 16384],
+  "questions": [1, 4, 8, 16],
+  "candidates": [2, 8, 32, 64],
+  "clients": [1, 4, 8, 16],
+  "control_repeats": 8
+}

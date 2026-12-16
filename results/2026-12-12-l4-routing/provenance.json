@@ -1,0 +1,89 @@
+{
+  "date_pacific": "2026-12-12",
+  "phase": 15,
+  "shared_lab": {
+    "instances": 2,
+    "instance_type": "g6.2xlarge",
+    "region": "us-west-2",
+    "same_availability_zone": true,
+    "gpu": "NVIDIA L4, 23034 MiB",
+    "driver": "620.70.10",
+    "approved_minutes": 360,
+    "lab_minutes": 240,
+    "latest_work_minutes": 207,
+    "launch_utc": "2026-12-12T22:48:46+00:00",
+    "independent_scheduled_cutoffs_utc": [
+      "2026-12-13T02:47:42Z",
+      "2026-12-13T02:47:42Z"
+    ],
+    "teardown_started_utc": "2026-12-13T00:17:05Z",
+    "teardown_finished_utc": "2026-12-13T00:24:02Z",
+    "verified_utc": "2026-12-13T00:24:14Z",
+    "terminated": 2,
+    "root_volumes_remaining": 0,
+    "pair_security_groups_remaining": 0,
+    "lab_schedules_remaining": 0,
+    "terraform_temporary_resources_remaining": 0,
+    "elapsed_to_final_check_seconds": 5728,
+    "historical_compute_estimate_usd": 3.11,
+    "cost_scope": "One shared pair across Phases 15 and 16. Count this estimate once. Uses the Phase 14 historical rate of $0.9776 per instance hour through the verification time. Excludes network, IP and storage. Billing was not queried."
+  },
+  "build": {
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "vllm": "0.35.0",
+    "cuda": "13.2",
+    "pytorch": "2.14.0+cu132",
+    "nixl": "1.5.2"
+  },
+  "private_archives": [
+    {
+      "source_sha256": "3a6dfed06ce1bc0d30f82185acb26d12e4740b05980dec99d3fec44fc986096c",
+      "source_restore_equal": true,
+      "source_files": {
+        "scripts/phase14-trial.sh": "c5782ea66562b2ce581b01d30d6e135eb39741a8d9aaa967406d2be5dfaa56ef",
+        "scripts/run_pair.py": "99a5b0d5555b37eface2bf2ca9454a7b39ffd7907866f58894f5f72c68aaa792",
+        "plans/phase15-routing.md": "5ae2281a29d73de12cdafce9813623947fd08d5beef5a52a26102fead3b04bc8",
+        "benchmarks/route_cases.py": "f3b1ade7ed0f1b232df72d164f647312fc7ce5710579135f0f1a3daf6af0615e",
+        "benchmarks/route_trial.py": "52341b0d05708a714cdb278d6c2de6eb5cde4dcda1d8bf33fe43b7427ba854c7"
+      },
+      "workers": {
+        "trial": {
+          "files": 195,
+          "manifest_sha256": "e084f2ab2b878dfed9a8abbd1a227a1b23bed2ee0140442b7fd5ca818007e59b",
+          "exit_code": 0
+        },
+        "peer": {
+          "files": 27,
+          "manifest_sha256": "9847631226ebfa0eb6b53a99e164d2becdb31b65dedfd3304e5572f3afbce399",
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "reduction_sha256": {
+    "route_report": "f8fad4a7cbcf32077cb3f127f5b90fa404384e5b5c49f162891d721d09ac0c14",
+    "route_figure": "87496c86277cbe85180d137eb410b2b25eb91f3f1b4e4098006cf4a707ec9e4d"
+  },
+  "tables_sha256": {
+    "cascade.png": "4a95870d748e54b910f136666f32c0f4ab24dc905fa6772e0cff0e42fb23b52b",
+    "feedback.csv": "0b6d1086099ad3c697669e38a9af87ffa44e7b3cab9bbb5ec35377a11f954b51",
+    "groups.csv": "da03466bbc1689a2f1558445f01791e0b7a3174b8c2e9d4afd15ef456a26d513",
+    "offers.csv.gz": "c4cf25d63aded462e4382922e206f2e30ab23fb82340cf93477a2154ef15e6d4",
+    "probes.csv": "99d258f6719b551adec3de82579c9c6b9b5941beffd8e821cde489afa6afdff6",
+    "schedules.csv": "901854217bdbd32298369687a5ef02ea47635a7fe70617edd29a23f5f1c9671e",
+    "sweeps.csv": "2ffd58e4ad9bb7850deff903a94a7c8664659639aeb0eb973a6ca98856fc29b8"
+  },
+  "audit": {
+    "ssm": [
+      "Success",
+      "Success"
+    ],
+    "launcher_exit": 2,
+    "launcher_note": "The locally edited shell wrapper reported a parsing error after collection. Both workers succeeded. Verified both manifests and all nine cells independently.",
+    "logged_iterations": 43906,
+    "unlogged_terminal_tokens": 576
+  }
+}

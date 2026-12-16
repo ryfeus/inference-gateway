@@ -1,0 +1,27 @@
+{
+  "phase": "18E",
+  "simulation": true,
+  "paid_workers": 0,
+  "inputs": {
+    "plans/phase18e-tier-errors.md": "1394e77a33282abe09aa7a1b3a6fdd67e19ce68b83d90d632c0c9f3731b82885",
+    "experiments/tier-errors.json": "1b7f3e8b69d79cc367b250c6eef69e3216ea1bfb11f07cbe54b7942887292c66",
+    "results/2026-12-12-simulated-persistent/provenance.json": "1d1e2de7e1902039a23779c7e83bc4754477238ab6980cdedd65ebef40a66676",
+    "benchmarks/tier_errors.py": "d73d63d18125adb9018e96406493a0b8fe2a07b057491408432c4f5c0c0cc1b7",
+    "benchmarks/tier_errors_report.py": "f27f808a2d8ab5c85004fb9215c8bf68705b1691df4950c539870a72ee350ac6"
+  },
+  "phase18_matched_intervals": 8640,
+  "prior_days_excluded": 1173,
+  "unique_demand_days": 916,
+  "unique_history_demand_pairs": 920,
+  "policy_days": 9200,
+  "service_orderings_per_day": 3,
+  "archive_sha256": "90727bf6ed44435704bf387cb64e9abde4d5992c4d76bc9871b1db733d1deb34",
+  "tables": {
+    "days.csv": "d7c177af946a9fadd0f1efd6e8381f438cf850d72acd19e5472c559e6710fdd6",
+    "tiers.csv": "ef330d695f6c64f4033d47891011c5d88e1a4cab26f040babe511fb5b492c3a1",
+    "events.csv": "7527b1751f388ed32730f97a4b8c02542f5cfb41aca14c55e830ad913805fbb3",
+    "alarms.csv": "4949a580239b25cabb17041724a6ffb42dfba075027ddaa3d0d425be5fdc14a4",
+    "summary.csv": "c3899da48c78947ea9ad42807abf504a3e0f4c8f8b0e377060d416e626b3ac58",
+    "verdicts.csv": "69a143dc9935d954671036dc9b455a5d506b8a471432fafa7eecd03991c145b8"
+  }
+}

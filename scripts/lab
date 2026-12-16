@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 077
+: "${LAB_STATE_BUCKET:?Set LAB_STATE_BUCKET to your own Terraform state bucket in us-west-2}"
+export AWS_PROFILE="${AWS_PROFILE:-default}" AWS_SDK_LOAD_CONFIG=1
+export AWS_REGION="${AWS_REGION:-us-west-2}"
+[[ "$AWS_REGION" == us-west-2 ]] || { echo "Use us-west-2 for this kit" >&2; exit 1; }
+account=$(aws sts get-caller-identity --query Account --output text)
+expected=${LAB_ACCOUNT_ID:-$(aws configure get sso_account_id --profile "$AWS_PROFILE")}
+[[ -n "$expected" && "$account" == "$expected" ]] || { echo "Unexpected AWS account" >&2; exit 1; }
+eval "$(aws configure export-credentials --profile "$AWS_PROFILE" --format env)"
+export TF_VAR_account="$account" TF_VAR_region="$AWS_REGION" TF_DATA_DIR="$PWD/.lab/terraform"
+mkdir -p "$TF_DATA_DIR"
+tf=(terraform -chdir=infra/app)
+"${tf[@]}" init -input=false -lockfile=readonly \
+    -backend-config="bucket=$LAB_STATE_BUCKET" \
+    -backend-config="region=us-west-2" >&2
+host_id() { if [[ -n "${LAB_INSTANCE_ID:-}" ]]; then echo "$LAB_INSTANCE_ID"; else "${tf[@]}" output -raw instance_id; fi; }
+case "${1:-}" in
+  plan-scale|provision-scale)
+    saved="$PWD/.lab/26/scale.tfplan"
+    umask 077
+    mkdir -p "$PWD/.lab/26"
+    if "${tf[@]}" output -json | jq -e '.instance_id.value or .pair.value' >/dev/null; then
+      echo 'An existing worker is active.' >&2; exit 1
+    fi
+    if [[ "$1" == plan-scale ]]; then
+      "${tf[@]}" plan -input=false -out="$saved" -var=create_host=true -var=scale_trial=true -var=availability_zone=
+    fi
+    "${tf[@]}" show -json "$saved" | python3 scripts/phase26_plan.py
+    if [[ "$1" == provision-scale ]]; then "${tf[@]}" apply -input=false "$saved"; fi ;;
+  live-phase26)
+    instance=$(host_id)
+    bucket=$("${tf[@]}" output -raw artifact_bucket)
+    start=$("${tf[@]}" output -raw scale_start)
+    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION
+    python3 scripts/run_live.py "$instance" "$bucket" --phase26 --started "$start" ;;
+  plan-phase22-resume|resume-phase22)
+    # Interrupted apply only. Preserve the five original clocks and every existing host.
+    saved="$PWD/.lab/phase22-resume.tfplan"
+    if [[ "$1" == plan-phase22-resume ]]; then
+      "${tf[@]}" plan -out="$saved" -var=create_host=true -var=paired_trial=true -var=validation_trial=true
+    else
+      "${tf[@]}" show -json "$saved" | jq -e '
+        [.resource_changes[] | select(.mode=="managed")] as $r |
+        ([$r[] | select(.type=="aws_instance")] | length) as $n |
+        ([$r[] | select(.type=="time_static" and .change.actions==["no-op"])] | length)==5 and
+        ($n>=3 and $n<=5) and
+        ([$r[] | select(.type=="aws_instance" and .change.actions==["no-op"])] | length)>0 and
+        all($r[]; .change.actions==["no-op"] or
+          (.change.actions==["create"] and
+            ((.type=="aws_instance" and .change.after.instance_type=="g6.2xlarge") or
+             (.type=="aws_iam_role_policy" and .name=="timer") or
+             (.type=="aws_scheduler_schedule" and .name=="cutoff"))))' >/dev/null
+      "${tf[@]}" apply -input=false "$saved"
+    fi ;;
+  plan-pair|provision-pair)
+    if "${tf[@]}" output -json | jq -e '.instance_id.value or .pair.value' >/dev/null; then
+        echo 'An existing lab trial is active. Refusing to replace it.' >&2; exit 1
+    fi
+    case "${2:-}" in ""|phase22|phase23) ;; *) echo "Unknown pair configuration" >&2; exit 2 ;; esac
+    # Bash 3.2 treats expansion of an empty array as unbound under set -u.
+    validation_trial=false
+    if [[ "${2:-}" == phase22 ]]; then validation_trial=true; fi
+    if [[ "${2:-}" == phase23 ]]; then
+      saved="$PWD/.lab/$2.tfplan"
+      if [[ "$1" == plan-pair ]]; then
+        "${tf[@]}" plan -input=false -out="$saved" -var=create_host=true -var=paired_trial=true
+      fi
+      summary=$("${tf[@]}" show -json "$saved" | python3 scripts/phase23_plan.py)
+      echo "$summary"
+      if [[ "$1" == provision-pair ]]; then "${tf[@]}" apply -input=false "$saved"; fi
+    elif [[ "$1" == plan-pair ]]; then
+      "${tf[@]}" plan -var=create_host=true -var=paired_trial=true -var=validation_trial="$validation_trial"
+    else
+      "${tf[@]}" apply -auto-approve -var=create_host=true -var=paired_trial=true -var=validation_trial="$validation_trial"
+    fi ;;
+  live-phase22)
+    bucket=$("${tf[@]}" output -raw artifact_bucket)
+    targets=$("${tf[@]}" output -json validation)
+    pair=$("${tf[@]}" output -json pair)
+    jq -en --argjson p "$pair" --argjson v "$targets"       '($v | length) >= 1 and (($v | keys) - ["check0","check1","check2"] | length) == 0 and
+       ($p | keys) == ["peer","trial"] and ([$p[], $v[]] | map(.instance) | unique | length) == (2+($v | length))' >/dev/null
+    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION
+    case "${2:-}" in
+      pair) printf '%s' "$pair" | python3 scripts/run_pair.py --validation "$bucket" "${@:3}" ;;
+      check[012])
+        instance=$(jq -er --arg k "$2" '.[$k].instance' <<< "$targets")
+        start=$(jq -er --arg k "$2" '.[$k].start' <<< "$targets")
+        python3 scripts/run_live.py "$instance" "$bucket" --phase22 "${2#check}" --started "$start" "${@:3}" ;;
+      *) echo 'Select pair, check0, check1 or check2' >&2; exit 2 ;;
+    esac ;;
+  live-phase14|live-phase15|live-phase16|live-phase17b|live-phase19|live-phase20|live-phase21|live-phase23)
+    options=()
+    if [[ "$1" == live-phase15 ]]; then options+=(--routing); fi
+    if [[ "$1" == live-phase16 ]]; then options+=(--contracts); fi
+    if [[ "$1" == live-phase17b ]]; then options+=(--replication); fi
+    if [[ "$1" == live-phase19 ]]; then options+=(--failover); fi
+    if [[ "$1" == live-phase20 ]]; then options+=(--tiers); fi
+    if [[ "$1" == live-phase21 ]]; then options+=(--overhead); fi
+    if [[ "$1" == live-phase23 ]]; then options+=(--batched); fi
+    bucket=$("${tf[@]}" output -raw artifact_bucket)
+    pair=$("${tf[@]}" output -json pair)
+    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION
+    printf '%s' "$pair" | python3 scripts/run_pair.py "${options[@]}" "$bucket" "${@:2}" ;;
+  plan) "${tf[@]}" plan -var=create_host=true ;;
+  provision)
+    if "${tf[@]}" output -json | jq -e '.pair.value' >/dev/null; then
+      echo 'A paired trial is active.' >&2; exit 1
+    fi
+    "${tf[@]}" apply -auto-approve -var=create_host=true ;;
+  storage|teardown|plan-storage|plan-teardown)
+    if [[ "$1" == storage ]] && "${tf[@]}" output -json | jq -e '.instance_id.value' >/dev/null; then
+        echo 'Lab already has a managed instance. Skipping storage-only apply.'; exit 0
+    fi
+    if [[ "$1" == plan-* ]]; then
+      "${tf[@]}" plan -var=create_host=false
+    else
+      "${tf[@]}" apply -auto-approve -var=create_host=false
+    fi ;;
+  start) AWS_MAX_ATTEMPTS="${AWS_MAX_ATTEMPTS:-8}" aws ec2 start-instances --instance-ids "$(host_id)" ;;
+  stop) aws ec2 stop-instances --instance-ids "$(host_id)" ;;
+  id) host_id ;;
+  bucket) "${tf[@]}" output -raw artifact_bucket ;;
+  live|live-phase2|live-phase2b|live-phase3|live-phase4|live-phase5|live-phase6|live-phase7|live-phase8|live-phase85|live-phase86|live-phase9a|live-phase9b|live-phase9c|live-phase10|live-phase11|live-phase17a|live-phase13)
+    instance=$(host_id)
+    bucket=$("${tf[@]}" output -raw artifact_bucket)
+    # Let the AWS CLI refresh the SSO profile throughout long-running trials.
+    unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_CREDENTIAL_EXPIRATION
+    if [[ "$1" == live-phase17a ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase17a "${LAB_PHASE17A_ARM:-all}"
+    elif [[ "$1" == live-phase10 ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase10 "${LAB_PHASE10_ARM:-all}"
+    elif [[ "$1" == live-phase2b ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase2b "${LAB_PHASE2B_ARM:-all}"
+    elif [[ "$1" == live-phase9c ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase9c "${LAB_PHASE9C_ARM:-decider}"
+    elif [[ "$1" == live-phase9a ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase9a "${LAB_PHASE9A_ARM:-decider}"
+    elif [[ "$1" == live-phase85 ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase85 "${LAB_PHASE85_ARM:-decider}"
+    elif [[ "$1" == live-phase8 ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase8 "${LAB_PHASE8_ARM:-all}"
+    elif [[ "$1" == live-phase7 ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" --phase7 "${LAB_PHASE7_ARM:-both}"
+    elif [[ "$1" == live-phase5 ]]; then
+      UV_CACHE_DIR="$PWD/.uv-cache" uv run --frozen --extra trial python scripts/run_scheduling.py "$instance" "$bucket" --overload
+    elif [[ "$1" == live-phase4 ]]; then
+      UV_CACHE_DIR="$PWD/.uv-cache" uv run --frozen --extra trial python scripts/run_scheduling.py "$instance" "$bucket"
+    elif [[ "$1" == live-* ]]; then
+      python3 scripts/run_live.py "$instance" "$bucket" "--${1#live-}"
+    else
+      python3 scripts/run_live.py "$instance" "$bucket"
+    fi ;;
+  *) echo 'Usage: scripts/lab {plan|provision|plan-scale|provision-scale|live-phase26|plan-pair|provision-pair|plan-phase22-resume|resume-phase22|plan-storage|plan-teardown|storage|start|stop|live|live-phase2|live-phase2b|live-phase3|live-phase4|live-phase5|live-phase6|live-phase7|live-phase8|live-phase85|live-phase86|live-phase9a|live-phase9b|live-phase9c|live-phase10|live-phase11|live-phase17a|live-phase13|live-phase14|live-phase15|live-phase16|live-phase17b|live-phase19|live-phase20|live-phase21|live-phase23|live-phase22|teardown|id|bucket}' >&2; exit 2 ;;
+esac

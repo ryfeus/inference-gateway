@@ -1,0 +1,144 @@
+{
+  "date_pacific": "2026-12-12",
+  "region": "us-west-2",
+  "same_availability_zone": true,
+  "instances": 2,
+  "instance_type": "g6.2xlarge",
+  "gpu_per_instance": "NVIDIA L4, 23034 MiB",
+  "driver": "620.70.10",
+  "budget_minutes": 240,
+  "contract_sha256": "1d7621c7459b49b25b1291af471f47489854fb3a9f79a25806b75ff06a22d910",
+  "build": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "vllm": "0.35.0",
+    "pytorch": "2.14.0+cu132",
+    "cuda": "13.2",
+    "nixl": "1.5.2",
+    "transport": "UCX TCP, private IPv4, host networking",
+    "bf16_attention": "FlashAttention 2",
+    "fp8_attention": "FlashInfer",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+  },
+  "private_archives": [
+    {
+      "attempt": 1,
+      "source_sha256": "abb14ee7e68bc560bba64004232252065a99903857a0d88f047500e7753c1939",
+      "source_restored": true,
+      "disposition": "Excluded after first label group. Generic prefill histogram included remote tokens. Verified 36 transfers with per-source counters.",
+      "workers": {
+        "trial": {
+          "exit_code": 1,
+          "files": 12,
+          "bytes_excluding_manifest": 105488,
+          "manifest_sha256": "3d1bd8aa9358b301ad0714eb905fa298b8fc6fef8790d4a90f3a894d9113e60f",
+          "gpu_samples": 146,
+          "peak_mib": 19432,
+          "first_sample_utc": "2026/12/12 18:55:17.847",
+          "last_sample_utc": "2026/12/12 18:57:42.904"
+        },
+        "peer": {
+          "exit_code": 1,
+          "files": 11,
+          "bytes_excluding_manifest": 74887,
+          "manifest_sha256": "0b60276fb21c558626ba0625d19e0ef2015e18b3e77687b0fde5689237b18480",
+          "gpu_samples": 153,
+          "peak_mib": 19392,
+          "first_sample_utc": "2026/12/12 18:55:17.122",
+          "last_sample_utc": "2026/12/12 18:57:49.189"
+        }
+      }
+    },
+    {
+      "attempt": 2,
+      "source_sha256": "1b02d3ab6ca3d373b4b03d4bae3d2550a723377d34ac71dd4402a4a0968f4385",
+      "source_restored": true,
+      "disposition": "All 12 cells scored after changing the decoder counter check. Same pair, plan and workloads.",
+      "workers": {
+        "trial": {
+          "exit_code": 0,
+          "files": 165,
+          "bytes_excluding_manifest": 8833911,
+          "manifest_sha256": "6b74614b9b1f3e04a9b34e955316b53ae0b76457a633a67d2433ac56acb4539a",
+          "gpu_samples": 5175,
+          "peak_mib": 19960,
+          "first_sample_utc": "2026/12/12 18:59:01.006",
+          "last_sample_utc": "2026/12/12 20:25:17.010"
+        },
+        "peer": {
+          "exit_code": 0,
+          "files": 33,
+          "bytes_excluding_manifest": 1648075,
+          "manifest_sha256": "4fe3d7c75967ad7abc1028277306f86cfa4ee1942e5156234e5fb6173a776697",
+          "gpu_samples": 5175,
+          "peak_mib": 19808,
+          "first_sample_utc": "2026/12/12 18:59:00.550",
+          "last_sample_utc": "2026/12/12 20:25:16.633"
+        }
+      }
+    }
+  ],
+  "verification": {
+    "host_manifests_checked": 4,
+    "source_archives_restored": 2,
+    "scored_order": [
+      "split-0",
+      "balanced-0",
+      "tuned-0",
+      "fp8-0",
+      "balanced-1",
+      "tuned-1",
+      "fp8-1",
+      "split-1",
+      "tuned-2",
+      "fp8-2",
+      "split-2",
+      "balanced-2"
+    ],
+    "groups": 132,
+    "offers": 1152,
+    "logical_input_tokens": 4032000,
+    "output_tokens": 361152,
+    "measured_kv_transfers": 576,
+    "failed_transfers": 0,
+    "mlflow_finished_local": 12,
+    "independent_csv_replay": "All four tables matched byte for byte including when the unscored first attempt was supplied.",
+    "sha256": {
+      "acceptance.csv": "59b6e9fad64cb70212c7f8253b2c6650a8560657c840a2867c2c4c16e6a9794f",
+      "classes.csv": "b439abc1ce0e887bbf59126628d3b5ccd4a37b89e56b69542efe12d408dda1a8",
+      "offers.csv": "cd8afa8e4e019ef0d131ba7aff107052aace15545b067b8ce10e38def64174ce",
+      "runs.csv": "2ebe8dafdaa5ededd3086fcf915e75760739ae6d5878ce24c993ee6171e7daea",
+      "split.png": "6e4ebe522d04b33654f4a4f6bc9c508159c4a4e429cd66ab51558d30dac6d15e"
+    },
+    "analysis_code_sha256": {
+      "benchmarks/split_report.py": "b0c61e1bcbc497726aac4574d8e995767ad0af503740141eb02bd2bdec8d17bd",
+      "benchmarks/split_figures.py": "c0528560ac31ad353d44796baedf606e97e4bd9e72efaaf9738b3536388ace11"
+    }
+  },
+  "lifecycle": {
+    "start_utc": [
+      "2026-12-12T18:47:11+00:00",
+      "2026-12-12T18:47:11+00:00"
+    ],
+    "independent_cutoff_utc": "2026-12-12T22:46:07Z",
+    "local_shutdown_minutes": 225,
+    "teardown_requested_utc": "2026-12-12T20:25:44Z",
+    "termination_initiated": [
+      "User initiated (2026-12-12 20:25:55 GMT)",
+      "User initiated (2026-12-12 20:25:55 GMT)"
+    ],
+    "teardown_completed_utc": "2026-12-12T20:32:51Z",
+    "verified_utc": "2026-12-12T20:33:11Z",
+    "terminated": 2,
+    "remaining_volumes": 0,
+    "remaining_pair_groups": 0,
+    "remaining_cutoff_schedules": 0,
+    "remaining_trial_terraform_resources": 0,
+    "retained": "Private artifacts and reusable lab storage, IAM roles, instance profile and outbound security group.",
+    "elapsed_to_verification_seconds": 6360,
+    "compute_estimate_usd_through_verification": 3.4542,
+    "estimate_basis": "Both instances at the historical $0.9776 per hour through the final check, including time after shutdown was requested. Excludes storage, IPv4 and network charges. The actual bill was not queried."
+  }
+}

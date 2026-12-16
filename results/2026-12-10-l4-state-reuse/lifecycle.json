@@ -1,0 +1,45 @@
+{
+  "cohort": 8,
+  "deleted": 404,
+  "device_after": {
+    "allocated": 9611400192,
+    "reserved": 11593056256
+  },
+  "device_before": {
+    "allocated": 9611400192,
+    "reserved": 9716105216
+  },
+  "duplicate_status": [
+    "coalesced",
+    "encoded",
+    "coalesced",
+    "coalesced",
+    "coalesced",
+    "coalesced",
+    "coalesced",
+    "coalesced"
+  ],
+  "encodings": 1,
+  "evicted": 404,
+  "expired": 404,
+  "final_cache": {
+    "bytes": 0,
+    "coalesced": 7,
+    "deletions": 8,
+    "entries": 0,
+    "evictions": 1,
+    "expired": 1,
+    "leases": 0,
+    "misses": 10
+  },
+  "fresh_after_delete": true,
+  "handles": 1,
+  "pinned_status": 200,
+  "pressure": 503,
+  "whitespace": {
+    "distinct_handles": true,
+    "equal_tokens": true,
+    "exact_cached": true,
+    "exact_native": true
+  }
+}

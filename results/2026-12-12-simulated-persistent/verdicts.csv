@@ -1,0 +1,4 @@
+policy,primary,quiet_days,prior_controls_pass,response_cases,service_cases,overall_pass
+hybrid,0,38,0,3,1,0
+fast,0,3,0,3,4,0
+selective,1,40,1,0,1,0

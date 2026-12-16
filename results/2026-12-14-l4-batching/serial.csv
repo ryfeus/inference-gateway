@@ -1,0 +1,13 @@
+panel,measure,fifo,batched,denominator
+A,GPU hold hits,9,9,9
+A,GPU hold by 5 s,0,0,9
+A,Refresh hits,9,9,9
+A,Refresh by 5 s,0,0,9
+B,Clean,768,768,768
+B,One misplacement,229,584,768
+B,Matched delay,762,762,768
+B,Guard,762,762,768
+C,"Wait, idle",0,18,18
+C,"Cold, idle",18,18,18
+C,"Cold, busy 8K",0,9,9
+C,"Existing, busy 8K",45,180,180

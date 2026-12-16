@@ -1,0 +1,17 @@
+# Phase 13 · Decision latency under FIFO contention
+
+[Phase 12 error record](../results/2026-12-11-simulated-fleet/holdouts.csv)
+
+## Hypothesis and budget
+
+The simulated p95 of completed decisions is too short because the model groups different priorities and different rendered lengths, expires pending work at the wrong time and resolves a simultaneous cold registration first. A few changes in which requests complete could shift the 95th percentile even when aggregate goodput agrees. Test the ranking effect independently of isolated service cost.
+
+Use one approved Oregon g6.2xlarge with an L4 for up to four hours. The lab arms shutdown at 225 minutes and termination at 239 minutes. At the previous $0.9776/hour reference the compute ceiling is $3.91. Allow about $0.10 for four hours of 220 GiB gp3 at $0.08/GiB-month, $0.02 for IPv4 and under $0.01 per month for 100 MiB of retained evidence at $0.023/GiB-month. These are estimates. Plan, provision and tear down through scripts/lab. Keep invocation details private. No serving API or live scheduler behavior changes.
+
+## Protocol before observing new outcomes
+
+- Preserve all Phase 12 results. Use the four historical Phase 8.6 FIFO trials for diagnosis only. Retain their nearest-rank p95 over completed decisions, scheduled release clock, correctness labels, 12-place queue, 4 ms collection, withdrawals and 500/1,000 ms deadlines. Exclude cold registrations from decision counts but charge their time.
+- Use the pinned Decider model, real scheduler and both prior working sets on a fresh worker. Replay three repeats per workload and condition. Compare the original simultaneous release, 4K peak registration 15 ms early, 15 ms late and omitted. Vary execution order. All 96 decision offers and other registration times stay fixed. The 12 early/late trials are the independent timing holdout. Simultaneous and omitted trials are diagnostic controls. These are independent schedules on reused case contents.
+- Log enqueue times and order, actual group membership, state token lengths and service intervals including cancelled jobs. Preserve all raw results privately. Check every completed choice and probability vector against a fresh full-pass reference. Reject duplicate, missing or shifted offers, invalid timing, mixed priorities or lengths within a batch, unexpected failures and undrained work.
+- Freeze the predictive model before inspecting new ramps. Compare unchanged Phase 12 with same-priority batching, actual rendered length, a queue cutoff one calibrated single-query service before caller timeout, and isolated device service calibration. Use only synthetic controls for calibration, including 2K encodes. Use the scheduled release order for primary predictions. Any simulation conditioned on observed enqueue times is retrospective only.
+- Report p95 relative error, queue and service contributions, paired outcomes on the intersection of completions, deadline failures, coverage, correct on-time decisions/s and attainment per offer. Compare pooled repeats and individual trials. Report uncertainty and failures. The targets on early/late trials are median absolute relative error ≤20% for p95 and goodput and mean absolute attainment error ≤10 percentage points. Keep misses visible without retuning. Test cancellation, boundary timing, duplicate and incompatible groups locally. Archive and restore the checksummed evidence, verify teardown, run local checks before merging.

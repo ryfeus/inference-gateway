@@ -1,0 +1,62 @@
+{
+  "without_0": {
+    "cold": {
+      "pair_ms": 2511.245153,
+      "decode_scale": 0.822793679026494
+    },
+    "retained": {
+      "pair_ms": 101.4787195,
+      "decode_scale": 0.8726830303732889
+    },
+    "switch_ms": {
+      "gen": 197849.0,
+      "dec": 23826.0
+    },
+    "move_slots": 1
+  },
+  "without_1": {
+    "cold": {
+      "pair_ms": 2581.2636485000003,
+      "decode_scale": 0.8072099291277197
+    },
+    "retained": {
+      "pair_ms": 101.372917,
+      "decode_scale": 0.8600384027301274
+    },
+    "switch_ms": {
+      "gen": 214157.0,
+      "dec": 20406.5
+    },
+    "move_slots": 1
+  },
+  "without_2": {
+    "cold": {
+      "pair_ms": 2538.2488270000003,
+      "decode_scale": 0.7933470514225769
+    },
+    "retained": {
+      "pair_ms": 101.669221,
+      "decode_scale": 0.8452437732320836
+    },
+    "switch_ms": {
+      "gen": 196914.0,
+      "dec": 26208.5
+    },
+    "move_slots": 1
+  },
+  "all": {
+    "cold": {
+      "pair_ms": 2540.802368,
+      "decode_scale": 0.8072099291277197
+    },
+    "retained": {
+      "pair_ms": 101.4787195,
+      "decode_scale": 0.8600384027301274
+    },
+    "switch_ms": {
+      "gen": 213222.0,
+      "dec": 22789.0
+    },
+    "move_slots": 1
+  }
+}

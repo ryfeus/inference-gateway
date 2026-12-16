@@ -1,0 +1,9 @@
+# Phase 7 decision-model inference
+
+Compare the pinned native Strands Decider v2 Transformers server and generative Qwen3-4B on the same synthetic state, ordered questions, candidate meanings and answer keys. Keep both engines on one Oregon L4 and time the loopback HTTP response. Replay the earlier one- and two-question meeting controls. Use source inspection and an isolated instrumented run to identify the actual state, question and readout computations. Keep instrumented timings outside serving throughput.
+
+Sweep 1,024 through 16,384 state tokens, 1 through 16 questions, 2 through 64 candidates and 1 through 16 simultaneous clients at the four levels in the roadmap. Record each offered request, wall time, latency, input usage, emitted choices, per-candidate probabilities, device memory and any refusal. Make states distinct within client bursts. Use additional repeated controls and a labeled set covering skill, tool, retrieval, escalation and task completion. Compare accuracy, confidence calibration and decisions per second. Disclose the role of queue limits, masks, tokenizer and output representation.
+
+The inference endpoints stay private. Store synthetic evidence and run configuration in the lab archive, check completeness and restore checksums before removing the managed host. Ordinary verification uses fixtures and never starts a provider job. Reject invalid probability vectors, unexpected choices, incomplete groups and duplicate observations in the reducer. Preserve completed groups separately from errors so a retry cannot silently mix measurements.
+
+A follow-up Qwen control compares one joint completion with one constrained completion per question on identical states, candidates and answer keys. It runs after the primary matrix. Alternate measurement order, disable prefix caching, retain both raw representations and match joint receipts to the primary archive.

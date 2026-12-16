@@ -1,0 +1,30 @@
+name: inference-gateway-lab
+services:
+  generation:
+    image: ${VLLM_IMAGE:?source serving/models.env}
+    profiles: [generation]
+    gpus: all
+    shm_size: 2gb
+    ports: ["127.0.0.1:8001:8000"]
+    volumes: ["${LAB_MODELS:?set LAB_MODELS}:/models:ro"]
+    environment: {HF_HUB_OFFLINE: "1", VLLM_NO_USAGE_STATS: "1"}
+    command:
+      - /models/${MODEL_DIR:-generation}
+      - --served-model-name
+      - ${MODEL_NAME:-qwen}
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "4096"
+      - --gpu-memory-utilization
+      - "0.85"
+      - --no-enable-prefix-caching
+      - --enforce-eager
+  decision:
+    build: ./decision
+    profiles: [decision]
+    gpus: all
+    shm_size: 2gb
+    ports: ["127.0.0.1:8002:8000"]
+    volumes: ["${LAB_MODELS:?set LAB_MODELS}:/models:ro"]
+    environment: {HF_HUB_OFFLINE: "1"}

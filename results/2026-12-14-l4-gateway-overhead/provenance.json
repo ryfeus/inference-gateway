@@ -1,0 +1,164 @@
+{
+  "date_pacific": "2026-12-14",
+  "region": "us-west-2",
+  "same_zone": true,
+  "instances": 2,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_mib": 23034,
+  "model": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu132",
+    "cuda": "13.2",
+    "nixl_installed": "1.5.2",
+    "kv_transfer": false
+  },
+  "clients": {
+    "fixed": {
+      "uvicorn": "0.56.0",
+      "httpx": "0.28.1",
+      "fastapi": "0.166.0",
+      "anyio": "4.16.0",
+      "starlette": "1.10.0",
+      "python": "3.12.1",
+      "system": "Darwin"
+    },
+    "live": {
+      "uvicorn": "0.56.0",
+      "httpx": "0.29.0",
+      "fastapi": "0.136.3",
+      "anyio": "4.16.0",
+      "starlette": "1.10.0",
+      "python": "3.14.10",
+      "system": "Linux"
+    }
+  },
+  "seeds": [
+    2101,
+    2102,
+    2103
+  ],
+  "groups_per_environment": 120,
+  "offers_per_environment": 5100,
+  "matched_per_environment": 4320,
+  "active_per_environment": 720,
+  "disconnects_per_environment": 60,
+  "local_control": {
+    "files": 123,
+    "manifest_sha256": "c6d4462a82a9eae11ed512bc044c6c306b63efc681f37c1328e89ee5f1009810",
+    "retained": "Private local capture"
+  },
+  "source_sha256": "91b2dc4d3d8b6cd25837bdfc70cc4cdcc785ff65663dbcf3cef37d8ccf881f69",
+  "private_archives": [
+    {
+      "role": "trial",
+      "exit_code": 0,
+      "last_group_complete_utc": "2026-12-14T15:13:50Z",
+      "manifest_sha256": "7452b0f99b5caeeef90056d9241deac1aee1087226e5a8b863cd02d5d605085b",
+      "files": 138,
+      "bytes": 7142368
+    },
+    {
+      "role": "peer",
+      "exit_code": 0,
+      "last_group_complete_utc": "2026-12-14T15:13:54Z",
+      "manifest_sha256": "996ccc069a6f0faa0f002eee12cc20cac238f1fa7b0516978f47ff587e2f89a3",
+      "files": 15,
+      "bytes": 3325007
+    }
+  ],
+  "measured_compute": 1479744,
+  "measured_generation": 46140,
+  "prime_calls": 2520,
+  "prime_tokens": 1514880,
+  "local_hit_tokens": 1207296,
+  "preemptions": 0,
+  "scheduler_iterations": 24818,
+  "unlogged_end_probe_positions": 12,
+  "methodology_sha256": {
+    "serving/models.env": "597bc5f99557f37ab7e1ea7829da0daf5bbfa4bf743a7165f8a03216125f5e9d",
+    "scripts/phase14-trial.sh": "09d3e422b274accffb49591578776036475377ba87270e69e4a6c6c9b1a3b606",
+    "scripts/gpu-host-functions.sh": "cc46f3c3281e3cd858e56fb1fdc63c4c2ec1bed0f48cdaa0bf262cf4531b0381",
+    "scripts/run_pair.py": "7939325321eb8f5bc5b0186d78433860960815619425a76a9b6993ed1373aa21",
+    "plans/phase14-disaggregation.md": "1d7621c7459b49b25b1291af471f47489854fb3a9f79a25806b75ff06a22d910",
+    "benchmarks/split_trial.py": "db11e510b38236f4ef5a41bc0be4ed150b454807141b419ea03bc8f5f28a94a3",
+    "benchmarks/split_cases.py": "f731f27bb6029e0ecdbfda4c62f1a3f3da0fcfa8a807ee6e37106342d7f37c4c",
+    "benchmarks/prefill_contention.py": "c35ba5d4dc329ef5e9d395eaadf3e9824bae37eccf752deb1351f5fea6fb5c94",
+    "benchmarks/pressure_cases.py": "a5e1fc6ce7d1f73ed3ea99a0a872a4b892510faf017b39a1514fcc0a1d95d902",
+    "benchmarks/prefix_cache.py": "2bdcc1a5cc73efdac53d4ba9407e30529cdab53406bbda768ee9bfc3b2ba238f",
+    "benchmarks/prefix_cache_report.py": "36885f5b0db63b173acf38cbd35b1fa773fe2d5ca85c5d4e3a30788bd91787e3",
+    "benchmarks/trial.py": "ccf637d46a347aba662fc5a1ed43531be882d2006960291fe147253486ad96e7",
+    "benchmarks/report.py": "d87482580181fd6ed4acdd942b6af8a2a1d34fb6787d8f3835f82b67dbb8c3ca",
+    "benchmarks/scheduling.py": "a697f3c163d111cc1240183d2da8dab1350ef7b39185d03fb70a9cb9af07d304",
+    "experiments/prefill-contention.json": "f964b60fb8749e48ec23545bd1c24ecf58f34867dbf0f36296cc144148883ca3",
+    "experiments/baseline.json": "58c5d94e3248f5cdcf09ef095a7556e5ffc7e92e7a0bf90baf9f8d588ff34b40",
+    "experiments/prefix-cache.json": "3bdd38ccd8376bd7cc6de30ac69d5e58c8162bd90c4e88c753f1ba06eef4321f",
+    "experiments/cache-pressure.json": "fcda7a6af2f9f8eafb5588597abddfbca6ad28a7b0aa34f17abd79e034c7408f",
+    "experiments/scheduling.json": "e95536752364ab049fbaf401f7cc89d06578d25669209302ec07980597b90289",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "plans/phase21-gateway-overhead.md": "e4aab838fe75400a0da7bd6a81aba3c835435becadff8a73aadefe94c0d6c032",
+    "src/inference_lab/__init__.py": "a012c6f6d5b8d2a731253add41f38ea932eb4b23148c9c15b6432b2e41fca8a0",
+    "src/inference_lab/admission.py": "887754d11bed7ee9809425b480d24416a588538fef42817fdbe66e63f68b05b0",
+    "src/inference_lab/main.py": "22afdd9ece86b7bb6897fa8d907a9f884d26f8348ebc6932af8441d63ce6db0e",
+    "benchmarks/overhead_cases.py": "5c7824791114d0d09061692f51063c7b8b2a9c1ff052224e92b183b590fe0948",
+    "benchmarks/overhead_proxy.py": "28ddae77c7827a25c4655fb97e5359dc3846b44b19c0bdce6804d82b700e99c7",
+    "benchmarks/overhead_trial.py": "27e2becacba31c1d8aff51470950f17570094cf240fa7c2baf57e4432aac3c72",
+    "benchmarks/overhead_report.py": "dc7c0ea65b873e4cc8d86f4144ac1437d23e59683ede419d8ccccebf649fe7ef",
+    "benchmarks/overhead_figure.py": "51578ca8b1bfe6c020821a698e3bd9cc527422220e7b2c83b24ba34789747317",
+    "benchmarks/tier_report.py": "28e8f9a8f98ca3bde889bfc435ee53036f347422bb241b9f762ad2af0b457856",
+    "benchmarks/replication_report.py": "2198dae619d5ffe7955514f1b730b2550698c5d221db1256ed51005e4f3545e1",
+    "benchmarks/route_report.py": "cb8097fc9190af7b9c4e36101805424b3fc5c0ded8d3c137276aa5054d875bb4",
+    "benchmarks/pressure_report.py": "5648c55449aeff611e49582a4cc64535d27a80ff20852764a848b470a9a28c26",
+    "benchmarks/split_report.py": "b0c61e1bcbc497726aac4574d8e995767ad0af503740141eb02bd2bdec8d17bd",
+    "benchmarks/fleet_calibration.py": "479a75706acc47a155bda64d26198dfcfae7ba4fc1ff5a1d2b36c84c2ab34299",
+    "benchmarks/fleet_report.py": "435a98db350fffaa60e00ab249243a3f5ce8aba7b0d4204453280615acf00c90",
+    "scripts/lab": "4ab2fcb27cb075d9e561226579821c68c216c68ca6417a56960b57f88b12d07e",
+    "tests/unit/test_overhead.py": "1b590045580d663c5874d4da73d2e1263c3d086cdd93bbed454b064e45c147d6"
+  },
+  "published_sha256": {
+    "added.csv": "24f164f18bf1f6581abad0378e65d518c2dc485996980bd3e09bb9aa4dd1d433",
+    "delivery.csv": "33d7a6bb32282ab612e6a234ed3e2d001ef3c4c4efa56cad285cdc92b4f2be4c",
+    "gateway.csv": "5f54b83bea1464b599ffa0427527e6496a9f4913fe2ce9f0bc90baa534192ad1",
+    "latency.png": "a89b31deb30efbeea68303b6a9decd9dbc28405a685d38b1fe8eb258544feaaf",
+    "outcomes.png": "cf0ad84c7d0eae7badb5f46acf454231322c34ba3cb82f19386b507e53398d07",
+    "pairs.csv": "df27ec57b52a19c28fe64b7c6de5315a3c7632df81e43f64066b388c214a8009",
+    "requests.csv": "f944a06560d9de13b42086540cec50af45fad2e696eb609aa8e211b7249cf1cc",
+    "schedules.csv": "76fbc8fa04c21a40ce75608bd47662a87e6f02caab810acd1d1b30bbd57472ab",
+    "workers.csv": "8be933c4519293c9c60b5afbe6fda4d6e44030e945cfb41ca89aaa6a5febcc5b"
+  },
+  "lifecycle": {
+    "authorized_seconds": 14400,
+    "launches_utc": [
+      "2026-12-14T14:44:40+00:00",
+      "2026-12-14T14:46:51+00:00"
+    ],
+    "both_cutoffs_utc": "2026-12-14T18:42:04Z",
+    "teardown_started_utc": "2026-12-14T15:14:16Z",
+    "teardown_apply_complete_utc": "2026-12-14T15:21:13Z",
+    "termination_verified_utc": "2026-12-14T15:21:16Z",
+    "teardown_verified_utc": "2026-12-14T15:21:22Z",
+    "seconds_through_verification": [
+      2202,
+      2071
+    ],
+    "terminated_instances": 2,
+    "remaining_volumes": 0,
+    "remaining_temporary_groups": 0,
+    "remaining_schedules": 0,
+    "remaining_timer_policies": 0,
+    "remaining_trial_state_entries": 0,
+    "terraform_removed": 9,
+    "retained": "Private archives and reusable lab resources",
+    "on_demand_usd_hour_per_worker": 0.9776,
+    "estimate_through_verification_usd": 1.2,
+    "estimate_basis": "Each worker at full hourly cost through cleanup verification with a 220 GiB gp3 disk and public IPv4. Excludes archive charges. Not an invoice."
+  }
+}

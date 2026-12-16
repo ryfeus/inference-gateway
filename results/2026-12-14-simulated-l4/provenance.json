@@ -1,0 +1,29 @@
+{
+  "mode": "Offline exploratory replay of published L4 measurements",
+  "generation": "Exclude one host at a time from service and move calibration",
+  "decisions": "Isolated local probes and historical Phase 13 admission delays",
+  "inputs": {
+    "results/2026-12-14-l4-validation/provenance.json": "85f0db618ed109f141ba5ba4a960d70d2a853a49432bd244e070d7503a66f8ba",
+    "results/2026-12-12-simulated-planning/provenance.json": "c38559b8ed570f8dcf92f7410d4447d4b014a799340043984b5df5f088e40018",
+    "results/2026-12-11-l4-decision-tail/controls.json": "18a169451d60f33424fc8a291e28dfc88e7584936471d4aacfee3119508a02f8",
+    "experiments/l4-decision-probes.csv": "aad0ec9adb74932d6b098deff601a899a431c82d0d8d39c7de4884c47354fd50",
+    "plans/l4-simulation.md": "56b5a7aa290e26d2514966e04d5e687ef9b6deea8c5a7ae97d54fa23cbfb3d73",
+    "benchmarks/l4_profile.py": "03f8f11e08c5acfa3392ba170a4b71d973606144dbb332b16092dde4b20dea0c",
+    "benchmarks/l4_decisions.py": "3e8a63d2401abe35a7d27d8e5843772da11d04c449a40a5eb84eb72fff987ed8",
+    "benchmarks/l4_report.py": "1dae878946688ac58e592c00eeff6ca5b5728124fa85c0c69ae1f2c19496db9c",
+    "benchmarks/hybrid_report.py": "1a166eb296734cf8d159f5914950f24d22f0bfde24e4a82ca162c1a7892b2fd6",
+    "benchmarks/tail_model.py": "ed341fc66bce2e343ec5238a01cb12903c12846becc532d4068218853f82bd6b",
+    "benchmarks/tail_report.py": "23a6e66104db8978d6b82f6b63edf13b423d09a57fa11f5de6d6a56067c1f397",
+    "benchmarks/tail_cases.py": "85b236ad2c71cff4ff37be430896e2d9716e7919e004133241c37c4f3cd52df9",
+    "benchmarks/validation_planning.py": "90c2c07cddd0c42edba168bd914c64d04bb5ab1f13b69572fe9a408abd5bb80b",
+    "benchmarks/validation_service.py": "7b386b1b1c53a16918ac24c9ea1598af1cf06e190e92e3212a2e1ac176bd785c"
+  },
+  "outputs": {
+    "offers.csv": "627f230538d97d499908fd97a2c4b2c3b653684c65f93d59a431789d697938b5",
+    "service.csv": "047cef49625cfb8408b05826e7d507e99eeb82768d549aedab76f3b3cf75b60d",
+    "profiles.json": "8e7b45a4994f00ab9c248d905d7c022da8e1f89b6f35edb73c37f4629287e54d",
+    "decision-errors.csv": "0cb98ba505257d2ff5b8acb7bea19faeb3c2b29431be234e03a7bbdc54339c93",
+    "planner/policies.csv": "83a592ddbc8d1b4ac108c9f5d7b8a2e6a8bbb52c6a7745c226bbc97dc43eabb4",
+    "planner/policy-days.csv": "d51b9b3a67ab3f8c4da9907a8fc40adab99d84437783dcf0b7c067278211bd79"
+  }
+}

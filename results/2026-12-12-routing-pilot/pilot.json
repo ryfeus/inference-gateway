@@ -1,0 +1,11 @@
+{
+  "source": "Simulation using earlier single-L4 timings",
+  "warm_ms": 46.377753,
+  "cold_ms": 165.6654685,
+  "sha256": {
+    "results/2026-12-09-l4-scheduling/calibration.csv": "a43a68db3c0370d865b0e71a38c4f3232bdd4e5646a93d2d65eb06998abe4fbb",
+    "results/2026-12-11-l4-sglang/pressure-pairs.csv": "1532307c9f6e8b848b20fd00a4ce3ffd039ad32e2a839e330104ea6b98e8633f",
+    "benchmarks/route_pilot.py": "fcecfb7c5a38a644513a60268eb061b8604064b26667dd8a382efa3dab8db1f6",
+    "benchmarks/route_cases.py": "f3b1ade7ed0f1b232df72d164f647312fc7ce5710579135f0f1a3daf6af0615e"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "mode": "offline",
+  "worker_count": 0,
+  "teardown": "No new resources. Historical lifecycle references below.",
+  "verified_worker_manifests": {
+    "1": [
+      "425079215ececaa827146c53f80676f03fc1ba1f40d118b6a7b44fca68892a5e"
+    ],
+    "3": [
+      "4a3131cd71d9345e255bfcb1509f34c6620e2aae0ec9b561d7b239e559ec5343"
+    ],
+    "5": [
+      "1d54ffb848cdb2e5179869a2280dd4d3b26704632468523215aafab0adb7aa67"
+    ],
+    "14": [
+      "6b74614b9b1f3e04a9b34e955316b53ae0b76457a633a67d2433ac56acb4539a",
+      "4fe3d7c75967ad7abc1028277306f86cfa4ee1942e5156234e5fb6173a776697"
+    ],
+    "15": [
+      "e084f2ab2b878dfed9a8abbd1a227a1b23bed2ee0140442b7fd5ca818007e59b",
+      "9847631226ebfa0eb6b53a99e164d2becdb31b65dedfd3304e5572f3afbce399"
+    ],
+    "17B": [
+      "0808bb8fcb0b4d05bbe3431ad70db2ee79bce2b4574154dbd00781813170f4ba",
+      "efb152918e323d19b3f7cbd0795a5056ca911919dde7a859f08e2748e80ffa14"
+    ],
+    "19": [
+      "1797400100ddd11696df0ffaa7766ad8babb8f070ef8dc85208e0129c548961d",
+      "0d29d9e928e884a33d4c8c453044f2ce55be385f1a3b190549caebf85fb9e05c"
+    ],
+    "20": [
+      "6d6d9a83eaaa31b5d3da423eb4695c1502bc9b811e556501db058272ecab3e0c",
+      "894da69667b4b94fc989dba451d2b5276993eee3052fe94a782557fc885af5ce"
+    ],
+    "23": [
+      "1a2b804c021d5a40dea5e8b9e8097772f0c7c78519faf75e953843ba9a871e3c",
+      "fa0c741a4cb1bfb8efd87e6764cfcff043c72983bcb69c17e5ae4b9943d13ea8"
+    ]
+  },
+  "counts": {
+    "1": 832,
+    "3": 870,
+    "5": 648,
+    "14": 432,
+    "15": 38016,
+    "17B": 39699,
+    "19": 11724,
+    "20": 1968,
+    "23": 44262
+  },
+  "rate_date": "2026-12-14",
+  "rate_basis": "Linux On-Demand at $0.9776 and IPv4 at $0.005 per hour through observed stop or termination. Separate 220 GiB gp3 at $0.08/GiB-month over 720 hours through teardown verification. Excludes archive charges. Observed bounds include polling delays.",
+  "lower_cost_repeats": 3,
+  "pooled_saving_pct": 58.279237595730926,
+  "passed": true,
+  "inputs": {
+    "experiments/cost-archives.json": "2f9b6f71268febf3a4b2db1062ef9958f6bf72edfce37730d808a11c88d88725",
+    "experiments/cost-observations.csv.gz": "8ba52dd3e235de2f2a78d8eb99554161e0ea41856330f3b556e407704fc297fd",
+    "results/2026-12-14-l4-validation/provenance.json": "85f0db618ed109f141ba5ba4a960d70d2a853a49432bd244e070d7503a66f8ba",
+    "benchmarks/cost_archives.py": "6d99307c8579c1624dcd4138ef130e515bfdd2bb834b91e01100023356dad455",
+    "benchmarks/cost_report.py": "fdece31c30756fa78e7d5dbd67bed96072eee21dcf402c3b8b9147c4b3ca0c15",
+    "plans/phase24-cost.md": "79c6c06d0f7f66f11fab1344b1fb915fcd8011912961d18300fa3deb1374f783",
+    "results/2026-12-09-l4/report.md": "5c34fa18eca3666e9300f6badadc3e8053dd20eaa856dbcd04b03a672af95e7b",
+    "results/2026-12-09-l4-prefill/report.md": "f8fcaed0f3350ec4bc0969b365bc5165d4be4461f68692e4c37ab2c47bdbcc42",
+    "results/2026-12-10-l4-overload/report.md": "65b26f83c2a1b9530e1e9630b2529992e29fbd391c1faa754f6ef2688197da4a",
+    "results/2026-12-12-l4-disaggregation/provenance.json": "feead5b805b31723243f51f3e8984c9aef192b36aa135ade8eb08b748e44ca17",
+    "results/2026-12-12-l4-routing/provenance.json": "2374f27427516dbf2ebe2b65c3203ab35c002c045341e1c36cc802a8e95f4075",
+    "results/2026-12-13-l4-replication/provenance.json": "af98121104bf1e73500ad034975e0a7e0a47dfa41ab801b58fed5e6328217053",
+    "results/2026-12-13-l4-failover/provenance.json": "880fa3e47ce557e2ba169a6daa9336d9da693222e10377a0c09b831d18ffdd6c",
+    "results/2026-12-13-l4-tier-budgets/provenance.json": "5f2042bfca87115a85a19f018349f5cafab490df9735c1cc6eec27be44c0b94d",
+    "results/2026-12-14-l4-batching/costs.csv": "eb5d652688f4e3b311e10dc616b005a30f00a74f59f655955179ec53bbfc9b49",
+    "results/2026-12-14-l4-batching/provenance.json": "242f3447f4c89affa72799b98df2dceccf98031768d40ea9a2368b236e6a6a85"
+  },
+  "outputs": {
+    "costs.csv": "bd98193b273219d098cba7c0ce745aaf108989b0dc45c6f99a7ab0d04bc00b09",
+    "overload.png": "620b9d6b5507c94c649c4148e224e2740c2928cef806d5048d144c8e8ecd7c43",
+    "report.md": "99de63ffb1607f02a3d7da9a81028230f126d86d9b1dd0d4bcf253bab3652c3b"
+  }
+}

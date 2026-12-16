@@ -1,0 +1,41 @@
+{
+  "date_pacific": "2026-12-12",
+  "method": "CPU replay of archived traces and synthetic finite-grammar tests",
+  "new_cloud_resources": 0,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tokenizers_version": "0.23.3",
+  "template": "qwen3-instruct-single-user-v1",
+  "tokenizer_source": "Local copy from the pinned smoke snapshot. Byte digest matched the tokenizer in the Phase 10 and 14 4B archives.",
+  "manifest_sha256": {
+    "phase10": "5603fdcbe32ea370f501ceeb4147b9d6e1889153c76c1fdd9619bb98a2a92fd9",
+    "phase11_closed": "6816ccde062facc80dda520bee8381e55689207b576845571980762902fcf561",
+    "phase14_trial": "6b74614b9b1f3e04a9b34e955316b53ae0b76457a633a67d2433ac56acb4539a"
+  },
+  "gateway_chat_sha256": "5f32431ebbc75eae377caef56d464c12489c9a20ab3ea18eb282327c818c3691",
+  "inputs_sha256": {
+    "benchmarks/engine_contract.py": "c19dbc7b2ad7c15321c980798d72775ec239fcc6f4b8c12c7883dbc0f62369e7",
+    "benchmarks/contract_replay.py": "c67bf1b6ee884e63164aa61c84ff7c8e4e036681f1ab499f84888081fc71d3f5",
+    "plans/phase16-engine-contract.md": "a96e64c87b6a5f652a43fa2b94d9c364e5f82dfdd2c20adaa5ed21c8e8375525",
+    "experiments/agent-replay-v1.json": "571c1b846f3c5c6a480ebe1b4978e3719c76e103638732e7f36d4680446b5058",
+    "benchmarks/gateway_trial.py": "b8178915d52e3c09b2e6460749e8175a941a94d27fbfc4a976bc1c3c05a832eb",
+    "benchmarks/decision_cases.py": "0b62769d9c52267adcf9f211f4bfdd7cbd12b031d1d17ec6f6b8d826621fe5ee",
+    "benchmarks/prefill_contention.py": "c35ba5d4dc329ef5e9d395eaadf3e9824bae37eccf752deb1351f5fea6fb5c94",
+    "benchmarks/trial.py": "ccf637d46a347aba662fc5a1ed43531be882d2006960291fe147253486ad96e7",
+    "benchmarks/sglang_trial.py": "bfebda82dfbf55d09ee53a2714352183c1392aa811c5e5a2577f70a988bd65b1",
+    "benchmarks/prefix_cache.py": "2bdcc1a5cc73efdac53d4ba9407e30529cdab53406bbda768ee9bfc3b2ba238f",
+    "experiments/baseline.json": "58c5d94e3248f5cdcf09ef095a7556e5ffc7e92e7a0bf90baf9f8d588ff34b40",
+    "experiments/prefill-contention.json": "f964b60fb8749e48ec23545bd1c24ecf58f34867dbf0f36296cc144148883ca3",
+    "results/2026-12-12-l4-disaggregation/offers.csv": "cd8afa8e4e019ef0d131ba7aff107052aace15545b067b8ce10e38def64174ce",
+    "results/2026-12-11-l4-sglang/provenance.json": "8afc585f9ef3a432a72b29e9314b4a7a47ea8da3db0cd02b85cfc9e7347f47a1",
+    "results/2026-12-11-l4-unified-gateway/provenance.json": "e411937596b69f07cdea286d5f2eb7037a829dca6f1afa07b1980b676f121c74",
+    "results/2026-12-12-l4-disaggregation/provenance.json": "feead5b805b31723243f51f3e8984c9aef192b36aa135ade8eb08b748e44ca17"
+  },
+  "portable_outputs_sha256": {
+    "requests.csv": "6f4a1dda74178d203e9f2ed7046b0b3a62567c32e86db8ed7207e35a07580db5",
+    "constraints.csv": "acd1f17e4f270cbf4676b6c899ed68d50da81b2864bb870c2d5c3aee4619cbe3",
+    "references.json": "ffebfe1eb244e0eba6a4b310e3e0916e9642df258e40a755710c27404a10f36f"
+  },
+  "verification": "The portable replay reproduced all three files byte for byte. Only the full archive run verified private event batches."
+}

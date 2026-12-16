@@ -1,0 +1,11 @@
+trace,split,workload,layout,history_lines,burst_root_ms,offered,initial_appends,later_appends,later_edits,later_prepends,state_versions,min_state_bytes,max_state_bytes,catalogs,reworded_candidates,ambiguous,illustrative_disagreements,withdrawals
+brief,dev,handoff,immutable,2,0,6,3,0,1,1,1,266,266,6,0,0,0,0
+locale,heldout,handoff,immutable,2,0,6,3,1,1,0,1,266,266,6,0,0,1,0
+balance,heldout,handoff,immutable,88,0,6,3,0,1,1,1,8256,8256,6,2,0,0,0
+digest,heldout,handoff,immutable,2,25,6,3,1,1,0,1,266,266,6,0,0,0,1
+partner,heldout,handoff,immutable,88,80,6,3,0,1,1,1,8256,8256,6,2,1,0,0
+sample,dev,verification,evolving,2,0,6,3,0,1,1,3,458,561,6,0,0,0,0
+columns,heldout,verification,evolving,2,0,6,3,1,1,0,3,471,574,6,0,0,1,0
+restart,heldout,verification,evolving,88,0,6,3,0,1,1,3,8470,8577,6,2,0,0,1
+ledger,heldout,verification,evolving,2,25,6,3,1,1,0,3,492,668,6,0,1,0,0
+retention,heldout,verification,evolving,88,80,6,3,0,1,1,3,8476,8587,6,2,0,0,0

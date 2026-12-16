@@ -1,0 +1,7 @@
+workload,arm,vs,median_points,median_rate,net_hot,net_other,delivery_win
+synthetic,refresh,native,0.0,0.006691,0,0,False
+synthetic,hold,native,0.0,0.013546,2,0,False
+synthetic,lmcache,old-native,0.0,-0.001083,0,0,False
+public,refresh,native,0.0,-0.003139,0,0,False
+public,hold,native,0.0,0.004217,0,0,False
+public,lmcache,old-native,0.0,0.001163,0,0,False

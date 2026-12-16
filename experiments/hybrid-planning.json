@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "seeds": [18201, 18202, 18203, 18204, 18205, 18206, 18207, 18208, 18209, 18210, 18211, 18212],
+  "rules": {
+    "hybrid": {"window": 2, "high": 0.5, "low": 0.25, "clear": 2},
+    "fast": {"window": 1, "high": 0.5, "low": 0.25, "clear": 2},
+    "slow": {"window": 4, "high": 0.5, "low": 0.25, "clear": 2},
+    "single_threshold": {"window": 2, "high": 0.5, "low": 0.5, "clear": 1}
+  },
+  "scenarios": {
+    "recurring": {},
+    "shift_6h": {"shift": 24},
+    "unpredictable": {"random_blocks": true},
+    "shift_late_3h": {"shift": -12},
+    "temporary": {"shift": 24, "start": 24, "end": 40},
+    "spike": {"shift": 24, "start": 18, "end": 19},
+    "short": {"shift": 24, "start": 18, "end": 20},
+    "tight_shift": {"shift": 24, "workers": 6},
+    "slow_switch_shift": {"shift": 24, "switch_intervals": 3},
+    "slow_service": {"service": "slow_service"},
+    "jitter_shift": {"shift": 24, "service": "jitter"}
+  },
+  "min_days": 9,
+  "retention_pp": 1,
+  "disruption_gain_pp": 2,
+  "protected_loss_pp": 2,
+  "detect_slots": 2,
+  "recover_slots": 4
+}

@@ -1,0 +1,21 @@
+{
+  "budget": 2048,
+  "slots": 8,
+  "context": 18432,
+  "repeats": 3,
+  "overdue_s": 12,
+  "starvation_s": 30,
+  "cache_window": 32,
+  "classes": {
+    "routing": {"input": 4096, "output": 10, "priority": -10, "deadline_s": 5, "prefix": 3072},
+    "interactive": {"input": 8192, "output": 500, "priority": 0, "deadline_s": 12, "prefix": 6144},
+    "background": {"input": 16384, "output": 1024, "priority": 10, "deadline_s": 30, "prefix": 12288},
+    "offline": {"input": 8192, "output": 2048, "priority": 20, "deadline_s": 45, "prefix": 4096}
+  },
+  "waves": [
+    {"start_s": 0, "spacing_s": 0.08, "classes": ["background","offline","interactive","routing","offline","background","interactive","routing"]},
+    {"start_s": 2, "spacing_s": 0.15, "classes": ["offline","background","background","offline","interactive","routing","interactive","routing"]},
+    {"start_s": 7.5, "spacing_s": 0.28, "classes": ["offline","background","interactive","routing","routing","interactive","background","offline"]}
+  ],
+  "policies": ["native-fcfs", "native-priority", "native-prefix", "gateway-fifo", "gateway-shortest", "gateway-deadline", "gateway-fair"]
+}

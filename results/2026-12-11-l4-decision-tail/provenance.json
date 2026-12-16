@@ -1,0 +1,111 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "memory": "23034 MiB",
+  "build": {
+    "DEC_MODEL": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+    "DEC_REV": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+    "backend_namespace": "09b8bc1f973bc809516c1137d448af0dd9c206552b152b02972b1ae9fc477565",
+    "decider": "strands-decider==0.4.0",
+    "requirement_lock_sha256": "50da04daaeb76da7e4a4954eeb0ff9532213805ae622ba263efc90f1a0eec4d1",
+    "dockerfile_sha256": "197711fe1bae1c207d6639caf7b396b61c36c7aba57f900c6ce3c7689b7d2042"
+  },
+  "preregistration_commit": "f2ea4863df5fb7c5e5f8f739f723b0c2a6d0f817",
+  "frozen_predictor_commit": "eb64e4bdd6b522c0e30bec5cb93f42b1859616a2",
+  "frozen_simulator_sha256": "c973b6231931694d37ebf0a040b662efa4dfbbce562a2610262b84724bc02153",
+  "replay_check": "All nine derived CSVs match the frozen code after correcting the status label for withdrawals scheduled after the pending cutoff. No such event occurred in the trial.",
+  "private_archives": [
+    {
+      "arm": "all",
+      "exit_code": 0,
+      "commit": "eb64e4bdd6b522c0e30bec5cb93f42b1859616a2",
+      "source_sha256": "2b26761623ddfdc776e9bab2d97fefefca2041ab8094e35608bde8ece2877f0e",
+      "manifest_sha256": "a98012933a0de23497feff38c8df8efac5b72728dfb6e5446389b0c8ea753ea5",
+      "files": 7,
+      "bytes": 3560888,
+      "gpu_samples": 323,
+      "peak_gpu_used_mib": 11764
+    }
+  ],
+  "collection": {
+    "last_device_sample_utc": "2026-12-12T06:15:45.213000+00:00",
+    "seconds_from_last_sample_to_termination_request": 38.787
+  },
+  "inputs_sha256": {
+    "results/2026-12-09-l4-scheduling/calibration.csv": "a43a68db3c0370d865b0e71a38c4f3232bdd4e5646a93d2d65eb06998abe4fbb",
+    "results/2026-12-10-l4-state-reuse/registrations.csv": "8cde5a56302214e10c1ffe931fd6ca23e1406ab366800c1dc3cc1dd03ae79bec",
+    "results/2026-12-11-l4-decision-scheduling/calibration.csv": "9a5f737c511f77c032b358378fda2ae0797a3758d98c23ea7a9bcf8a975966fc",
+    "results/2026-12-11-l4-cache-pressure/tiers.csv": "92f6160f546baa17375241f194532ffec3c29c54d5b2f532d1030647aa9c0de8",
+    "results/2026-12-11-l4-trace-replay/decisions.csv": "ca87eb32e021d9b2cbf361df4130135ca6ba2aa0929c0c01a8c3fa1ef6613298",
+    "results/2026-12-10-l4-overload/requests.csv": "ac983de20a2ffe50bd8a20cd290fb797b1a15a701c73e2a0765856f8a106e4d0",
+    "results/2026-12-10-l4-overload/repeats.csv": "2512b742f7a98b6a34df505a41b12426ce8b6560bc1048d12ef871107eb09b99",
+    "results/2026-12-11-l4-decision-scheduling/blocking.csv": "cc668d1bb151d9a6c0e8ed7d9e8bfdcb329f08449c68dad342a54fe271ac6312",
+    "results/2026-12-11-l4-decision-scheduling/runs.csv": "4742c63160d881eb2926c946b5a503631683a6e4410cc815d8f1738315147256",
+    "results/2026-12-11-l4-decision-scheduling/offers.csv": "5194f9b9d4527782c95644a1382cf7bffc4fbcd045d505d846ce3eecb3d79d85",
+    "experiments/agent-replay-v1.json": "571c1b846f3c5c6a480ebe1b4978e3719c76e103638732e7f36d4680446b5058",
+    "experiments/scheduling.json": "e95536752364ab049fbaf401f7cc89d06578d25669209302ec07980597b90289",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "serving/models.env": "597bc5f99557f37ab7e1ea7829da0daf5bbfa4bf743a7165f8a03216125f5e9d",
+    "experiments/fleet-anchors.json": "b7c64d32902879c474e67a0624fc2047fe72b4c288ce71f774336a07fc83f00d",
+    "experiments/fleet.json": "e8839702f7bf27d2e74d4179aa0a6e354b00083ce1623b741b24b05639b57f9d",
+    "results/2026-12-11-simulated-fleet/holdouts.csv": "f48ff77059185ec1bbbc35803a119e75d59f0174681655a337face253f6168a6",
+    "results/2026-12-11-l4-decision-scheduling/provenance.json": "e0a5d77b970d216d409adec3a0caa14af6e8f23ac5c5768ca8e23f6f56af7240",
+    "experiments/decisions.json": "93a68ef415c36ddcbc8a39b8b23f4855b87ecc0401f81c55a053c46e5336a5fc",
+    "benchmarks/tail_model.py": "ed341fc66bce2e343ec5238a01cb12903c12846becc532d4068218853f82bd6b",
+    "benchmarks/tail_cases.py": "5ef08b0dd08429cb8ca9e91f0af6e649c22cf3495b150d570178d60fd262ccc1",
+    "benchmarks/fleet_sim.py": "cec3e5cb12f677aa6783569a332e3431a4abee4f8039b96cfbfa99a742d8b03d",
+    "benchmarks/tail_trial.py": "446a213ff0f884572d29aabd7b2a9c1a7e9600867f961c0c6fd883e6d25ce9a5",
+    "plans/phase13-decision-tail.md": "fcb65652e6306fa82ca3d34f2bdb61d56693dd91b28a2e0c6a02eb2abb063e6c"
+  },
+  "observations_sha256": "e70f1db24bb6a07b23e8a05124b5ef21204180256fb90bff1331d8521c66a00e",
+  "controls_sha256": "18a169451d60f33424fc8a291e28dfc88e7584936471d4aacfee3119508a02f8",
+  "settings": {
+    "policy": "fifo",
+    "queue_capacity": 12,
+    "collect_ms": 4,
+    "max_batch": 16,
+    "adaptive": false,
+    "deadlines_ms": [
+      500,
+      1000
+    ],
+    "withdrawal_ms": 15,
+    "question_states": [
+      2,
+      12
+    ],
+    "question_offers_per_trial": 96,
+    "repeats": 3,
+    "peak_shift_ms": {
+      "early": -15,
+      "tie": 0,
+      "late": 15,
+      "omit": null
+    },
+    "holdout": [
+      "early",
+      "late"
+    ]
+  },
+  "lifecycle": {
+    "launch_utc": "2026-12-12T06:02:35+00:00",
+    "termination_requested_utc": "2026-12-12T06:16:24+00:00",
+    "teardown_verified_utc": "2026-12-12T06:23:05+00:00",
+    "seconds_to_termination_request": 829.0,
+    "seconds_to_verification": 1230.0,
+    "cutoff_minutes": 239,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.22512,
+    "upper_through_verification_usd": 0.33401,
+    "excludes": "EBS, public IPv4 and retained S3 storage"
+  }
+}

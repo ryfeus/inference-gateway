@@ -1,0 +1,125 @@
+{
+  "date_pacific": "2026-12-13",
+  "region": "us-west-2",
+  "same_zone": true,
+  "instances": 2,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_mib": 23034,
+  "model": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu132",
+    "cuda": "13.2",
+    "nixl_installed": "1.5.2",
+    "kv_transfer": false
+  },
+  "trace": {
+    "title": "Mooncake FAST'25 tool-agent, Qin et al.",
+    "revision": "f6efa278f3378df138c344f24754ace021e0f8e4",
+    "file": "FAST25-release/traces/toolagent_trace.jsonl",
+    "file_sha256": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71",
+    "transformation": "First 27 in order. Original offsets. Synthetic 512-token blocks. Inputs capped at 16384 and outputs at 16.",
+    "window_sha256": "3e27df909c0f9a361283d8ec063861017445ef76637f8cd6a29e1e2f939734a2"
+  },
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "release_scale": 0.08,
+  "batched_groups": 84,
+  "labeled_offers": 2268,
+  "public_offers": 567,
+  "internal_prefills": 32,
+  "serial_groups": 144,
+  "serial_offers": 36864,
+  "serial_triggers": 144,
+  "source_sha256": "1f937710d117d8346cd225e76576c8c8520dc036422513367cf66a16976c19cb",
+  "private_archives": [
+    {
+      "role": "trial",
+      "exit_code": 0,
+      "manifest_sha256": "0808bb8fcb0b4d05bbe3431ad70db2ee79bce2b4574154dbd00781813170f4ba",
+      "files": 315,
+      "bytes": 36762790
+    },
+    {
+      "role": "peer",
+      "exit_code": 0,
+      "manifest_sha256": "efb152918e323d19b3f7cbd0795a5056ca911919dde7a859f08e2748e80ffa14",
+      "files": 81,
+      "bytes": 21739526
+    }
+  ],
+  "methodology_sha256": {
+    "plans/phase17b-prefix-replication.md": "f7429bbda248ff31539a66eab94ee7fe9b3226d62b8fc9596a3683afedce81b6",
+    "experiments/replication-freeze.json": "1321fb2ca42537818fcedc59af5cacd7d845ce7b47808921e11c4f9b84ef4854",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "benchmarks/residency_pool.py": "dcc80bb5829a20cd061e2f70e6d34c63bea258c1902183572d0538b34fe4c0b3",
+    "benchmarks/residency_cases.py": "59118e49a526e3409e4d5f8fe4eb9438aaffae0f979bf27432b9a7488af3245e",
+    "benchmarks/route_cases.py": "f3b1ade7ed0f1b232df72d164f647312fc7ce5710579135f0f1a3daf6af0615e",
+    "benchmarks/route_pilot.py": "fcecfb7c5a38a644513a60268eb061b8604064b26667dd8a382efa3dab8db1f6",
+    "benchmarks/route_report.py": "cb8097fc9190af7b9c4e36101805424b3fc5c0ded8d3c137276aa5054d875bb4",
+    "benchmarks/route_trial.py": "52341b0d05708a714cdb278d6c2de6eb5cde4dcda1d8bf33fe43b7427ba854c7",
+    "benchmarks/fleet_sim.py": "cec3e5cb12f677aa6783569a332e3431a4abee4f8039b96cfbfa99a742d8b03d",
+    "benchmarks/fleet_calibration.py": "479a75706acc47a155bda64d26198dfcfae7ba4fc1ff5a1d2b36c84c2ab34299",
+    "scripts/phase14-trial.sh": "942b00ad5ad21972953ec141751c4d8a0e32fa2099a0ea0f021bfdf02783654f",
+    "scripts/run_pair.py": "5336b4fb7cbf13ff0a45718cd8c91ffaf852a35ac55b3a88e36d7ee55e071d6f",
+    "scripts/lab": "313fd9b07f5b7dcf551950949282f10255e32d0a61965f769eadbce744d8073d",
+    "benchmarks/replication_cases.py": "a73fe03a7b7a480f28fd248cf45f9b6751321d6aa406762e6c64e187a4048cd3",
+    "benchmarks/replication_figure.py": "d436ae0e592bc2fe0de6a1010d99627560df3e2bdc151d0b019a6f892b50a686",
+    "benchmarks/replication_forecast.py": "0b1f7823d7b212f8e864f6b6504452f57593833cca761f6d5bce9ff2bf38005c",
+    "benchmarks/replication_report.py": "2198dae619d5ffe7955514f1b730b2550698c5d221db1256ed51005e4f3545e1",
+    "benchmarks/replication_trial.py": "82c13acaccc83d51e64aa93241985d0e19626594dc226508c5f77f7b740537a1"
+  },
+  "published_sha256": {
+    "breakdown.csv": "fe83852b713a0a0d1b1deab1f0f1375907187617cce5f2a9817bba3fec1bc51e",
+    "comparisons.csv": "edd6f58860bb373ade891e5dbc9f2c057081eb25db7b1aaa2de394f98ba05380",
+    "controls/errors.csv": "9be2464b8aae39d76b21b7703c86e3d10b9246aa43b04f91db362092108ca975",
+    "controls/feedback.csv": "0b6d1086099ad3c697669e38a9af87ffa44e7b3cab9bbb5ec35377a11f954b51",
+    "controls/groups.csv": "9f9552b90f2d591dd27fcada3d2fb3e0f6325b2ecb6698b7aed5d40d6638d4fd",
+    "controls/replicas.csv": "1ffdbf79a285046c49a4b5496a97fe79b5bedc1aacc1193c5151504aed25ab20",
+    "controls/schedules.csv": "a7260e0ca6f8063a5f909ff49d3d206e25962420891c07551f2239f2ab2c2e5a",
+    "controls/sweeps.csv": "896bb687c720ab462b053b9c749f656b2c77afc5a3430469fadfcc1cd2f55489",
+    "errors.csv": "0fa0937b878f9905131a992567feea454f2f9b61bb6ef2c5e7fd584e007b607c",
+    "groups.csv": "6810fa99867d6bb16e6c998615801bca370c8a40e9c82d429aef1e1ddf63869e",
+    "intervention.png": "ba828ffb2633d449ca8a9676cfa593b8ef4c6aca7bea7763cfbba281f16f86cd",
+    "placement.png": "59a1792bae43e40dd427d43f23c9d5764a04469a93130fc9d1b88f6e730b223f",
+    "replicas.csv": "e014b2cb02bec548bb1317dc83f427725fcc50573f6cb6f6da661dcf40aff638",
+    "schedules.csv": "af677f4e54a32f8a04119e0b656de9e9e96bdb406b902be48508a220429c1c58"
+  },
+  "lifecycle": {
+    "authorized_seconds": 14400,
+    "launch_utc": "2026-12-13T15:55:13+00:00",
+    "both_cutoffs_utc": "2026-12-13T19:54:09Z",
+    "worker_completion_utc": [
+      "2026-12-13T18:17:51.088Z",
+      "2026-12-13T18:17:53.001Z"
+    ],
+    "collection": "Local collector lost connectivity. Resumed both successful original invocations, no additional workers or benchmark retries.",
+    "teardown_started_utc": "2026-12-13T19:19:01Z",
+    "teardown_apply_complete_utc": "2026-12-13T19:25:58Z",
+    "termination_verified_utc": "2026-12-13T19:26:00Z",
+    "teardown_verified_utc": "2026-12-13T19:26:05Z",
+    "seconds_through_verification": 12652,
+    "terminated_instances": 2,
+    "remaining_volumes": 0,
+    "remaining_temporary_groups": 0,
+    "remaining_schedules": 0,
+    "remaining_timer_policies": 0,
+    "remaining_trial_state_entries": 0,
+    "terraform_removed": 9,
+    "retained": "Private archives and reusable lab resources",
+    "on_demand_usd_hour_per_worker": 0.9776,
+    "estimate_through_verification_usd": 7.08,
+    "estimate_basis": "Both workers at full hourly cost through cleanup verification, two 220 GiB gp3 disks and public IPv4 addresses. Excludes archive charges. Not an invoice."
+  }
+}

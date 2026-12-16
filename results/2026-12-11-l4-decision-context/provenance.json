@@ -1,0 +1,115 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_total": "23034 MiB",
+  "device_memory": {
+    "decider": {
+      "samples": 115,
+      "peak_used_mib": 13748
+    },
+    "off": {
+      "samples": 533,
+      "peak_used_mib": 19116
+    },
+    "on": {
+      "samples": 99,
+      "peak_used_mib": 19116
+    }
+  },
+  "fixture_sha256": "ca36bad7527426881aab3eb9f6c3764dd813e3279251aac5151601c8bbf40b7b",
+  "seed": 8511,
+  "heldout_sessions": 12,
+  "unique_heldout_decisions": 24,
+  "heldout_repeats": 2,
+  "decider": {
+    "model": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+    "revision": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+    "dtype": "bfloat16",
+    "adapter": "frozen-state-v1",
+    "readout": "native CPU",
+    "attention": "prefix_bidir",
+    "validated_length": 32768,
+    "files": {
+      "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "readout.safetensors": "37b3f1c4670f1afb78007624e3ec2a2f55503d9b78602216e2f29a4cfb5111f6",
+      "decision_config.json": "3eafa83fff4e497b4283ef684e59b6928011584901ae2b273c78ccf975b59b00"
+    },
+    "versions": {
+      "strands-decider": "0.4.0",
+      "transformers": "5.27.0",
+      "torch": "2.15.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "qwen": {
+    "vllm_version": "0.35.0",
+    "gpu_kv_capacity_tokens": 76800,
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "image": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "dtype": "bfloat16",
+    "max_model_len": 32768,
+    "max_num_batched_tokens": 2048,
+    "max_num_seqs": 16,
+    "mode": "single-question constrained, greedy, one output token"
+  },
+  "private_archives": [
+    {
+      "arm": "decider",
+      "run": "20261211T165051Z-87cef9a7",
+      "source_sha256": "05d1184ae35aabfe22b8480663f8369a8917f4d743901378e4c723f540c820ad",
+      "manifest_sha256": "219d46bbd99d59c276c75edd69e88e218ece994b168176dd4ab77be1d8c14607",
+      "files": 250,
+      "bytes": 417963
+    },
+    {
+      "arm": "off-first",
+      "run": "20261211T170015Z-9e0d61ae",
+      "source_sha256": "b8fa5c4135f658f970d6c0efa7dc81dcd045d19cecf7145e1e69fa7346fe5d6e",
+      "manifest_sha256": "cb600994b7426e1fed032eece47febd41acfeb5f326dc9bef72f96bd7b8e7781",
+      "files": 3,
+      "bytes": 67
+    },
+    {
+      "arm": "off",
+      "run": "20261211T170124Z-06b1120e",
+      "source_sha256": "65618e4cd3f08812e067e935742b79c1c48ead0985f0ffe3a6e6b362e83c0e73",
+      "manifest_sha256": "03ae8adbab71535a06f250b230055a6a4d13421369f89549b18d8bd14ceade0f",
+      "files": 54,
+      "bytes": 208614
+    },
+    {
+      "arm": "on",
+      "run": "20261211T171710Z-bf191389",
+      "source_sha256": "5c7526e9ba41909f62e4e3b1bd4cbc988a966e4aca54ac06b5a5cb95ae40ca9b",
+      "manifest_sha256": "4535ecb6d315f59855d4d8db9a4785bf050d8f326d2bd01392e147b48dc9c086",
+      "files": 54,
+      "bytes": 194608
+    }
+  ],
+  "local_tracking_finished_runs": 10,
+  "historical_phase7_representation_manifest_sha256": "d00f7fa72593af51544efa90222558949a291da9bb711a512b267d3575658bed",
+  "verification": "Each raw archive and staged source snapshot independently restored from S3 and SHA-256 checked; successful arms returned status zero. The first Qwen launch returned status one before model execution.",
+  "lifecycle": {
+    "launch_utc": "2026-12-11T16:50:15+00:00",
+    "teardown_started_utc": "2026-12-11T17:19:23+00:00",
+    "ec2_termination_requested_utc": "2026-12-11T17:19:34+00:00",
+    "teardown_verified_utc": "2026-12-11T17:26:14+00:00",
+    "seconds_to_verification": 2159.0,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.47766622222222227,
+    "upper_estimate_through_verification_usd": 0.5862884444444445,
+    "basis": "EC2 launch to user-initiated shutdown timestamp",
+    "excludes": "EBS, IPv4 and retained S3 storage"
+  }
+}

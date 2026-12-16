@@ -1,0 +1,105 @@
+{
+  "date_pacific": "2026-12-13",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_mib": 23034,
+  "model": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "CACHE_IMAGE": "lmcache/vllm-openai@sha256:f9ee2d9fcd06091acaa6aad738b3ac467502979cee773a41b25332f4a7860324",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+  },
+  "versions": {
+    "native": "vLLM 0.35.0",
+    "comparison": "vLLM 0.34.0",
+    "host": "LMCache 0.5.9 MP, 8 GB LRU, legacy CUDA IPC",
+    "mp_pin_status": 404
+  },
+  "trace": {
+    "title": "Mooncake FAST'25 tool-agent, Qin et al.",
+    "revision": "f6efa278f3378df138c344f24754ace021e0f8e4",
+    "file": "FAST25-release/traces/toolagent_trace.jsonl",
+    "file_sha256": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71",
+    "transformation": "First 27 in order. Original offsets. Synthetic 512-token blocks. Inputs capped at 16384 and outputs at 16.",
+    "window_sha256": "3e27df909c0f9a361283d8ec063861017445ef76637f8cd6a29e1e2f939734a2"
+  },
+  "seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "logical_offers": 1512,
+  "refresh_calls": 30,
+  "segments": 84,
+  "private_archives": [
+    {
+      "arms": "native, hold, refresh, off, old-native and failed MP startup",
+      "exit_code": 1,
+      "source_sha256": "788567f6eb5326bc7bfbee79f667bbfffef35f27d25c010f70dc0f891cb1a40c",
+      "source_members_changed_from_first": [],
+      "manifest_sha256": "eb16c034e2ba6ee3a2c70e6b936bf6aba34ea0d63e3e08e87538c004dc2e4c7f",
+      "files": 109,
+      "bytes": 11332165
+    },
+    {
+      "arms": "old-off",
+      "exit_code": 0,
+      "source_sha256": "7d8eb1af6124fb8ce0004b58cc02f90198c6ae4afe25a2599bf098ef15d341f9",
+      "source_members_changed_from_first": [],
+      "manifest_sha256": "b758f6ae0d14c1bc485ea98d3bee34aaf294a41e71eed8fc2229c7fdab80172c",
+      "files": 30,
+      "bytes": 2246401
+    },
+    {
+      "arms": "lmcache",
+      "exit_code": 0,
+      "source_sha256": "99614c4ace99bc1887a921f30c466367c611a207c05b32ef251b1e4a25b827eb",
+      "source_members_changed_from_first": [
+        "scripts/phase17a-trial.sh",
+        "serving/phase2-engine.sh"
+      ],
+      "manifest_sha256": "5cad10d91dbeec52f2c3a548ad11100650d783901828f3e248a675b81f528269",
+      "files": 31,
+      "bytes": 2640708
+    }
+  ],
+  "methodology_sha256": {
+    "plans/phase17a-prefix-residency.md": "7f5d12a57b0a0f61601462a1d9b930f47688ceb05c88b0cf732648d3260d5394",
+    "experiments/residency-inputs.json": "ceb9ca02748a1be3b99278b55acdd08ec408e99cc1fc2726e4c95da038ff8dea",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "benchmarks/residency_cases.py": "59118e49a526e3409e4d5f8fe4eb9438aaffae0f979bf27432b9a7488af3245e",
+    "benchmarks/residency_pool.py": "dcc80bb5829a20cd061e2f70e6d34c63bea258c1902183572d0538b34fe4c0b3",
+    "benchmarks/residency_trial.py": "3912458d37c81e3892f5c84bd575950603497628fa7eaecb1fcf789644023d9e",
+    "benchmarks/residency_report.py": "999f384a3955773a86f466d708ac48ae0f162d99f07cf723da72f2bbad52afdb",
+    "benchmarks/residency_figure.py": "ea13d3fa7ea2350dbc52709296b8722e2e680589fe4778d2f5b7d6e9b423e2aa",
+    "scripts/phase17a-trial.sh": "0de3e49d023bd62e94658d828a2e7c0d116ffbeaa603ea9089ae66a45ead2245",
+    "serving/phase2-engine.sh": "12655c71dee8cbca5d8b8b1697602c1ba1031b9606ee5c38ad71c104100d10fc"
+  },
+  "published_sha256": {
+    "delivery.csv": "ec122b92e8dc65e6c599c91f01485abc80e4f20601d63eac59111b890e2c9600",
+    "hot.csv": "fc9e248e6d8110b2f4e80c5e0002462a7a437be617428b6ab2d002aafbfcff7c",
+    "paired.csv": "45e2190d2eee315808483d9252ea43820c28f4575295db2740e485b8df20d8f3",
+    "residency.png": "cdfa5bbc97194bc74e210f9b945dd86dead8a1e63f2cd68a762010b73d134a99",
+    "schedules.csv": "c83d7497b6c2324c68a4bc31fa079fbc9c0934a22c430d86cc16dbc839552996",
+    "segments.csv": "ac6247e94e2b5c4f9470617bd5eb4a5cb4bfeed9aba24f63c2e46383e35870d9"
+  },
+  "lifecycle": {
+    "authorized_seconds": 14400,
+    "launch_utc": "2026-12-13T14:22:09+00:00",
+    "cutoff_utc": "2026-12-13T18:21:08Z",
+    "teardown_started_utc": "2026-12-13T15:36:28Z",
+    "teardown_verified_utc": "2026-12-13T15:43:29Z",
+    "seconds_through_verification": 4880,
+    "instance": "terminated",
+    "remaining_volumes": 0,
+    "remaining_schedules": 0,
+    "remaining_trial_state_entries": 0,
+    "retained": "Private evidence and reusable lab resources",
+    "on_demand_usd_hour": 0.9776
+  }
+}

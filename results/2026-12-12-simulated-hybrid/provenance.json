@@ -1,0 +1,22 @@
+{
+  "phase": "18B",
+  "simulation": true,
+  "paid_workers": 0,
+  "inputs": {
+    "plans/phase18b-hybrid.md": "11a010dfd9de0613fab002263e0ad105f8a80fa22fa64bdca118c4351e65aa12",
+    "experiments/hybrid-planning.json": "2a6d00a697fd156a8b77d774082bb82807121d60ef30ec3f0851b0af37408d8f",
+    "results/2026-12-12-simulated-planning/provenance.json": "c38559b8ed570f8dcf92f7410d4447d4b014a799340043984b5df5f088e40018",
+    "benchmarks/hybrid_planner.py": "641de6cef3a18d2eed3ef5da7ee684317ba35516c9559c48a31bd9d3d5b6a9cc",
+    "benchmarks/hybrid_report.py": "1a166eb296734cf8d159f5914950f24d22f0bfde24e4a82ca162c1a7892b2fd6"
+  },
+  "phase18_matched_intervals": 8640,
+  "policy_days": 924,
+  "service_orderings_per_day": 3,
+  "archive_sha256": "af15a6750ca0501cf51e816abbb1b42f6a52154bf7ea92e3ace9ed9770342a98",
+  "tables": {
+    "days.csv": "e76e3e6a42b8b9c581b90f7795a13bb25a2a59ac809f69eb4062a9826c661817",
+    "tiers.csv": "9aed0f32d8d2743cf97b8bdb5400a70d2cf7f40408a5d2e6e21b479a670464db",
+    "summary.csv": "1a2207b4ee4daa30f2f0b8e8d35e8ef8101c72db5816edd862685a56e4fa8082",
+    "profiles.csv": "7c1c2283de4e3b3439a56cd85404f9a47d930ee0208c03f244325798884690d6"
+  }
+}

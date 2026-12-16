@@ -1,0 +1,152 @@
+{
+  "phase": 26,
+  "date_pacific": "2026-12-15",
+  "region": "us-west-2",
+  "workload": "synthetic",
+  "contract": "plans/phase26-scale.md",
+  "contract_commit": "cbda6a49fea2a6fcd6878e501ffba83ba120f793",
+  "source_commit": "c303baf04b4a48535a60cfef24f5d0ecff796f5b",
+  "configuration": {
+    "workers": 1,
+    "instance_type": "g6e.2xlarge",
+    "gpu": "NVIDIA L40S",
+    "driver": "620.70.10",
+    "device_memory_mib": 46068,
+    "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+    "revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "verified_weight_shards": 4,
+    "weight_precision": "FP8",
+    "activations_and_kv": "BF16",
+    "eager": true,
+    "max_num_seqs": 8,
+    "prefill_and_ramp_vllm": "0.35.0",
+    "cache_vllm": "0.34.0",
+    "lmcache": "0.5.9",
+    "bytes_per_kv_token": 98304,
+    "block_tokens": 16,
+    "null_blocks": 1,
+    "capacity": {
+      "blocks": 4544,
+      "slots": 72688,
+      "allocation": 7147094016,
+      "burst": 8192,
+      "lengths": [
+        4096,
+        8192,
+        16384,
+        32768
+      ],
+      "cache_context": 33792,
+      "scaled": 46512
+    },
+    "original_cap": 49152,
+    "scaling_reference_tokens": 76800
+  },
+  "archive": {
+    "verified_utc": "2026-12-15T22:55:54.315347+00:00",
+    "source_sha256": "21502286da814d4c4bc530afb1ff47301570b158b82d6d498991f056d902a10d",
+    "manifest_sha256": "ce3cda85e917d28f002183948c0ed0c94e0da316fb4f3e75aa7c195abc9c732c",
+    "files_verified": 748,
+    "files_including_manifest": 749,
+    "encrypted_source_and_manifest": true,
+    "all_public_access_blocks": true,
+    "exit_code": 0,
+    "snapshot_members_matching_commit": 21
+  },
+  "private_storage": "Retained verified source and worker outputs. Invocation records, raw data and MLflow tracking remain private.",
+  "measurements": {
+    "groups": {
+      "prefill": 27,
+      "cache": 72,
+      "ramp": 9
+    },
+    "offers_including_primes": {
+      "prefill": 144,
+      "cache": 72,
+      "ramp": 324
+    },
+    "primes": 36,
+    "offers_excluding_primes": 504,
+    "repeats": [
+      0,
+      1,
+      2
+    ],
+    "mlflow_finished": 36,
+    "identical_offline_replays": 2,
+    "historical_prefill_files": 511,
+    "historical_prefill_manifest_sha256": "4a3131cd71d9345e255bfcb1509f34c6620e2aae0ec9b561d7b239e559ec5343"
+  },
+  "lifecycle": {
+    "terraform_created": 4,
+    "clock_utc": "2026-12-15T21:03:29Z",
+    "launch_utc": "2026-12-15T21:03:36+00:00",
+    "encrypted_gp3_gib": 220,
+    "delete_on_termination": true,
+    "cutoff_minutes": {
+      "work": 207,
+      "host_shutdown": 225,
+      "scheduled_termination": 239,
+      "approved": 240
+    },
+    "collection_started_utc": "2026-12-15T21:04:20+00:00",
+    "original_invocation_only": true,
+    "collection_resumed": true,
+    "teardown_start_utc": "2026-12-15T22:55:55.097375+00:00",
+    "teardown_end_utc": "2026-12-15T23:02:33.478212+00:00",
+    "verified_utc": "2026-12-15T23:04:15.147203+00:00",
+    "terminated_workers": 1,
+    "remaining_scoped_resources": {
+      "volumes": 0,
+      "schedules": 0,
+      "policies": 0,
+      "state": 0
+    },
+    "seconds_to_verification": 7246.147203
+  },
+  "cost": {
+    "source": "AWS Price List, EC2 Linux On-Demand, Oregon, shared tenancy",
+    "catalog_published_utc": "2026-12-14T21:59:58Z",
+    "instance_usd_hour": 2.24208,
+    "ancillary_source": "results/2026-12-14-l4-validation/provenance.json",
+    "gp3_usd_gib_month": 0.08,
+    "month_hours": 720,
+    "ipv4_usd_hour": 0.005,
+    "approved_four_hour_estimate_usd": 9.09,
+    "bedrock_usd": 0,
+    "archive_usd": null,
+    "instance_usd": 4.5129,
+    "gp3_usd": 0.049202,
+    "ipv4_usd": 0.010064,
+    "lifecycle_upper_usd_excluding_archive": 4.58,
+    "basis": "All components charged from the Terraform start clock through the independent teardown check. Rounded up once to cents. Group tables use instance time through drain only. No invoice data."
+  },
+  "replay_inputs_sha256": {
+    "plans/phase26-scale.md": "f81fc4510cabcf7aed9b23d55a13ceeabf197c07a2ec0252fc83bdb55cd4cbdc",
+    "experiments/scale.json": "9ace0b7a0bf9efad337726f9d379798f68fc64cdc8121b1f04bd8192c67ce643",
+    "experiments/phase26-l4-prefill.csv": "51f2edf70153f2482c113b6ac38978f198fddfc02bebd81d21016f2cfd0c5b5b",
+    "results/2026-12-09-l4-prefill/repeats.csv": "c466ecf36954f16d11eae21a5e97e01cba4f222012a64b83593eeb00897b4869",
+    "results/2026-12-09-l4-prefix-cache/prefix-cache.csv": "f5dc8b8057493d843e8798643a0261d4de385bc6849d9a4600c39a1a1e63ca15",
+    "results/2026-12-10-l4-overload/repeats.csv": "2512b742f7a98b6a34df505a41b12426ce8b6560bc1048d12ef871107eb09b99",
+    "results/2026-12-14-l4-validation/provenance.json": "85f0db618ed109f141ba5ba4a960d70d2a853a49432bd244e070d7503a66f8ba",
+    "scripts/lab": "1f999a6cf9d1cec6c8587e28a7e5f3851f3995ab6537035fb27bb16847eb802f",
+    "scripts/run_live.py": "848fcb1d8eb62b8e89f9acf99265553e0a6ef631ca17c2194051f3f723a7e579",
+    "scripts/phase26_plan.py": "f4e60bae508d92a06abc8beb43adf60fc45d71f689d636a1308d2cf77feb8b70",
+    "scripts/phase26-trial.sh": "0ec4c7d9e8c39a9ff84f9f34125047f4594155e9d42b88d647936fa4bfb7f643",
+    "benchmarks/scale_trial.py": "6813826868f53ff6a5437d2d39475e6af5b60ed474a0b0d5e783fb906850c590",
+    "benchmarks/scale_report.py": "41415aa0f1c80cf1765a1192a992811c3c3bd94d685f98b0fec63b451f8fa5ba",
+    "benchmarks/overload_report.py": "664f8a4a1a3b88fb30dcc0975b30d5c1ac5fbd91ecbf9f0efd23bf522431dd07",
+    "benchmarks/cost_report.py": "fdece31c30756fa78e7d5dbd67bed96072eee21dcf402c3b8b9147c4b3ca0c15",
+    "uv.lock": "967f85a20a5f677cc166d6542d55667044fda639c81e445b1ff84e1a1ee2d833"
+  },
+  "published_sha256": {
+    "offers.csv": "05aab6c43a73aa745b2ac2897c740abcc6f14d2bbf694c8a8ede12abb004beff",
+    "groups.csv": "e7fe230615688100064a4d38a4d2be466f65dd16da45708f4bc8d3f90a9c4339",
+    "summary.csv": "8226c377bcfd25a0de889911a7d83bbdf5d442310131aec4d269797b20481e78",
+    "ratios.csv": "20c3c6462b693063b2b0fe73ba68ce01f5901999b60609099ec86046fad64da6",
+    "decisions.csv": "034fd62f07598f8b4cdeb25aaf531084e000e412166f1d29718fd69b731a8f86",
+    "scale.png": "79bfa715c44495f49b88290da1e24cbceb678cb2712a1f8fdaeea43d7db605a0",
+    "report.md": "bebdc57748b6716cabe572944b8e1f126519ac632c56dd35bdc09e69c356d8fc"
+  }
+}

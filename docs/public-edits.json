@@ -1,0 +1,98 @@
+{
+  "plans/phase13-decision-tail.md": {
+    "historical": "e606877c62f85ee87bc702092d4dd4af5a24a4fb6f1be3e67c6be05282c20d79",
+    "public": "fcb65652e6306fa82ca3d34f2bdb61d56693dd91b28a2e0c6a02eb2abb063e6c"
+  },
+  "plans/phase16-engine-contract.md": {
+    "historical": "b3ab279ed0b26b86dad6c876b9b92fa6481fb894ffb2aefe769d4beb3ce0bb4c",
+    "public": "a96e64c87b6a5f652a43fa2b94d9c364e5f82dfdd2c20adaa5ed21c8e8375525"
+  },
+  "plans/phase17a-prefix-residency.md": {
+    "historical": "362c5dde1c99ed2ef67ba8b8f5801a2c71ad0933c9a2c9c7afa0985013650a22",
+    "public": "7f5d12a57b0a0f61601462a1d9b930f47688ceb05c88b0cf732648d3260d5394"
+  },
+  "plans/phase17b-prefix-replication.md": {
+    "historical": "31921739bc846e2c6293164b410d234c1748686cdcf722aff4f211df9befe8c9",
+    "public": "f7429bbda248ff31539a66eab94ee7fe9b3226d62b8fc9596a3683afedce81b6"
+  },
+  "plans/phase18-fleet-planning.md": {
+    "historical": "57a4f19a23b9cd496b36f0e9981bebadc34f8fd689a4d39f53030615e04a73ae",
+    "public": "2abdd10fafb7c82e33d10a5b141a4e39c40369abd31b1d8ecea4f172545dfb4a"
+  },
+  "plans/phase18e-tier-errors.md": {
+    "historical": "ed7e09356fd440aec2ac83d618a83868cb02ae4c104a87a2530e03e9fa8ed5ec",
+    "public": "1394e77a33282abe09aa7a1b3a6fdd67e19ce68b83d90d632c0c9f3731b82885"
+  },
+  "plans/phase19-failover.md": {
+    "historical": "789f61afb8791dc856f9fc013578d362977ee4a3a790439adf4b96e533612f4b",
+    "public": "140d4e779bbaf25f3470b4608d840311580bb0a5fcb9db9de8f161e3830f67b9"
+  },
+  "plans/phase20-tier-budgets.md": {
+    "historical": "6c717411a63a7271a4851436d54e17e7fd765087e97f952e7665d8ff217b336d",
+    "public": "90a66508c6549166685ef60032df0c6514469228cc7d253fd177521c40110e3d"
+  },
+  "plans/phase21-gateway-overhead.md": {
+    "historical": "6c5c3b55fa30d15b4785200e09cb411c32561f5dd3cc95332307f1d194f02939",
+    "public": "e4aab838fe75400a0da7bd6a81aba3c835435becadff8a73aadefe94c0d6c032"
+  },
+  "plans/phase23-batching.md": {
+    "historical": "4e41f9585f6ff94d868424600a51ca598b3983ec771579c26145bef68b82d2e8",
+    "public": "44719002f0c2a6116b57fe225fbf36bd07af73c57e6277eb49f584f9d9db9b7e"
+  },
+  "plans/phase26-scale.md": {
+    "historical": "33255e03626707d8fedeb39c9914c8cf4f92583579506ff75ca26e32e8e4a8f6",
+    "public": "f81fc4510cabcf7aed9b23d55a13ceeabf197c07a2ec0252fc83bdb55cd4cbdc"
+  },
+  "results/2026-12-12-simulated-hybrid/provenance.json": {
+    "historical": "7a887742224dd4e21879cb3647b26902707cd1ea50ce8b09b259a085a1a33ac2",
+    "public": "e3aa4475ab9999724f90867167359dd05a6f93348434a407a015e3667b7e503e"
+  },
+  "results/2026-12-12-simulated-persistent/provenance.json": {
+    "historical": "c6f9913588080b773762aa36d6a88093e1297750f94359124bac54c38fe9a8d3",
+    "public": "1d1e2de7e1902039a23779c7e83bc4754477238ab6980cdedd65ebef40a66676"
+  },
+  "results/2026-12-12-simulated-planning/provenance.json": {
+    "historical": "9b3fdbf6d6bb3474e9280d4fc0f0e17e7174b634e4c2612ea0edea1207be90a7",
+    "public": "c38559b8ed570f8dcf92f7410d4447d4b014a799340043984b5df5f088e40018"
+  },
+  "results/2026-12-12-simulated-switching/provenance.json": {
+    "historical": "874ec819f04b032959629a862d11143a0f546098885782d6ae5024fd6fc6cb97",
+    "public": "7138bc58a8beb0d5803de47f847907240503c257fa2f4e4296c3eaf7eb41bccb"
+  },
+  "results/2026-12-13-l4-failover/provenance.json": {
+    "historical": "760dce424dd3a0d1fab647ea72ea18973658c4d73adcc03e64abdc7bfa4a5551",
+    "public": "880fa3e47ce557e2ba169a6daa9336d9da693222e10377a0c09b831d18ffdd6c"
+  },
+  "results/2026-12-13-l4-replication/provenance.json": {
+    "historical": "01e19d8688f47ec09532dd2e3b9286067de3bf5104f3b6f84e8c0e45eee8d947",
+    "public": "af98121104bf1e73500ad034975e0a7e0a47dfa41ab801b58fed5e6328217053"
+  },
+  "results/2026-12-13-l4-tier-budgets/provenance.json": {
+    "historical": "f45c3eb075a3fe8b87031db76fb22c9a78b3531cbf71b472c3775b6fe53368fd",
+    "public": "5f2042bfca87115a85a19f018349f5cafab490df9735c1cc6eec27be44c0b94d"
+  },
+  "results/2026-12-14-l4-batching/provenance.json": {
+    "historical": "a3ed0931d9c30ebd140a9dab2e70251ade6eff43298ee933da68b11dce696596",
+    "public": "242f3447f4c89affa72799b98df2dceccf98031768d40ea9a2368b236e6a6a85"
+  },
+  "results/2026-12-14-l4-gateway-overhead/provenance.json": {
+    "historical": "63c1ae008e2b26b8b2fec5d12bfb116257cf809571b72345073150094f07d545",
+    "public": "a70cae6521831b025fa0aef50c93be8ddac4c8247c5818cff6fbdf3694806e4b"
+  },
+  "results/2026-12-14-l4-validation/provenance.json": {
+    "historical": "6b538e739e97a5be3f63d183a9aef639190e2b013616fe0251b87290e0d589ac",
+    "public": "85f0db618ed109f141ba5ba4a960d70d2a853a49432bd244e070d7503a66f8ba"
+  },
+  "results/2026-12-15-l40s-scale/report.md": {
+    "historical": "b3d59be1b07718fda4f31681b2148c94e8760869bb2208b6202c9d1c1696b62a",
+    "public": "bebdc57748b6716cabe572944b8e1f126519ac632c56dd35bdc09e69c356d8fc"
+  },
+  "scripts/phase23_plan.py": {
+    "historical": "f6b3b6a564cc01ba55b87a1d529e52eb2a0bd930ddc0aeb788b14039009b269c",
+    "public": "cd5b78a45f2ce7ac8301c9e828682ff9036e01811a30240d78368bc52f2a6700"
+  },
+  "uv.lock": {
+    "historical": "f32936a4385abae6691aaf082bfa2ed76e50320137a142fdeff4eaef7a8e9e4f",
+    "public": "967f85a20a5f677cc166d6542d55667044fda639c81e445b1ff84e1a1ee2d833"
+  }
+}

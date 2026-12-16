@@ -1,0 +1,20 @@
+{
+  "release_after_tokens": 24,
+  "incumbent_output_tokens": 256,
+  "burst_prefix_tokens": 8192,
+  "burst_size": 4,
+  "max_model_len": 8448,
+  "repeats": 3,
+  "engines": [
+    {"budget": 2048, "slots": 8, "chunked": true, "incumbents": [4]},
+    {"budget": 16384, "slots": 8, "chunked": false, "incumbents": [4]},
+    {"budget": 512, "slots": 8, "chunked": true, "incumbents": [4]},
+    {"budget": 8192, "slots": 8, "chunked": true, "incumbents": [4]},
+    {"budget": 1024, "slots": 8, "chunked": true, "incumbents": [4]},
+    {"budget": 4096, "slots": 8, "chunked": true, "incumbents": [4]},
+    {"budget": 16384, "slots": 8, "chunked": true, "incumbents": [4]},
+    {"budget": 2048, "slots": 4, "chunked": true, "incumbents": [4]},
+    {"budget": 2048, "slots": 16, "chunked": true, "incumbents": [4]},
+    {"budget": 2048, "slots": 32, "chunked": true, "incumbents": [1,4,8,16,32]}
+  ]
+}

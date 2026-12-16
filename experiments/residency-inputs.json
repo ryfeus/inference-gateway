@@ -1,0 +1,50 @@
+{
+  "synthetic-1701-2048": {
+    "offers": "c6cddae3b83397fd1c07a1743388e67d5a5aa84b32739aabb074b486b03a7319",
+    "refresh": "e5f0fbf8439e11845367b995b533d9ad2703857fe42cae6ef27f67db6899eb53"
+  },
+  "synthetic-1701-4096": {
+    "offers": "a777155deab934c69166df98d60740c1d585be128f40f68493c5575780ab1b1f",
+    "refresh": "316209b330825c6224ea9e559a4d8ffa9261f450124cef877723d9c74028627f"
+  },
+  "synthetic-1701-8192": {
+    "offers": "51ed0ddef76663f59768ff314d9f36368ecad353a2550e6cbe36e3db700e36cd",
+    "refresh": "fcee88708a61d86c53e05b4a0c99f00ea06b573a93c714e54605208df54b757a"
+  },
+  "public-1701-6144": {
+    "offers": "27103a01d3e1e216c36a3bf05d4ed97b11e44971e84eee5b39b02e6f8c6958f9",
+    "refresh": "bb68dc2c25a627c9c46121c9be3a20209223700aea0ee067aac8869ba7d79ae8"
+  },
+  "synthetic-1702-2048": {
+    "offers": "843742b362e33418903e92529b8ef6e77cda5cbcaf71d064910e5810ef18f5c9",
+    "refresh": "f5cf7324f36655fbd7a673b01afb065c91f18189bf57d9320673498ffc8a21ff"
+  },
+  "synthetic-1702-4096": {
+    "offers": "39f393b783115056bc63a1d3ed8b6523b3f8c535fe55ad1fc8b6bdfbf114a631",
+    "refresh": "d478deb767611444e823fb45fcdfc106aa38fb2fd70a8f7940b69180248c8223"
+  },
+  "synthetic-1702-8192": {
+    "offers": "98400575f650fce6de5f62ece5387df73dd6aed1dbff3dfc3b1c62a5a43cc1dd",
+    "refresh": "f3c1e7f355f9f3e27ee1c49d106a3d0667459813a0902c35234f0edfdfdc3bf8"
+  },
+  "public-1702-6144": {
+    "offers": "0f973daea9d4581178914b6487256ca333bdecb554311973655d073c8784d95a",
+    "refresh": "d4929c2d161786bdbae6a360f278a75902f49222acda98ef487efd6979c5cf4b"
+  },
+  "synthetic-1703-2048": {
+    "offers": "faf0d644f88fbe935e01eef2a2a876264bb3db6221c9494ebb8fe5d37ef7b444",
+    "refresh": "e19b7775ce1eca41fff0d7569c67d4500ca17eb4372199034f695950f5f8a70f"
+  },
+  "synthetic-1703-4096": {
+    "offers": "dc37eef5efd0ccced28e6f84bf9082df5f6d77d99baed4878226d666afc3d1cd",
+    "refresh": "47c80ff46a7f18ecd203e4d2a6c837aef0ba796faf618a0c71c821383166088a"
+  },
+  "synthetic-1703-8192": {
+    "offers": "9a36c044d6147fe054523977a9859ac6a21dfba551162938f22303e14f2ace5e",
+    "refresh": "a481a531249ec2d1b938706c9c0c51450727c3d9c02e60b0a96c644a9f1593df"
+  },
+  "public-1703-6144": {
+    "offers": "c1d5cd27589c7f01528e8ae33c30295236f7721fdef9ceade23a4d657f1cf560",
+    "refresh": "c46ffd5dc161e54064de71a366ceb29549e8e39ae0d087d848f543a2efcc8773"
+  }
+}

@@ -1,0 +1,4 @@
+workload,condition,repeat,live_pending_before_pair,tool_ms,escalation_ms,live_tool,live_escalation,live_p95_ms,recorded_tool,recorded_escalation,recorded_over_500,recorded_p95_ms,swapped_tool,swapped_escalation,swapped_over_500,swapped_p95_ms
+handoff,late,0,10,6361.234277,6361.626434,expired,ok,799.477923,expired,ok,4,738.6592301,expired,ok,4,738.6592301
+handoff,late,1,11,6362.043932,6362.002499,rejected,ok,838.843616,rejected,ok,4,787.6731741,expired,rejected,3,423.8586223
+handoff,late,2,11,6361.43369,6361.471583,expired,rejected,454.293561,expired,rejected,3,423.6095963,rejected,ok,4,787.4241481

@@ -1,0 +1,104 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_total": "23034 MiB",
+  "runtime_source_commit": "80691c3aac8c6032fadef44d9b8a87b765255824",
+  "fixture_version": "agent-replay-v1",
+  "fixture_sha256": "571c1b846f3c5c6a480ebe1b4978e3719c76e103638732e7f36d4680446b5058",
+  "models": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "DEC_MODEL": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+    "DEC_REV": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+    "CLM_CODE_REV": "458fa3dcace4ea8b065289d03d4df12452ddd7aa",
+    "CLM_ENCODER": "Qwen/Qwen3-8B",
+    "CLM_ENCODER_REV": "b968826d9c46dd6066d109eabc6255188de91218",
+    "CLM_HEADS": "Contrastive-LM/CLM-v0.1-8B",
+    "CLM_HEADS_REV": "e939398d4556fcd9400c76fa8c5a513202f42b0a",
+    "CLM_HEAD_SHA": "b2b4a8c9c2d39263eff78a351eb909a342ce9b3bf21a3f07c1d1bf15f1c4eda5",
+    "qwen35_model": "Qwen/Qwen3.5-4B",
+    "qwen35_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "private_archives": [
+    {
+      "arm": "decider",
+      "source_sha256": "1e57d049fbeb94474fa570c59219205a5887f5759b30c6eee236a3df46f35087",
+      "manifest_sha256": "a1d91efc26ee68fc9dabf57e5e8b44d1d3927a9e5153c06b330f337b79b84067",
+      "files": 11,
+      "bytes": 1242698
+    },
+    {
+      "arm": "qwen35-off",
+      "source_sha256": "d5b07988212badd7a2af1b837f82d43a9d366828a3c44aa163b6fa4a2029dd4a",
+      "manifest_sha256": "e2a766e4262e0d96af19e86d397d0b2982f198f84b29038ca23db2d45310db62",
+      "files": 10,
+      "bytes": 466942
+    },
+    {
+      "arm": "qwen35-on",
+      "source_sha256": "8a4152f9a8479bb8e513a441e055ac9168664542380716669d8bdffb80928ce8",
+      "manifest_sha256": "9edc5d1c1ce3e7c63fff7129980637f4cc2fb5881216c56aedc52e148c6ba40a",
+      "files": 10,
+      "bytes": 879724
+    },
+    {
+      "arm": "clm",
+      "source_sha256": "3d6ee7700ba69a93443349a9161398f043e51274e6814568561c0057332993da",
+      "manifest_sha256": "111d3612c2f8965c8749ceb9f6980bcaf427bd2ad961b809782fed0e957dc7ab",
+      "files": 10,
+      "bytes": 1014964
+    }
+  ],
+  "engines": {
+    "decider": {
+      "backend_startup_seconds": 23.158,
+      "client_init_seconds": 8.235100000320017e-05,
+      "gpu_samples": 154,
+      "peak_gpu_used_mib": 10144
+    },
+    "qwen35-off": {
+      "backend_startup_seconds": 274.555,
+      "client_init_seconds": 0.44114037800000006,
+      "gpu_samples": 344,
+      "peak_gpu_used_mib": 19080
+    },
+    "qwen35-on": {
+      "backend_startup_seconds": 127.525,
+      "client_init_seconds": 0.4343172599999434,
+      "gpu_samples": 177,
+      "peak_gpu_used_mib": 18942
+    },
+    "clm": {
+      "backend_startup_seconds": 55.803,
+      "client_init_seconds": 1.4441498159999355,
+      "gpu_samples": 335,
+      "peak_gpu_used_mib": 20654
+    }
+  },
+  "lifecycle": {
+    "launch_utc": "2026-12-11T19:49:59+00:00",
+    "termination_requested_utc": "2026-12-11T20:25:37+00:00",
+    "teardown_verified_utc": "2026-12-11T20:32:27+00:00",
+    "seconds_to_termination_request": 2138.0,
+    "seconds_to_verification": 2548.0,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.5805857777777778,
+    "upper_through_verification_usd": 0.6919235555555556,
+    "excludes": "EBS, IPv4 and retained S3 storage"
+  },
+  "offers": {
+    "development": 192,
+    "heldout": 3072,
+    "unique_heldout": 48
+  },
+  "source_type": "constructed",
+  "gating": "Development replay before held-out in each engine. Two measured repeats per held-out cell."
+}

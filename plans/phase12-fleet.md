@@ -1,0 +1,16 @@
+# Phase 12 · Calibrated multi-worker simulation
+
+This is an offline discrete-event experiment. Use measured single-L4 inputs from the private lab. Provision no workers and change no serving routes. Publish a replayable fit, raw simulation archive with a checksum, paired results and limitations. Label all model outputs as simulated.
+
+## Hypotheses and checks fixed before fitting
+
+1. Reusing resident prefixes or frozen states can save work but concentrating arrivals on their owners can hurt deadlines. Test whether explicit replication offsets that cost after charging for transfers.
+2. Separating prefill from decode or state encoding from question evaluation can isolate short work. Compare with shared workers at equal total capacity. Vary bandwidth and capacity splits. Treat networking and model swaps as assumptions.
+3. Train only on Phase 4 isolated probes and native FCFS streams for generation, Phase 2B tier measurements, Phase 8 registration and query controls and Phase 8.6 calibration probes. Derive immutable state sizes and a fixed per-case correctness mask from Phase 9C. No training on Phase 5 or on Phase 8.6 ramps or blocking probes.
+4. Reserve all three Phase 5 unbounded traces and all four Phase 8.6 FIFO ramps as contention holdouts. Seed the same logical objects before the validation clock. Replay original open-loop arrivals, deadlines, cold traffic and withdrawals. Separately score the eight urgent-behind-encode probes. Check trace identities and counts. Targets per track are median absolute relative error at most 20% on useful completions/s and p95 completion latency, and mean absolute attainment error at most 10 percentage points. For blocking, target median absolute relative error at most 20% on elapsed time. Report every error and any misses without retuning. Show paired repeat ranges and perturb service costs by ±20%. Few constructed traces cannot establish production confidence intervals.
+
+## Event and measurement contract
+
+One worker runs one compute operation at a time. Use shared decode steps and length-compatible decision batches. Never interrupt an active state encode. Model finite byte budgets, protected active KV, LRU replacement, local CPU copies and model changes. Causal prefix hits reduce prefill. Frozen state identity includes the full snapshot. A changed snapshot requires a fresh encode. A worker can use a transferred object only after arrival. Resolve simultaneous events deterministically and reject duplicate offers. A withdrawn caller cannot recover capacity already spent.
+
+Replay the same cold offers across round robin, fewest outstanding requests, least estimated work, locality, priority, predicted completion and hotspot replication. Compare strict interactive pools and split stages. Charge cold work and drain to the scenario. Compare two-deadline generation success, useful output tokens/s and fixed-reference correct on-time decisions/s separately. Include each offered request in attainment even after cancellation, expiry or rejection. Count background registrations separately. Report queueing, class attainment, fairness, per-worker load, cache bytes, transfer work and estimated compute cost per useful completion. No claims about new predictions, semantic equivalence, live networks or physical fleet throughput.

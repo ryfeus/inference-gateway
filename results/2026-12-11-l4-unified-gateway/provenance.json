@@ -1,0 +1,136 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_total": "23034 MiB",
+  "runtime_source_commit": "5c86ab3e73890511b111505d9045d667134408fe",
+  "fixture_version": "agent-replay-v1",
+  "fixture_sha256": "571c1b846f3c5c6a480ebe1b4978e3719c76e103638732e7f36d4680446b5058",
+  "models": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "DEC_MODEL": "StrandsAgents/strands-decider-E2B-gemma4-v2-2611",
+    "DEC_REV": "eca68159a790d1e7ff93559d166dc3fbe24d5975",
+    "requirements_sha256": "50da04daaeb76da7e4a4954eeb0ff9532213805ae622ba263efc90f1a0eec4d1",
+    "dockerfile_sha256": "197711fe1bae1c207d6639caf7b396b61c36c7aba57f900c6ce3c7689b7d2042"
+  },
+  "private_archives": [
+    {
+      "arm": "gateway",
+      "source_sha256": "d3e3638b89a75031c211160e5f5c9241dc42a3f8f233aa56bb1978a6cf9a24fe",
+      "original_manifest_sha256": "49c2ac1e900fa1de457c30d2b7172d14e3a2c5eda95fb3aa5187637a64b847c5",
+      "closed_manifest_sha256": "6816ccde062facc80dda520bee8381e55689207b576845571980762902fcf561",
+      "files": 17,
+      "bytes": 860763
+    }
+  ],
+  "engines": {
+    "gateway": {
+      "gpu_samples": 828,
+      "peak_gpu_used_mib": 19268
+    }
+  },
+  "lifecycle": {
+    "launch_utc": "2026-12-11T23:14:55+00:00",
+    "termination_requested_utc": "2026-12-11T23:38:02+00:00",
+    "teardown_verified_utc": "2026-12-11T23:44:43+00:00",
+    "seconds_to_termination_request": 1387.0,
+    "seconds_to_verification": 1788.0,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.37664755555555557,
+    "upper_through_verification_usd": 0.4855413333333334,
+    "excludes": "EBS, IPv4 and retained S3 storage"
+  },
+  "offers": {
+    "labeled_decisions": 1728,
+    "cold_registrations": 168,
+    "unique_heldout": 48
+  },
+  "source_type": "constructed",
+  "repeats": 2,
+  "controls": {
+    "wave_sizes": [
+      1,
+      4,
+      24
+    ],
+    "paths": [
+      "direct",
+      "gateway"
+    ],
+    "order": [
+      "native",
+      "state",
+      "chat"
+    ],
+    "max_queue": 12,
+    "work_ms": 650,
+    "urgent_reserve": 3,
+    "shared_prefix_caching": false,
+    "gateway_active_waiting": {
+      "chat": [
+        4,
+        4
+      ],
+      "decision": [
+        4,
+        4
+      ],
+      "register": [
+        2,
+        2
+      ],
+      "urgent": [
+        3,
+        3
+      ],
+      "query": [
+        6,
+        6
+      ],
+      "delete": [
+        2,
+        2
+      ]
+    },
+    "objective_ms": [
+      500,
+      1000
+    ],
+    "ordered_passes": [
+      [
+        "direct",
+        "gateway"
+      ],
+      [
+        "gateway",
+        "direct"
+      ]
+    ],
+    "warmup_questions_excluded": 12,
+    "state_tier": "gpu",
+    "batching": "bucket",
+    "vllm_max_model_len": 4096,
+    "vllm_max_num_seqs": 16,
+    "vllm_max_tokens": 8,
+    "vllm_dtype": "bfloat16"
+  },
+  "verification": {
+    "archive_files_checked": 17,
+    "initial_mismatch": "gateway.log only, three lines appended after shutdown began",
+    "original_log_prefix_bytes": 221,
+    "closed_log_bytes": 347,
+    "source_equal_to_commit": true,
+    "mlflow_passes": 36,
+    "matched_completions": 668
+  }
+}

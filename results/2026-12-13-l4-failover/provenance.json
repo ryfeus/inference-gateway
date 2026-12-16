@@ -1,0 +1,109 @@
+{
+  "date_pacific": "2026-12-13",
+  "region": "us-west-2",
+  "same_zone": true,
+  "instances": 2,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_mib": 23034,
+  "model": {
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "config_sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0+cu132",
+    "cuda": "13.2",
+    "nixl_installed": "1.5.2",
+    "kv_transfer": false
+  },
+  "seeds": [
+    1901,
+    1902,
+    1903
+  ],
+  "groups": 492,
+  "logical_offers": 11724,
+  "attempts": 11949,
+  "submitted_generations": 11646,
+  "abandoned_generations": 96,
+  "duplicate_generations": 0,
+  "source_sha256": "339e4a01985bd1a4b72c0e76d4c75f1c928837e0b34eb8f20d8bfaced24f4fad",
+  "private_archives": [
+    {
+      "role": "trial",
+      "exit_code": 0,
+      "last_group_complete_utc": "2026-12-13T21:40:37Z",
+      "manifest_sha256": "1797400100ddd11696df0ffaa7766ad8babb8f070ef8dc85208e0129c548961d",
+      "files": 516,
+      "bytes": 28612583
+    },
+    {
+      "role": "peer",
+      "exit_code": 0,
+      "last_group_complete_utc": "2026-12-13T21:40:39Z",
+      "manifest_sha256": "0d29d9e928e884a33d4c8c453044f2ce55be385f1a3b190549caebf85fb9e05c",
+      "files": 21,
+      "bytes": 17206465
+    }
+  ],
+  "methodology_sha256": {
+    "plans/phase19-failover.md": "140d4e779bbaf25f3470b4608d840311580bb0a5fcb9db9de8f161e3830f67b9",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "benchmarks/residency_report.py": "999f384a3955773a86f466d708ac48ae0f162d99f07cf723da72f2bbad52afdb",
+    "benchmarks/replication_report.py": "2198dae619d5ffe7955514f1b730b2550698c5d221db1256ed51005e4f3545e1",
+    "benchmarks/route_cases.py": "f3b1ade7ed0f1b232df72d164f647312fc7ce5710579135f0f1a3daf6af0615e",
+    "benchmarks/route_report.py": "cb8097fc9190af7b9c4e36101805424b3fc5c0ded8d3c137276aa5054d875bb4",
+    "benchmarks/route_trial.py": "52341b0d05708a714cdb278d6c2de6eb5cde4dcda1d8bf33fe43b7427ba854c7",
+    "benchmarks/pressure_cases.py": "a5e1fc6ce7d1f73ed3ea99a0a872a4b892510faf017b39a1514fcc0a1d95d902",
+    "scripts/phase14-trial.sh": "0573dee0382b6440dd78c8667e10d74c1faf3d7d8b8ce3cc315538112f58b80d",
+    "scripts/run_pair.py": "ddf36673ac96e6def3efe5d02139f5964a726231e9a90db606f67041e4b13155",
+    "scripts/lab": "d73e17fd839bfc1f9df4f3435e3c4931caf9cd76c6c6a941820653782793785f",
+    "tests/unit/test_failover.py": "58c7d0d4c285eff188dee63b759f735227334cf7bd0637a34a23f3af629e10aa",
+    "benchmarks/failover_cases.py": "f56a663bc4e75aa4492f78a69cf80b572b46d5e596f2f83c2bb18ef4a5710d37",
+    "benchmarks/failover_figure.py": "23c78a9a3370a2f5a7958923912b774746c95bd87e2db31d9f42e86f80910f2a",
+    "benchmarks/failover_report.py": "924ab4ab5acd12f194bbe9e793059b238366efa4950b8cd046a8f80609dd7b2c",
+    "benchmarks/failover_trial.py": "1004e1d9164f4c0663b579e1c13c37e340cd079ff273f4b26aa51766111eb4cd"
+  },
+  "published_sha256": {
+    "comparisons.csv": "fef3f6a2138566c3d19198113c4ae5e264490709748af63b1c181e0d62f082c7",
+    "delivery.csv": "7cdbce4866d13e12038709411e73581c12c2a5dd06083260ee94142b5f0df7eb",
+    "failover.png": "6c56409a959d1a5a501b1eb44eb9d8d11a7387d841b885dc400105ac2d4f7370",
+    "groups.csv": "df3721f0f5effa0ecb6c23dc47f933e0fecbbf5e1a5c77f2c01badb1e6a0c1b4",
+    "recovery.png": "2ce1a004d6568ce693e15d10b4e68e22767e0407fb0908b71d0d1eb75b0b92f4",
+    "schedules.csv": "1c7a863deab13590ad1dd385339a09350e192728fb0fd5e9aa7120a8631c17e6",
+    "timeline.csv": "b20b7db480d6ffbec7dd0d0d4ba7b4ad5bb1177dc1f2406a7f811c35c0feebab",
+    "workers.csv": "b83575db049b40a6b0583e12c4447e104575ffaa3c59617dbc67d7197dbf5228"
+  },
+  "lifecycle": {
+    "authorized_seconds": 14400,
+    "launches_utc": [
+      "2026-12-13T20:04:41+00:00",
+      "2026-12-13T20:05:04+00:00"
+    ],
+    "both_cutoffs_utc": "2026-12-14T00:02:03Z",
+    "teardown_started_utc": "2026-12-13T21:41:09Z",
+    "teardown_apply_complete_utc": "2026-12-13T21:48:26Z",
+    "termination_verified_utc": "2026-12-13T21:48:29Z",
+    "teardown_verified_utc": "2026-12-13T21:48:35Z",
+    "seconds_through_verification": [
+      6234,
+      6211
+    ],
+    "terminated_instances": 2,
+    "remaining_volumes": 0,
+    "remaining_temporary_groups": 0,
+    "remaining_schedules": 0,
+    "remaining_timer_policies": 0,
+    "remaining_trial_state_entries": 0,
+    "terraform_removed": 9,
+    "retained": "Private archives and reusable lab resources",
+    "on_demand_usd_hour_per_worker": 0.9776,
+    "estimate_through_verification_usd": 3.48,
+    "estimate_basis": "Each worker at full hourly cost through cleanup verification with a 220 GiB gp3 disk and public IPv4. Excludes archive charges. Not an invoice."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "phase": "18D",
+  "simulation": true,
+  "paid_workers": 0,
+  "inputs": {
+    "plans/phase18d-persistent.md": "21922b1f822db360a2517c63e61960d56ff95dd1af4736e472c1d38c1179a995",
+    "experiments/persistent.json": "c4e40c55ae1baf8ceb79e8d87757dbfba58fe0bed0ab3f4a5667f2eb5f5db005",
+    "results/2026-12-12-simulated-switching/provenance.json": "7138bc58a8beb0d5803de47f847907240503c257fa2f4e4296c3eaf7eb41bccb",
+    "benchmarks/persistent_report.py": "bd64030943524d39b11d015bee66a71e0d39bb0c19da698db1bea5759c6eb6c5"
+  },
+  "phase18_matched_intervals": 8640,
+  "prior_days_excluded": 493,
+  "policy_days": 4080,
+  "service_orderings_per_day": 3,
+  "archive_sha256": "caae8ee52508f012529ac20996e39affc3f90ee52b34509cb6ea2982e42c8cdf",
+  "tables": {
+    "days.csv": "2c45d7e6969f04e4c242b61abf0b4b4cbc6694ae69eaaceea1e7f073ba9d8d7e",
+    "tiers.csv": "1e984251f01020237988093beeddd85c9b33faeb99117c5fa78268d7247aa550",
+    "events.csv": "09f6a7f982c0af385345dd75406522bb0f4e0b69f93985f3d5fc47b9343b0751",
+    "summary.csv": "ca6887f86ac6820e20e841f663bb2e1014a6a8fea19daa7aeea6dd59e2105b30",
+    "verdicts.csv": "f90b5d59187b9723a12ef4f1a8873bc433e32f3f9cdff667579cf226ddf65b47"
+  }
+}

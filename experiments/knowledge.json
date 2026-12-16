@@ -1,0 +1,31 @@
+{
+  "version": "field-guide-v1",
+  "domains": {
+    "wetland": [
+      ["Alder", "ochre", "marten", "silt", "Tuesday"],
+      ["Birch", "indigo", "heron", "reed", "Friday"],
+      ["Cedar", "amber", "otter", "clay", "Monday"],
+      ["Willow", "violet", "ibis", "peat", "Thursday"]
+    ],
+    "upland": [
+      ["Flint", "umber", "raven", "shale", "Friday"],
+      ["Mica", "silver", "lynx", "loam", "Monday"],
+      ["Slate", "coral", "wren", "grit", "Wednesday"],
+      ["Quartz", "azure", "hare", "sand", "Tuesday"]
+    ],
+    "coast": [
+      ["Beacon", "jade", "gull", "marl", "Thursday"],
+      ["Harbor", "copper", "seal", "shell", "Wednesday"],
+      ["Jetty", "ruby", "tern", "chalk", "Friday"],
+      ["Sound", "bronze", "puffin", "salt", "Monday"]
+    ]
+  },
+  "retrieval_k": 2,
+  "repeats": 3,
+  "concurrency": [1, 4, 8],
+  "scope": "field-crew",
+  "prompt_version": "field-qa-v1",
+  "hybrid_model": "Qwen/Qwen3.5-4B",
+  "hybrid_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "output_tokens": 20
+}

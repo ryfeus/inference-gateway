@@ -1,0 +1,11 @@
+{
+  "seed": 517,
+  "prefix_tokens": [4096, 8192, 16384, 32768],
+  "suffix_tokens": 16,
+  "output_tokens": 32,
+  "resident_concurrency": [1, 4],
+  "repeats": 3,
+  "max_model_len": 33792,
+  "chunk_size": 256,
+  "host_cache_gb": 8
+}

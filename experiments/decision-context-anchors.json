@@ -1,0 +1,62 @@
+[
+  {
+    "tokens": 1024,
+    "digest": "6c49b0e9147d8f4923c253ed0077e50a2eee0af22efcad890a7b7c7d14f04e68",
+    "choice": "route62",
+    "probabilities": {
+      "route50": 0.001,
+      "route45": 0.0014,
+      "route33": 0.0005,
+      "route22": 0.0146,
+      "route62": 0.9559,
+      "route41": 0.0009,
+      "route54": 0.0247,
+      "route16": 0.0011
+    }
+  },
+  {
+    "tokens": 4096,
+    "digest": "d5386e4f64729e27413b12016b753509136c25553b3cb66ba556a460288e5768",
+    "choice": "route03",
+    "probabilities": {
+      "route03": 0.9549,
+      "route11": 0.0111,
+      "route54": 0.0051,
+      "route35": 0.0072,
+      "route39": 0.0025,
+      "route32": 0.0029,
+      "route00": 0.0146,
+      "route21": 0.0017
+    }
+  },
+  {
+    "tokens": 8192,
+    "digest": "7d656deddfec4173757bac825f553961dae64a25792ac7ed2591c3bb503b0c92",
+    "choice": "route53",
+    "probabilities": {
+      "route45": 0.2398,
+      "route38": 0.0861,
+      "route53": 0.3273,
+      "route05": 0.1197,
+      "route57": 0.0423,
+      "route23": 0.0423,
+      "route49": 0.1037,
+      "route39": 0.0387
+    }
+  },
+  {
+    "tokens": 16384,
+    "digest": "d265cffffb6f60fc083d42676ede947c69d0d14461782ae39aaa907e6cbac7f3",
+    "choice": "route40",
+    "probabilities": {
+      "route00": 0.1077,
+      "route59": 0.1461,
+      "route30": 0.1388,
+      "route57": 0.1424,
+      "route25": 0.0806,
+      "route40": 0.1731,
+      "route54": 0.128,
+      "route43": 0.0834
+    }
+  }
+]

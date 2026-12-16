@@ -1,0 +1,5 @@
+policy,primary,recurring_pass,shift_6h_pass,unpredictable_pass,temporary_pass,quiet_days,reactive_slots,count_pass,time_pass,overall_pass
+hybrid,0,1,0,1,1,39,95,1,1,0
+fast,1,1,1,1,1,1,499,0,0,0
+capped,0,1,1,0,0,40,182,1,1,0
+selective,0,1,1,1,1,38,71,1,1,1

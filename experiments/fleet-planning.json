@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "workers": 8,
+  "interval_minutes": 15,
+  "intervals": 96,
+  "lookahead": 4,
+  "switch_intervals": 2,
+  "history_days": 3,
+  "seeds": [1801, 1802, 1803],
+  "weights": [2, 1, 2, 1],
+  "pools": ["interactive", "batch", "urgent", "regular"],
+  "levels": [1, 2, 3, 4],
+  "profiles": [
+    [1, 4, 1, 2], [1, 4, 1, 1], [4, 2, 2, 1], [4, 1, 2, 1],
+    [2, 1, 4, 1], [1, 1, 4, 2], [1, 2, 2, 4], [1, 2, 1, 4]
+  ],
+  "noise_probability": 0.15,
+  "burst_seconds": [180, 900, 45, 45],
+  "generation_pairs_per_level": [4, 2],
+  "decision_groups_per_level": 2,
+  "scenarios": {
+    "recurring": {},
+    "shift_6h": {"shift": 24},
+    "unpredictable": {"random_blocks": true},
+    "six_workers": {"workers": 6},
+    "instant": {"switch_intervals": 0},
+    "switch_45m": {"switch_intervals": 3},
+    "fast_service": {"scale": 0.8},
+    "slow_service": {"scale": 1.2},
+    "slow_link": {"link_gbps": 5},
+    "jitter": {"jitter_ms": 25}
+  },
+  "gain_pp": 2,
+  "protected_loss_pp": 2
+}

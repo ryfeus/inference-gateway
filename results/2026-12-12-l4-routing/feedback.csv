@@ -1,0 +1,9 @@
+order,policy,repeats_passed,sustained
+cycle,home,0,0
+cycle,fewest,0,0
+cycle,remaining,3,1
+cycle,guard,0,0
+shuffle,home,0,0
+shuffle,fewest,0,0
+shuffle,remaining,0,0
+shuffle,guard,0,0

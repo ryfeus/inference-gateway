@@ -1,0 +1,19 @@
+# Phase 9C · Realistic agent trace replay
+
+Measure whether state, prefix and candidate reuse pay off during short agent workflows with independent earlier constraints, corrections and overlapping arrivals. Use the versioned constructed fixture and pinned Phase 8–9B runtimes. Preserve the older fixtures and published baseline results.
+
+## Inputs, labels and time
+
+Provide a development trace and four held-out traces in each of two workloads. Handoffs reuse immutable policy states across questions and agents. Verification traces evolve via append, in-place edit and prepend. Keep task-specific observations in the immutable workload’s question, and in the evolving workload’s state. Reconstruct only the visible version. Every session releases three dependent pairs of questions spanning skill, retrieval, tool, escalation, completion and next action. The next pair waits for the previous pair to drain and its recorded release time. Fixed recorded observations drive branches in all arms. Gold actions, acceptable alternatives, evidence references and illustrative observed choices stay in the evaluator.
+
+Run a single-agent control and a four-agent arrival burst. Charge client waiting from eligibility, including time spent behind an eligible sibling or queued for the local engine. Keep closed-loop agent dependencies distinct from exogenous root offsets. Model a caller withdrawing selected speculative offers after a fixed interval. Skip them if already withdrawn at dispatch and drain work already in flight. Count withdrawn, rejected, failed, late and wrong offers in the denominator. Score accepted named alternatives. Report ambiguity separately. The six family-specific deadlines are 500 ms or 1,000 ms.
+
+## Matched arms and cache lifetime
+
+Compare Decider fresh singles, native joint calls on each co-available pair, and individually submitted GPU-registered queries. Cache one handle per exact state across a cohort, coalescing duplicate registration. Compare constrained Qwen3.5 single-question calls with prefix caching off/on, plus a cache-on latest-observation ablation on the same labels. Compare CLM-8B fresh and cached candidate projections with fresh state encoding. Its native Python client is serialized and its queue time counts in latency. Keep application caches empty before each cold cohort, retain them for one immediately repeated warm cohort, then release them. Record backend startup time separately. Run development before held-out, two held-out repeats. Use the measured wall time of the whole cohort as the goodput denominator.
+
+## Acceptance and lifecycle
+
+Validate complete unique offers in every arm, source/version identities, catalog order, gold and acceptable actions, timing and complete vectors for successful decisions. Keep evidence recall, parent links, disposition, native reuse counters, exact input hashes, timestamps, confidence and probability drift. Report cache working sets, reuse count and distance, intervals, state mutation and catalog churn distributions. Compute sustained end-to-end registration crossover against fresh matched singles at observed pair boundaries. Use the replay’s actual working set and arrival pattern for the Phase 8.6 handoff. Source patterns are authored from task handoffs, typed policy checks and artifact verification, with constructed times, histories and labels. No production telemetry is used.
+
+Run CPU temporal and failure tests and a small development replay first. Budget one Oregon g6.2xlarge for approximately 35–90 minutes at the latest verified $0.9776/hour, plus approximately $0.01–0.04 for the 220 GiB root disk, IPv4 and small retained archives. Use the independent four-hour cutoff. Restore archives and validate manifests, remove the worker, root volume and cutoff, and run the local verification suite.

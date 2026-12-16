@@ -1,0 +1,10 @@
+{
+  "seed": 517,
+  "concurrency": [1, 4, 8, 16],
+  "prompt_words": {"short": 96, "long": 1600},
+  "output_tokens": 32,
+  "requests": 32,
+  "repeats": 3,
+  "arrival_rate": 6,
+  "paired_repeats": 8
+}

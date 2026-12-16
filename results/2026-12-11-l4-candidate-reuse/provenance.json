@@ -1,0 +1,99 @@
+{
+  "date_pacific": "2026-12-11",
+  "region": "us-west-2",
+  "instances": 1,
+  "instance_type": "g6.2xlarge",
+  "gpu": "NVIDIA L4",
+  "driver": "620.70.10",
+  "gpu_total": "23034 MiB",
+  "gpu_memory_samples": 566,
+  "peak_used_mib": 20666,
+  "runtime_source_commit": "3a74b1a1c012f4fae391b7c3136fdaab07abb29b",
+  "upstream": {
+    "CLM_CODE_REV": "458fa3dcace4ea8b065289d03d4df12452ddd7aa",
+    "CLM_ENCODER": "Qwen/Qwen3-8B",
+    "CLM_ENCODER_REV": "b968826d9c46dd6066d109eabc6255188de91218",
+    "CLM_HEADS": "Contrastive-LM/CLM-v0.1-8B",
+    "CLM_HEADS_REV": "e939398d4556fcd9400c76fa8c5a513202f42b0a",
+    "CLM_HEAD_SHA": "b2b4a8c9c2d39263eff78a351eb909a342ce9b3bf21a3f07c1d1bf15f1c4eda5"
+  },
+  "image": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+  "dtype": "bfloat16",
+  "pooling": "last token",
+  "max_model_len": 8192,
+  "eager": true,
+  "prefix_caching": false,
+  "embedder_cache_size": 0,
+  "head_and_cache_device": "cpu",
+  "runtime_metadata": {
+    "head_dim": 512,
+    "logit_scale_exp": 100.0,
+    "reserved_bytes": 1048576,
+    "cpu_threads": 1,
+    "versions": {
+      "torch": "2.14.0+cu132",
+      "vllm": "0.35.0",
+      "numpy": "2.4.6",
+      "transformers": "5.25.1"
+    }
+  },
+  "token_audit": {
+    "receipts": 630,
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "state_tokens": {
+      "full": {
+        "min": 270,
+        "max": 3893
+      },
+      "summary": {
+        "min": 53,
+        "max": 85
+      },
+      "structured": {
+        "min": 53,
+        "max": 104
+      },
+      "catalog_0": {
+        "min": 21,
+        "max": 24
+      },
+      "catalog_2048": {
+        "min": 2070,
+        "max": 2073
+      }
+    }
+  },
+  "fixture_sha256": "ca36bad7527426881aab3eb9f6c3764dd813e3279251aac5151601c8bbf40b7b",
+  "unique_heldout_decisions": 24,
+  "heldout_repeats": 2,
+  "private_archives": [
+    {
+      "arm": "clm",
+      "run": "20261211T190317Z-fa242c36",
+      "source_sha256": "1e4d54eaf6cfe3debd5a9fc7caa24c17808eb80ec915dbe6ab83571b14465150",
+      "manifest_sha256": "53df2719a2a7b1b8d8f1b9e6baa40a2b36468eee4c7c9c67b97a622468a7c974",
+      "files": 10,
+      "bytes": 955697
+    }
+  ],
+  "tracking_finished_runs": 6,
+  "historical_baseline_commit": "ce415447be4f6b568699755c945a84bf118ecf18",
+  "historical_decisions_sha256": "c344828d6656600af3fd823fd9a061338f24e92c3d10d919cf5193cbc1128cff",
+  "lifecycle": {
+    "launch_utc": "2026-12-11T19:02:53+00:00",
+    "teardown_started_utc": "2026-12-11T19:22:26+00:00",
+    "ec2_termination_requested_utc": "2026-12-11T19:22:37+00:00",
+    "teardown_verified_utc": "2026-12-11T19:29:18+00:00",
+    "seconds_to_verification": 1585.0,
+    "instance": "terminated",
+    "root_volume_deleted": true,
+    "cutoff_removed": true
+  },
+  "estimated_cost": {
+    "oregon_on_demand_usd_per_hour": 0.9776,
+    "compute_usd": 0.3215217777777778,
+    "upper_estimate_through_verification_usd": 0.4304155555555556,
+    "basis": "EC2 launch to user-initiated shutdown timestamp",
+    "excludes": "EBS, IPv4 and retained S3 storage"
+  }
+}

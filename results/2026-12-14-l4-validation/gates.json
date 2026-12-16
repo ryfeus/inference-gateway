@@ -1,0 +1,20 @@
+{
+  "capacity": {
+    "cold_minus_predicted_pp": {
+      "1": 8.333333333333334,
+      "2": 43.75
+    },
+    "cold_within_ten_points": false,
+    "retained_extra_wins": [
+      3,
+      6,
+      4
+    ],
+    "retention_passed": true
+  },
+  "timing": {
+    "repeat_improvements": 3,
+    "reduction_pct": 97.18551740392442,
+    "passed": true
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "limitations": [
+    {
+      "area": "Public distribution",
+      "description": "Hardware results describe the original experiments. The public AWS configuration and runner adaptations have only been verified offline. Raw worker archives are excluded.",
+      "verification": "Use the portable controls or a separately authorized live trial and preserve its own checksums. See docs/live.md and results/README.md."
+    },
+    {
+      "area": "Phase 26 scale and cache transfer evidence",
+      "description": "Three directions held on a single L40S and FP8 Qwen3-30B-A3B. The GPU, model architecture, precision and cache capacity changed together. The historical L4 cache stages used different suffix indices and the first host probe lacked a loaded-chunk baseline. Free generation varied across prefill and admission policies. The scaled cap won on timely answers but lost to the original cap on timely output tokens.",
+      "verification": "See results/2026-12-15-l40s-scale/report.md and docs/phase26-scale.md. Compare policies within each setup. Preserve the 720 loaded chunks, matched suffixes and output checks. Count refusals against class delivery and report timely token volume separately. These stream validity tests cannot establish model quality or a general scaling law."
+    },
+    {
+      "area": "Phase 23 batching, interrupted streams and transfer",
+      "description": "All three tight cyclic interventions had overlapping scheduling. Several light controls did not. The busy cold fallback preserved all existing answers under the tested batched load. The FIFO loss of 270 pools two queue depths and only 135 belong to the five-ahead control. In three controlled losses, the caller observed explicit errors and partial tokens but final GPU counters were unavailable. Larger-GPU transfer remains untested.",
+      "verification": "See results/2026-12-14-l4-batching/report.md and docs/phase23-batching.md. Match depth and order, report actual overlap and never replay a partial POST. Check higher sustained load separately. Preserve the scope of the Phase 26 contract."
+    },
+    {
+      "area": "Phase 24 cost scope",
+      "description": "Compute per timely answer measures dedicated worker time through drain. Phases 1 and 3 use retrospective interactive limits. Archive request counts and retention charges are unavailable. Shared Phase 15 and 16 setup cannot be allocated to a policy.",
+      "verification": "See results/2026-12-14-cost/report.md and docs/phase24-cost.md. Verify both Phase 23 manifests, the ledger and teardown before pricing. Keep lifecycle bounds separate and charge the idle peer during residency."
+    },
+    {
+      "area": "L4 simulator calibration and rare routing stalls",
+      "description": "The updated one-worker profile missed only one of 48 wins in aggregate under high reuse but predicted 0.15 s routing p95 time to first token against 20.62 s measured. The retained scenario approximates identical immediate replays. It cannot infer residency, partial eviction or simultaneous admission order. Historical admission delays gave 24.51% median decision p95 error at ties and a 175.56% worst miss.",
+      "verification": "See results/2026-12-14-simulated-l4/report.md and service.csv. Validate fresh orders, cache pressure and per-class latency on independent hosts before using the profile for sizing. Keep reactive planning as the control."
+    },
+    {
+      "area": "Phase 22 live checks and remaining fleet assumptions",
+      "description": "Scheduled p95 estimates missed the 20% target on 12 of 18 simultaneous ramps. One shifted prediction missed by 93.44%. Each offset ran on a different host. At higher interactive load the single-worker prediction was 43.75 points below measured on-time delivery after reset. Immediate reuse always followed the identical burst. The eight-worker comparison still uses simulated multi-worker service, synthetic demand and unmeasured tiers.",
+      "verification": "See results/2026-12-14-l4-validation/report.md, predictions.csv, capacity.csv and policies.csv. Preserve original scores, observed-order diagnostics and whole waves. Use new arrival traces and multiple offsets on each worker before sizing a production fleet."
+    },
+    {
+      "area": "Phase 21 local arrival timing and correlated delays",
+      "description": "A 100 ms arrival span lowered median peak overlap from 24 to ten through the relay. Seventeen of 18 added delays above 100 ms occurred in one wave. The local trial uses paced responders with no GPU or model cache. Arrival spacing changes the offered workload and cannot establish the effect of delaying already queued requests.",
+      "verification": "See results/2026-12-14-cpu-arrival-timing/report.md and pairs.csv. Preserve repeat and wave identities, actual overlap and the same per-ID clocks. For live attribution, collect per-request engine times and compare sustained arrivals with matched placement, admission and cache state."
+    },
+    {
+      "area": "Phase 18E confirmation delay and recurring noise",
+      "description": "In simulation, checking two same-direction misses passed all six response tests but only two service tests. The second 15-minute interval accounted for 5,960 of 6,850 fewer timely interactive answers during the one-level increase. The rule also entered fallback 100 times on recurring days. Independent bursts, daily detector resets and 50.28% median error on decision p95 limit transfer to a physical fleet.",
+      "verification": "See results/2026-12-14-simulated-tier-errors/report.md, events.csv and alarms.csv. Preserve reactive planning, both switching limits and the matched histories. Test whether protecting the affected tier during confirmation can reduce early losses without more fallback entries on fresh days."
+    },
+    {
+      "area": "Phase 21 gateway overhead and response order",
+      "description": "The isolated adapter and synthetic completions differ from the earlier eight warm pairs. With 144 pairs per case, width 24 yields only six waves. Fixed destinations and cache hits leave response order free to change. A 338 ms p95 paired delay coexisted with 1.96 ms p95 gateway preparation for warm forwarding. The capped paths admitted only the first eight requests each repeat. Scheduler logs omit two positions of each terminal probe and show 120 scheduled decode positions beyond the disconnect counters.",
+      "verification": "See results/2026-12-14-l4-gateway-overhead/report.md, pairs.csv and schedules.csv. Test longer traces with independent waves, varied arrival jitter and per-request engine timestamps. Retain the fixed control, placement and cache audits, all-offer rates, signed close times and separate scheduled work."
+    },
+    {
+      "area": "Phase 20 tier budgets and burst coverage",
+      "description": "Equal budgets already met all batch deadlines in 30 of 36 matched comparisons. In the shared arms, alternating hosts and classes placed all new routing and background work on the first host. Synthetic stream validity cannot establish answer quality. P95 and worst ongoing gaps moved in opposite directions under heavy batch traffic. The final two unscored probe positions were absent from each scheduler log.",
+      "verification": "See results/2026-12-13-l4-tier-budgets/report.md and comparisons.csv. Reverse the shared host order and test bursts near the batch deadline with both tiers busy. Preserve placement audits, worst gaps, per-class rates, the terminal probes and the original acceptance rule."
+    },
+    {
+      "area": "Phase 19 failover evidence",
+      "description": "The paired trial used serial queues and preloaded fallback prefixes. Only the isolated driver could prove a local refusal preceded submission. The timeout withheld completed streams and termination stopped an idle serving process. Neither establishes safe replay after an in-flight failure. All 12 scheduler logs lacked their last two decode positions, although independent counters matched usage.",
+      "verification": "See results/2026-12-13-l4-failover/report.md, schedules.csv and docs/phase19-failover.md. Keep ordinary gateway POSTs single-attempt. Check scheduler flushing, concurrent arrivals and the ongoing cost of maintaining a warm spare separately. Preserve CPU cancellation and ambiguous-failure tests."
+    },
+    {
+      "area": "Phase 17B proactive replication",
+      "description": "The short public burst dispatched all predictor requests before the first completion and triggered zero copies. Class rotation and alternating hot positions affect placement. Copying changed 61 of 324 labeled placements. The serial eviction control alone cannot isolate eviction under batching. Batched scheduler logs missed 57 final decode positions and each serial log missed one 32-token tail.",
+      "verification": "See results/2026-12-13-l4-replication/report.md and both schedule tables. Keep the original window and controls. Test longer traces with confirmed copy exposure, fixed placement and measured delay under batching. Check final scheduler flushing against both workers’ counters."
+    },
+    {
+      "area": "Phase 17A residency and queueing",
+      "description": "In a serial FIFO, all first hot returns after 48K unique prefix tokens missed five seconds even with full GPU hits. Both extra timely answers from holding references came in one repeat. The installed MP connector lacks the legacy pin API. Each 0.35 scheduler log lacks its final two iterations. Long labeled prompts failed even with caching off.",
+      "verification": "See results/2026-12-13-l4-residency/report.md and schedules.csv. Preserve same-build full passes, verify repeated outputs and final scheduler flush, and check local residency, queue delay and useful delivery on each replica under concurrent load."
+    },
+    {
+      "area": "Phase 18D persistent demand shifts",
+      "description": "The 0.75 trigger does not accumulate evidence across intervals. It failed all six small-shift response criteria. Adding one interactive level doubled the usual demand in that tier, and on-time delivery fell to 37.67% versus 93.92% for reactive planning. Coarse synthetic levels and independent cold bursts limit generalization.",
+      "verification": "See results/2026-12-12-simulated-persistent/report.md and events.csv. Compare per-tier persistence against the frozen controls with small changes, paired unshifted demand, protected delivery during shifts and the Phase 18C switching limits."
+    },
+    {
+      "area": "Phase 18C switching limits",
+      "description": "The original 15-minute rule exceeded both recurring switching limits. A hard cap blocked all 40 evening responses. The 0.75 threshold passed the synthetic comparisons but could miss small sustained shifts. Daily resets, independent bursts and reused service estimates limit generalization.",
+      "verification": "See results/2026-12-12-simulated-switching/report.md and verdicts.csv. Phase 18D tested mild persistent changes on synthetic days. Check measured service variation and state carried across midnight separately."
+    },
+    {
+      "area": "Phase 18B hybrid forecast fallback",
+      "description": "The primary rule lost 2.40 points of on-time interactive delivery to reactive planning during an early peak that began with an empty error window. It can respond after short spikes end and cannot detect service slowdowns from demand errors alone. The faster diagnostic entered fallback 59 times on recurring days.",
+      "verification": "See results/2026-12-12-simulated-hybrid/report.md and profiles.csv. Phase 18C tests the 15-minute rule on new synthetic traces with explicit switching limits and shifts at different times. Measured service changes and continuous detector history remain open."
+    },
+    {
+      "area": "Phase 18 forecast-driven fleet planning",
+      "description": "The joint forecast missed the two-point improvement criterion. Shifting synthetic demand six hours earlier cost 9.21 points versus reactive planning. Independent cold bursts, cost-free role changes within a model, illustrative switch delays, a fixed correctness mask and the Phase 12 decision p95 error limit the result. Repeated service cells do not provide independent samples.",
+      "verification": "See results/2026-12-12-simulated-planning/report.md and comparison.csv. Validate on separate time-ordered demand traces, with continuous queues, state carryover, measured switches and role changes. Phase 18B compares an error-triggered fallback against the original controls on new synthetic days."
+    },
+    {
+      "area": "Phase 16 generation contract",
+      "description": "Both engines matched chat's 108/144 correct on time with the finite text grammar, but only 8/12 free streams matched between engines through 24 tokens. SGLang chat did not expose output IDs. One synthetic owner and serial execution cannot verify shared isolation or exact cancellation timing. The text grammar allows alternative tokenizations.",
+      "verification": "See results/2026-12-12-l4-engine-contract/report.md and results/2026-12-12-engine-contract/report.md. Preserve the token-only negative control. Test tenant isolation, cancellation under contention, exact token paths and multi-turn inputs before production adoption. Keep probability-bearing decisions separate."
+    },
+    {
+      "area": "Phase 15 placement and feedback",
+      "description": "The two-worker router won all 72 isolated choices but was vulnerable to sustained cache feedback with cyclic access at capacity. No shuffled trial passed that test. Every host log ended one 32-token iteration short. Response usage and independent counters covered the final request. Single-request FIFOs and a whole-record cache model omit batching, concurrent decode and heterogeneous workers.",
+      "verification": "See results/2026-12-12-l4-routing/report.md and schedules.csv. Preserve the clean hit, queue-only delay, spare record, both access orders and rejected offers. Test tighter routing crossovers, partial hits and batched traces before applying the estimator to larger fleets."
+    },
+    {
+      "area": "Phase 14 first-token delivery and KV handoff",
+      "description": "The FP8 split passed the registered criteria while new arrivals paused for 4.63 s at p95 after token one, versus 40 ms for full replicas. The producer delivered token one before the decoder loaded KV. FP8 also changed attention backend and cache capacity. Although all 108 labels matched, 76 of 180 other output sequences differed from round robin. These synthetic continuations lack answer labels.",
+      "verification": "See results/2026-12-12-l4-disaggregation/report.md and offers.csv. Keep the original comparison and add a token-two objective for interactive use. Measure decoder-side cache hits and transferred bytes separately, validate longer labeled tasks and repeat on the target network before selecting a production worker ratio."
+    },
+    {
+      "area": "Phase 2 prefix caching",
+      "description": "Phase 2B reproduced all 13 changed greedy sequences among the 96 original four-client comparisons. On both builds the focal 4K sequence changed in 10/10 concurrent cache-off batches versus solo. FP8 and BF16 KV agreed on every one-token label but differed on 16/42 synthetic 32-token outputs. The attention backend also changed.",
+      "verification": "See results/2026-12-11-l4-cache-pressure/report.md and shapes.csv. Scheduler traces show that equal client counts can produce different batches. Three final mixed batches lack complete scheduler logs. The exact numerical cause and impact on longer labeled tasks remain open."
+    },
+    {
+      "area": "Phase 6 independent document KV reuse",
+      "description": "Relocating independently encoded Qwen3 document KV changed greedy output on 33 of 72 matched reordered-document trials. Restoring the first 75% and recomputing each tail changed 36 of 72. The joint-forward references answered all 72 correctly.",
+      "verification": "See results/2026-12-10-l4-knowledge/report.md and document-restore.csv for the paired controls. A larger corpus and a content-aware selection of recomputed tokens remain open."
+    },
+    {
+      "area": "Phase 7 Strands Decider state reuse",
+      "description": "On the pinned CUDA BF16 backend the native within-request state reuse path and the full-pass reference chose the same label for 110 of 112 paired questions. Two closely scored choices changed in the 16,384-token, 16-question request. The largest absolute candidate-probability difference across all comparisons was 0.0146.",
+      "verification": "See results/2026-12-10-l4-decisions/reuse.csv and report.md. Future persistent-state work needs explicit probability tolerances and near-tie choice checks."
+    },
+    {
+      "area": "Phase 7 Qwen joint-output replay",
+      "description": "Greedy constrained Qwen reproduced 148 of 160 choices when sixteen four-client matrix cases were replayed at one client in a fresh server process. Joint accuracy changed from 37 to 38 correct. Splitting the same inputs into serial one-question calls changed both context and decoding and yielded 129 correct.",
+      "verification": "See results/2026-12-10-l4-decisions/representation.csv and report.md. The replay does not isolate batching from server restart or attribute the choice changes to a particular kernel."
+    },
+    {
+      "area": "Phase 8 cross-request Decider state",
+      "description": "Batched GPU-handle queries matched 345 of 348 full-pass choices across three repeats of 116 questions. The same 16K question changed on every repeat. Its full-pass winner led by 0.0038 and its cached candidates tied at the published four-decimal precision. The largest per-candidate difference across this batching comparison was 0.0187.",
+      "verification": "See results/2026-12-10-l4-state-reuse/choice-changes.csv and equivalence.csv. Matched serial and joint GPU/CPU paths reproduced all 696 probability vectors exactly. Near-tie choice stability across dispatch shapes remains open."
+    },
+    {
+      "area": "Phase 8.5 decision context generalization",
+      "description": "The latest-update summary retained every gold evidence event in 24 unique held-out decisions. Each constructed correction superseded the prior request. The corpus does not test a decision requiring several independent earlier facts. A 256-token recency window removed decisive evidence on 24 of 48 repeated offers.",
+      "verification": "See results/2026-12-11-l4-decision-context/report.md and paired.csv. Include cumulative evidence and corrections that preserve earlier constraints in Phase 9C before adopting latest-update selection as a general policy."
+    },
+    {
+      "area": "Phase 9A prefix-cache decision equivalence",
+      "description": "Qwen3.5 answered 153 of 160 historical ticket questions correctly with prefix caching both off and on, but caching changed two individual choices. Qwen3 kept all 144 paired agent choices while a candidate probability on a structured escalation correction shifted by 0.1792. Equal aggregate accuracy can hide individual choice or score drift.",
+      "verification": "See results/2026-12-11-l4-generative-decisions/report.md, ticket-pairs.csv and decisions.csv. Retain candidate-level comparisons for new architectures and thresholded decisions."
+    },
+    {
+      "area": "Phase 9B CLM candidate-cache equivalence",
+      "description": "On the fixed four-choice agent replay, cached CLM matched all 144 fresh choices. In the 2–64-action catalog controls, four of 135 cached choices changed. Two changes followed a partial edit and two occurred on entirely new descriptions with zero action hits. The maximum per-candidate probability delta was 0.01934.",
+      "verification": "See results/2026-12-11-l4-candidate-reuse/report.md and catalog-requests.csv. Measure repeated fresh scoring at fixed batch composition before attributing numerical drift to cached data or relying on tight score margins."
+    },
+    {
+      "area": "Phase 9C constructed agent replay",
+      "description": "Eight held-out constructed agents cover six operation families. Observations and caller withdrawals follow a fixed script. An identical warm replay can reuse evolving states across agents’ repeated runs. Production reuse and model-selected branch frequencies are unmeasured. A latest-observation-only prompt lost independent blocking conditions in three traces.",
+      "verification": "See results/2026-12-11-l4-trace-replay/report.md, decisions.csv and crossover.csv. Use the trace distributions as bounded scheduling inputs for Phase 8.6."
+    },
+    {
+      "area": "Phase 8.6 non-preemptive scheduling and cold admission",
+      "description": "Protecting urgent capacity admitted 16/28 cold registrations. The calibrated 4K encode exceeds the entire ordinary queue budget in this configuration. An urgent question arriving just after a 16K encode began waited 4.56 s. Shared dispatches still ran with 24 abandoned results. The marginal cost of those rows is unknown.",
+      "verification": "See results/2026-12-11-l4-decision-scheduling/report.md, offers.csv and calibration.csv. The constructed ramps run in-process with a 1K–4K encoding calibration. Gateway overhead, oversized-state admission and long-state extrapolation need separate validation."
+    },
+    {
+      "area": "Phase 11 state admission and probability stability",
+      "description": "At 24 requests per wave the gateway rejected 24/48 urgent questions. Total correct on-time deliveries rose to 64/96 while urgent deliveries fell from 43 to 20 of 48. Although all 28 matched state choices agreed, 22 probability vectors changed. The maximum absolute candidate shift reached 0.0184 between repeats on the gateway alone. A disconnect cannot guarantee termination of active GPU work.",
+      "verification": "See results/2026-12-11-l4-unified-gateway/report.md, classes.csv and repeatability.csv. Measure both classes before tuning the urgent pool. Owner isolation assumes one trusted host with private backends. GPU engines were resident sequentially."
+    },
+    {
+      "area": "Phase 10 cross-engine output differences",
+      "description": "All 360 labeled single-token retrievals matched. With caching disabled, SGLang outputs differed from the Phase 3 vLLM streams on 32/48 separate-batch and 27/48 mixed-batch comparisons. Prefix and priority scheduling changed 6/72 and 4/72 outputs respectively across engines. The trials used different attention backends and scheduling semantics. All four missed routing deadlines under SGLang priority occurred in one repeat.",
+      "verification": "See results/2026-12-11-l4-sglang/report.md, prefill-pairs.csv, offers.csv and classes.csv. Compare first differing positions with the paired input digests. The long prompts match by token IDs. The short chat controls match by message and token count. Longer labeled generations are needed to assess quality. Compare pooled tails and per-repeat p95s before generalizing to other traces."
+    },
+    {
+      "area": "Phase 12 simulated decision latency and fleet assumptions",
+      "description": "The single-worker simulation underestimated completed decision p95 on all four Phase 8.6 FIFO ramps. Median absolute relative error was 50.28% against a 20% target. Handoff p95 was 242 ms simulated versus 825 and 868 ms measured. The fit uses proxy state lengths, deterministic service costs and a fixed Phase 9C correctness mask. Fleet bandwidth, transfers and switching delays are assumptions.",
+      "verification": "See results/2026-12-11-simulated-fleet/holdouts.csv and docs/phase12-simulation.md. Preserve this error record. Check queue expiry, formation of compatible batches and registration contention on independent traces before using latency estimates to size a fleet."
+    },
+    {
+      "area": "Phase 13 decision p95 at simultaneous releases",
+      "description": "The calibrated model passed the early and late test with 7.04% median p95 error but missed two late handoff repeats by 47–50%. At simultaneous releases the median error was 53.63%. A sub-millisecond change in admission order can change whether the fourth slow decision completes. Recorded admission times help explain this after the fact. They are unavailable for forecasting.",
+      "verification": "See results/2026-12-11-l4-decision-tail/report.md, validation.csv and admission.csv. These schedules reuse two constructed workloads on one L4. Check uncertainty and admission order against independent traces before using the model for fleet sizing."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "kv_bytes": 2717908992,
+  "lengths": [64, 128, 256, 512, 1024, 2048, 4096],
+  "prefix": 1024,
+  "working_sets": [4, 16, 24, 40, 4],
+  "sweeps": 3,
+  "deadline_ms": 150,
+  "tier_repeats": 3,
+  "historical": [[4096, 0], [8192, 1], [8192, 2], [32768, 1]],
+  "historical_replay": "20261209T204720Z-f2e16601"
+}

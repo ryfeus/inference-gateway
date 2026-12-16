@@ -1,0 +1,5 @@
+arm,hits,first_deadlines,wins,median_queue_ms,status
+native,0,1,1,4292.327683,weakened
+hold,9,0,0,4376.750778,confirmed
+refresh,9,0,0,5656.392994,confirmed
+off,0,0,0,4441.854834,confirmed

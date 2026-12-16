@@ -1,0 +1,86 @@
+{
+  "date_pacific": "2026-12-12",
+  "phase": 16,
+  "shared_lab": {
+    "instances": 2,
+    "instance_type": "g6.2xlarge",
+    "region": "us-west-2",
+    "same_availability_zone": true,
+    "gpu": "NVIDIA L4, 23034 MiB",
+    "driver": "620.70.10",
+    "approved_minutes": 360,
+    "lab_minutes": 240,
+    "latest_work_minutes": 207,
+    "launch_utc": "2026-12-12T22:48:46+00:00",
+    "independent_scheduled_cutoffs_utc": [
+      "2026-12-13T02:47:42Z",
+      "2026-12-13T02:47:42Z"
+    ],
+    "teardown_started_utc": "2026-12-13T00:17:05Z",
+    "teardown_finished_utc": "2026-12-13T00:24:02Z",
+    "verified_utc": "2026-12-13T00:24:14Z",
+    "terminated": 2,
+    "root_volumes_remaining": 0,
+    "pair_security_groups_remaining": 0,
+    "lab_schedules_remaining": 0,
+    "terraform_temporary_resources_remaining": 0,
+    "elapsed_to_final_check_seconds": 5728,
+    "historical_compute_estimate_usd": 3.11,
+    "cost_scope": "One shared pair across Phases 15 and 16. Count this estimate once. Uses the Phase 14 historical rate of $0.9776 per instance hour through the verification time. Excludes network, IP and storage. Billing was not queried."
+  },
+  "build": {
+    "GEN_MODEL": "Qwen/Qwen3-4B-Instruct-2507",
+    "GEN_REV": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "VLLM_IMAGE": "vllm/vllm-openai@sha256:2bc6605febd23ee04e059289f098f85346c403fb43c674df16279ed1aeb7d9ff",
+    "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "SGLANG_IMAGE": "lmsysorg/sglang@sha256:e48aa4d5616bcd0c6e817a91625b0664148b389be8d542fc987021ac8a0a2475",
+    "SGLANG_VERSION": "1.0.0"
+  },
+  "private_archives": [
+    {
+      "source_sha256": "eb840c709e5d66ba1c3f329a2a9337f4708f196e1e351471f6193cba2f99af31",
+      "source_restore_equal": true,
+      "source_files": {
+        "scripts/phase14-trial.sh": "c5782ea66562b2ce581b01d30d6e135eb39741a8d9aaa967406d2be5dfaa56ef",
+        "scripts/run_pair.py": "6676af704dc95c98d3d46adf2339f7a64944e121f24bd70179f10979117059d7",
+        "plans/phase16-live.md": "446392186cb0f9e89d9f82b806c6af0f3cb1b4285f61a045f0c4bed134d5fbb8",
+        "scripts/phase16-trial.sh": "44d1b1ca9bdbb9645a57099fc416a22f487d123ede2f2df1e9175ceaac90c1b2",
+        "benchmarks/contract_trial.py": "21e4be3a24c156e5bdd832f1c46cde1ede80b036978f8e13883f6ca1fed70a64",
+        "benchmarks/engine_contract.py": "c19dbc7b2ad7c15321c980798d72775ec239fcc6f4b8c12c7883dbc0f62369e7"
+      },
+      "workers": {
+        "trial": {
+          "files": 47,
+          "manifest_sha256": "f6f464bcfcb2c8beb0a9f66f702c08198dc8750a90e8573c233616e2c9f42ca9",
+          "exit_code": 0,
+          "versions": {
+            "vllm": "0.35.0",
+            "torch": "2.14.0+cu132",
+            "tokenizers": "0.23.3",
+            "transformers": "5.25.1"
+          }
+        },
+        "peer": {
+          "files": 48,
+          "manifest_sha256": "21f28a8b2edeb37dd3d9661a50d76dcebff9d1e6bb283952b87c76f20518247d",
+          "exit_code": 0,
+          "versions": {
+            "sglang": "1.0.0",
+            "torch": "2.14.1+cu130",
+            "tokenizers": "0.23.2",
+            "transformers": "5.19.0"
+          }
+        }
+      }
+    }
+  ],
+  "reduction_sha256": {
+    "contract_report": "b81a64c622d005c2aeb10d4d9c8413e56eb7471ccdd333e7de12b776b49cc1f8"
+  },
+  "tables_sha256": {
+    "controls.csv": "4d649ed601cca968f62eacafe3245f429192b5e8d7dbff9081baaa6d39fd0238",
+    "cross-engine.csv": "2023f7b4461596d58ca60511a303b7fc3c42d7552aa0e52a9652d1aa7c7ab6e2",
+    "offers.csv": "ec3dc50cc3e99cf715f247a39e93b045aa64f5d3ca35d7333638bb9f1a574b36",
+    "summary.csv": "4885fa4eda57ff7099e6248050fd0abaa39ffac5cd69b2ac6ffa4e6b48401ab5"
+  }
+}

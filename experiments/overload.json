@@ -1,0 +1,20 @@
+{
+  "repeats": 3,
+  "dispatch_slots": 4,
+  "waiting_limit": 4,
+  "outstanding_token_limit": 49152,
+  "priority_reserved": 2,
+  "classes": {
+    "routing": {"ttft_s": 5, "completion_s": 10},
+    "interactive": {"ttft_s": 12, "completion_s": 45},
+    "background": {"ttft_s": 30, "completion_s": 100},
+    "offline": {"ttft_s": 45, "completion_s": 170}
+  },
+  "stages": [
+    {"name": "low", "offers": 4, "spacing_s": 21},
+    {"name": "rising", "offers": 8, "spacing_s": 8},
+    {"name": "peak", "offers": 16, "spacing_s": 2},
+    {"name": "recovery", "offers": 8, "spacing_s": 21}
+  ],
+  "policies": ["unbounded", "bounded-queue", "token-budget", "cache-aware", "priority-aware", "deadline-aware"]
+}

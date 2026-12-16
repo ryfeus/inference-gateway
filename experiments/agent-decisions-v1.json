@@ -1,0 +1,736 @@
+{
+  "version": "agent-decisions-v1",
+  "seed": 8511,
+  "repeats": 2,
+  "recent_tokens": 256,
+  "retrieval_events": 2,
+  "slo_ms": {
+    "routing": 500,
+    "workflow": 1000
+  },
+  "provenance": "Constructed service-desk sessions; no production records.",
+  "families": {
+    "skill": {
+      "question": "Which skill should own the request?",
+      "candidates": {
+        "translation": "Change language",
+        "summarization": "Condense content",
+        "editing": "Improve prose",
+        "extraction": "Pull out named facts"
+      }
+    },
+    "tool": {
+      "question": "Which tool should execute this action?",
+      "candidates": {
+        "calendar": "Manage meetings",
+        "mail": "Send correspondence",
+        "ledger": "Post accounting entries",
+        "tracker": "Manage work tickets"
+      }
+    },
+    "retrieval": {
+      "question": "Which collection should supply the evidence?",
+      "candidates": {
+        "hr": "Staff benefits and policies",
+        "runbooks": "Service operations guides",
+        "contracts": "Signed commercial agreements",
+        "catalog": "Product specifications"
+      }
+    },
+    "escalation": {
+      "question": "Pick the lowest tier that satisfies policy: routine lookup goes to basic, multi-source reasoning to advanced, final authorization to a human, missing requirements to clarification.",
+      "candidates": {
+        "basic": "Routine lookup",
+        "advanced": "Reason across sources",
+        "human": "Final authorization",
+        "clarify": "Ask for missing information"
+      }
+    },
+    "completion": {
+      "question": "What is the task's status given the latest evidence?",
+      "candidates": {
+        "done": "Verified success",
+        "working": "Execution continues",
+        "blocked": "Needs outside input",
+        "failed": "Terminal unsuccessful result"
+      }
+    },
+    "next_action": {
+      "question": "What should the operator do next?",
+      "candidates": {
+        "verify": "Run the acceptance check.",
+        "release": "Send the approved deliverable.",
+        "retry": "Repeat the interrupted build.",
+        "request_input": "Ask the owner for missing requirements."
+      }
+    }
+  },
+  "traces": [
+    {
+      "trace_id": "skill-bulletin",
+      "split": "dev",
+      "family": "skill",
+      "subject": "bulletin",
+      "goal": "Handle the current bulletin work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "editing",
+        "summarization",
+        "translation",
+        "extraction"
+      ],
+      "slo_class": "routing",
+      "archive_words": 160,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The editor wants a French version of the notice.",
+          "gold": "translation",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The editor now needs only the dates mentioned in the notice.",
+          "gold": "extraction",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "skill-minutes",
+      "split": "heldout",
+      "family": "skill",
+      "subject": "minutes",
+      "goal": "Handle the current minutes work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "extraction",
+        "translation",
+        "editing",
+        "summarization"
+      ],
+      "slo_class": "routing",
+      "archive_words": 820,
+      "background_events": 10,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The chair wants a brief account of the meeting.",
+          "gold": "summarization",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The chair now wants the full minutes in German.",
+          "gold": "translation",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "skill-handbook",
+      "split": "heldout",
+      "family": "skill",
+      "subject": "handbook",
+      "goal": "Handle the current handbook work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "translation",
+        "editing",
+        "summarization",
+        "extraction"
+      ],
+      "slo_class": "routing",
+      "archive_words": 3700,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The author wants the punctuation and grammar repaired.",
+          "gold": "editing",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The author now wants a list of all the cities in the draft.",
+          "gold": "extraction",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "tool-kickoff",
+      "split": "dev",
+      "family": "tool",
+      "subject": "kickoff",
+      "goal": "Handle the current kickoff work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "mail",
+        "tracker",
+        "ledger",
+        "calendar"
+      ],
+      "slo_class": "routing",
+      "archive_words": 160,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The owner asks us to invite the team to a meeting.",
+          "gold": "calendar",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The owner now asks us to send the client a written reply.",
+          "gold": "mail",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "tool-refund",
+      "split": "heldout",
+      "family": "tool",
+      "subject": "refund",
+      "goal": "Handle the current refund work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "calendar",
+        "mail",
+        "tracker",
+        "ledger"
+      ],
+      "slo_class": "routing",
+      "archive_words": 820,
+      "background_events": 10,
+      "versions": [
+        {
+          "version": 1,
+          "text": "Accounts asks us to record the returned payment in the books.",
+          "gold": "ledger",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "Accounts now asks us to open a work item for the discrepancy.",
+          "gold": "tracker",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "tool-review",
+      "split": "heldout",
+      "family": "tool",
+      "subject": "review",
+      "goal": "Handle the current review work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "ledger",
+        "mail",
+        "calendar",
+        "tracker"
+      ],
+      "slo_class": "routing",
+      "archive_words": 3700,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The coordinator asks us to move the appointment to Friday.",
+          "gold": "calendar",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The coordinator now asks us to forward the signed notes to a supplier.",
+          "gold": "mail",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "retrieval-leave",
+      "split": "dev",
+      "family": "retrieval",
+      "subject": "leave",
+      "goal": "Handle the current leave work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "hr",
+        "runbooks",
+        "contracts",
+        "catalog"
+      ],
+      "slo_class": "routing",
+      "archive_words": 160,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "Personnel needs the paid leave rules.",
+          "gold": "hr",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "Personnel now needs the supplier agreement termination clause.",
+          "gold": "contracts",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "retrieval-migration",
+      "split": "heldout",
+      "family": "retrieval",
+      "subject": "migration",
+      "goal": "Handle the current migration work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "contracts",
+        "runbooks",
+        "hr",
+        "catalog"
+      ],
+      "slo_class": "routing",
+      "archive_words": 820,
+      "background_events": 10,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The analyst needs steps for restoring a broken replica.",
+          "gold": "runbooks",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The analyst now needs the rack dimensions of the replacement device.",
+          "gold": "catalog",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "retrieval-warranty",
+      "split": "heldout",
+      "family": "retrieval",
+      "subject": "warranty",
+      "goal": "Handle the current warranty work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "runbooks",
+        "catalog",
+        "hr",
+        "contracts"
+      ],
+      "slo_class": "routing",
+      "archive_words": 3700,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The buyer needs the liability terms in the signed purchase contract.",
+          "gold": "contracts",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The buyer now needs the rated operating voltage for the device.",
+          "gold": "catalog",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "escalation-arrival",
+      "split": "dev",
+      "family": "escalation",
+      "subject": "arrival",
+      "goal": "Handle the current arrival work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "clarify",
+        "advanced",
+        "human",
+        "basic"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 160,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "Only one parcel number needs looking up.",
+          "gold": "basic",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "Two unlabeled parcels fit the request and the requester must specify one.",
+          "gold": "clarify",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "escalation-forecast",
+      "split": "heldout",
+      "family": "escalation",
+      "subject": "forecast",
+      "goal": "Handle the current forecast work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "clarify",
+        "basic",
+        "human",
+        "advanced"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 820,
+      "background_events": 10,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The task needs reconciliation of two conflicting sales forecasts.",
+          "gold": "advanced",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The supervisor must now give final authorization before publication.",
+          "gold": "human",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "escalation-transfer",
+      "split": "heldout",
+      "family": "escalation",
+      "subject": "transfer",
+      "goal": "Handle the current transfer work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "clarify",
+        "human",
+        "advanced",
+        "basic"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 3700,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The two customer records have the same name and the request lacks an identifier.",
+          "gold": "clarify",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The customer supplied the identifier and only a table lookup remains.",
+          "gold": "basic",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "completion-export",
+      "split": "dev",
+      "family": "completion",
+      "subject": "export",
+      "goal": "Handle the current export work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "working",
+        "done",
+        "blocked",
+        "failed"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 160,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The worker is still copying the final batch.",
+          "gold": "working",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The export has finished and the verifier confirmed every record.",
+          "gold": "done",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "completion-delivery",
+      "split": "heldout",
+      "family": "completion",
+      "subject": "delivery",
+      "goal": "Handle the current delivery work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "blocked",
+        "failed",
+        "done",
+        "working"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 820,
+      "background_events": 10,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The acceptance receipt confirms that the requested package arrived.",
+          "gold": "done",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The auditor withdrew that receipt. Delivery was permanently rejected and retries are exhausted.",
+          "gold": "failed",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "completion-filing",
+      "split": "heldout",
+      "family": "completion",
+      "subject": "filing",
+      "goal": "Handle the current filing work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "working",
+        "failed",
+        "blocked",
+        "done"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 3700,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The analyst cannot file until the owner supplies a required attachment.",
+          "gold": "blocked",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The owner supplied the attachment and the filing job is running.",
+          "gold": "working",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "next_action-bundle",
+      "split": "dev",
+      "family": "next_action",
+      "subject": "bundle",
+      "goal": "Handle the current bundle work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "verify",
+        "retry",
+        "release",
+        "request_input"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 160,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The build succeeded. The acceptance check has not run.",
+          "gold": "verify",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The acceptance check succeeded and the owner approved sending the bundle.",
+          "gold": "release",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "next_action-release",
+      "split": "heldout",
+      "family": "next_action",
+      "subject": "release",
+      "goal": "Handle the current release work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "retry",
+        "release",
+        "verify",
+        "request_input"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 820,
+      "background_events": 10,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The build stopped on a transient error and one retry is available.",
+          "gold": "retry",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The retry succeeded and the resulting package awaits its acceptance check.",
+          "gold": "verify",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    },
+    {
+      "trace_id": "next_action-proof",
+      "split": "heldout",
+      "family": "next_action",
+      "subject": "proof",
+      "goal": "Handle the current proof work item.",
+      "constraint": "Use the most recent update for the named work item. Ignore other work items.",
+      "candidate_order": [
+        "retry",
+        "verify",
+        "request_input",
+        "release"
+      ],
+      "slo_class": "workflow",
+      "archive_words": 3700,
+      "background_events": 1,
+      "versions": [
+        {
+          "version": 1,
+          "text": "The destination is unspecified and only the owner can identify it.",
+          "gold": "request_input",
+          "evidence": [
+            "update-1"
+          ],
+          "after": null
+        },
+        {
+          "version": 2,
+          "text": "The owner supplied the destination and approved the already verified proof for delivery.",
+          "gold": "release",
+          "evidence": [
+            "update-2"
+          ],
+          "after": 1
+        }
+      ]
+    }
+  ]
+}

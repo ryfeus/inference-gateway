@@ -1,0 +1,164 @@
+{
+  "manifests": [
+    [
+      "1a2b804c021d5a40dea5e8b9e8097772f0c7c78519faf75e953843ba9a871e3c",
+      "fa0c741a4cb1bfb8efd87e6764cfcff043c72983bcb69c17e5ae4b9943d13ea8"
+    ]
+  ],
+  "sources": [
+    "101dd9d3abaa0037a30ecc5c2fa05ec0f709d0cae6ee025ad056c20a66af6ce6"
+  ],
+  "tokenizer": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "groups": 414,
+  "phase": 23,
+  "date_local": "2026-12-14",
+  "region": "us-west-2",
+  "zone": "us-west-2d",
+  "configuration": {
+    "workers": 2,
+    "instance_type": "g6.2xlarge",
+    "gpu": "NVIDIA L4",
+    "model": "Qwen3-4B-Instruct-2507",
+    "engine": "vLLM 0.35.0",
+    "dtype": "BF16",
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 2048,
+    "block_size": 64,
+    "chunked_prefill": true,
+    "trial_only": true
+  },
+  "contract": "plans/phase23-batching.md",
+  "contract_commit": "cbda6a4",
+  "launcher_commit": "696ebab",
+  "capacity_check_commit": "f7009da",
+  "lifecycle": {
+    "start_utc": [
+      "2026-12-15T01:50:44Z",
+      "2026-12-15T01:50:44Z"
+    ],
+    "launched_utc": [
+      "2026-12-15T01:59:59+00:00",
+      "2026-12-15T01:58:28+00:00"
+    ],
+    "verified_utc": "2026-12-15T04:11:55.251046+00:00",
+    "seconds_through_verification": [
+      7916.251046,
+      8007.251046
+    ],
+    "seconds_from_clock": [
+      8471.251046,
+      8471.251046
+    ],
+    "teardown_requested_utc": "2026-12-15T04:04:29Z",
+    "teardown_complete_utc": "2026-12-15T04:11:36Z",
+    "terminated_instances": 2,
+    "remaining": {
+      "volumes": 0,
+      "groups": 0,
+      "schedules": 0,
+      "policies": 0,
+      "scoped_state": 0
+    },
+    "resources_added": 9,
+    "resources_removed": 9,
+    "work_cutoff_min": 207,
+    "host_shutdown_min_after_boot": 225,
+    "termination_min": 239,
+    "approval_limit_min": 240,
+    "retained": "Private archives and shared lab infrastructure",
+    "capacity": "Both initial requests returned no capacity in us-west-2a. Confirmed zero hosts before resubmitting in us-west-2d. Preserved the original clocks and group. No replacements."
+  },
+  "cost": {
+    "rate_reference": "results/2026-12-14-l4-validation/provenance.json",
+    "basis": "Oregon Linux On-Demand $0.9776 per worker-hour, IPv4 $0.005 per address-hour and 220 GiB gp3 per worker at $0.08/GiB-month using 720 hours. Launch through verified removal is a conservative upper bound. The recorded timers began before EC2 launch.",
+    "worker_hours_upper": 4.423195,
+    "ec2_usd_upper": 4.324115,
+    "ebs_usd_upper": 0.108123,
+    "ipv4_usd_upper": 0.022116,
+    "sum_usd_upper": 4.454354,
+    "original_clocks_usd_upper": 4.739404,
+    "bedrock_usd": 0,
+    "archive_usd": null,
+    "approved_estimate_usd": 8.06
+  },
+  "audit": {
+    "verified_files": [
+      517,
+      75
+    ],
+    "worker_exit_codes": [
+      0,
+      0
+    ],
+    "complete_groups": [
+      48,
+      144,
+      222
+    ],
+    "offers": [
+      864,
+      36864,
+      6534
+    ],
+    "refreshes": 30,
+    "interventions": 144,
+    "preemptions_in_777_observed_intervals": 0,
+    "missing_final_worker_counters": 3,
+    "reason": "Controlled container loss after first output. No inference of missing GPU work.",
+    "paired_repeats": 3
+  },
+  "mlflow": {
+    "experiment": "phase23",
+    "local_only": true,
+    "finished_runs": 130
+  },
+  "methodology_sha256": {
+    "benchmarks/batching_comparison.py": "1a03b011a0aaa89c1ed4725f8a1c6a6ac65dff74046e6fef23964312abc1586a",
+    "benchmarks/batching_evidence.py": "d62a05e4e42b943472086900ceefb4ceeb29db09cf1c6cfdcb7fc41cf7bfa0a2",
+    "benchmarks/batching_observer.py": "a266d80dc0f99c023c2703c0896d1444c6235580968bc52d67d2a5b3d3a3d60e",
+    "benchmarks/batching_report.py": "894cc52b4359e0abe5d25c0765d3a4b0b5a9bc1bbeaecadaec5916938631cac3",
+    "benchmarks/batching_trial.py": "8ed069d667b8abbf2321ea47c3e8bb6656d56ebbbe567afdf5769c17a5c144e2",
+    "benchmarks/cost_archives.py": "6d99307c8579c1624dcd4138ef130e515bfdd2bb834b91e01100023356dad455",
+    "benchmarks/cost_report.py": "fdece31c30756fa78e7d5dbd67bed96072eee21dcf402c3b8b9147c4b3ca0c15",
+    "benchmarks/failover_cases.py": "f56a663bc4e75aa4492f78a69cf80b572b46d5e596f2f83c2bb18ef4a5710d37",
+    "benchmarks/failover_report.py": "924ab4ab5acd12f194bbe9e793059b238366efa4950b8cd046a8f80609dd7b2c",
+    "benchmarks/failover_trial.py": "1004e1d9164f4c0663b579e1c13c37e340cd079ff273f4b26aa51766111eb4cd",
+    "benchmarks/replication_report.py": "2198dae619d5ffe7955514f1b730b2550698c5d221db1256ed51005e4f3545e1",
+    "benchmarks/residency_cases.py": "59118e49a526e3409e4d5f8fe4eb9438aaffae0f979bf27432b9a7488af3245e",
+    "benchmarks/residency_pool.py": "dcc80bb5829a20cd061e2f70e6d34c63bea258c1902183572d0538b34fe4c0b3",
+    "benchmarks/residency_report.py": "999f384a3955773a86f466d708ac48ae0f162d99f07cf723da72f2bbad52afdb",
+    "benchmarks/route_cases.py": "f3b1ade7ed0f1b232df72d164f647312fc7ce5710579135f0f1a3daf6af0615e",
+    "benchmarks/route_report.py": "cb8097fc9190af7b9c4e36101805424b3fc5c0ded8d3c137276aa5054d875bb4",
+    "benchmarks/route_trial.py": "52341b0d05708a714cdb278d6c2de6eb5cde4dcda1d8bf33fe43b7427ba854c7",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "experiments/residency-inputs.json": "ceb9ca02748a1be3b99278b55acdd08ec408e99cc1fc2726e4c95da038ff8dea",
+    "plans/phase23-batching.md": "44719002f0c2a6116b57fe225fbf36bd07af73c57e6277eb49f584f9d9db9b7e",
+    "results/2026-12-12-l4-routing/groups.csv": "da03466bbc1689a2f1558445f01791e0b7a3174b8c2e9d4afd15ef456a26d513",
+    "results/2026-12-13-l4-failover/groups.csv": "df3721f0f5effa0ecb6c23dc47f933e0fecbbf5e1a5c77f2c01badb1e6a0c1b4",
+    "results/2026-12-13-l4-residency/hot.csv": "fc9e248e6d8110b2f4e80c5e0002462a7a437be617428b6ab2d002aafbfcff7c",
+    "results/2026-12-14-l4-validation/provenance.json": "85f0db618ed109f141ba5ba4a960d70d2a853a49432bd244e070d7503a66f8ba",
+    "scripts/lab": "19dfbc031b8668a98413466dfb3800b3b260969f898f2d7fbcebf170305bad1d",
+    "scripts/phase23-trial.sh": "540b9c4c4d3ecd22a420427ec8ce2c487cdad1c87a845680c5e3da3f332df960",
+    "scripts/phase23_plan.py": "cd5b78a45f2ce7ac8301c9e828682ff9036e01811a30240d78368bc52f2a6700",
+    "scripts/run_pair.py": "ffbd591ac095bd9b7c356a7fcc98a278ca7d48a491b7d1ce83b83b0b79202a8f",
+    "serving/models.env": "597bc5f99557f37ab7e1ea7829da0daf5bbfa4bf743a7165f8a03216125f5e9d"
+  },
+  "published_sha256": {
+    "batching.png": "030ed5558191ddce04abad272fedc0a70959b22eec8976f902b72c74b6dbb4ff",
+    "classes.csv": "f46b3618e1a0a091f30977590145ef0e6d6c00a4efa8dabbbda7e1fc636d23f2",
+    "comparisons.csv": "b3168b68bf3364d281d8fa932734fdaa6e5d70d42a2705ab3d46e937df36a91e",
+    "costs.csv": "eb5d652688f4e3b311e10dc616b005a30f00a74f59f655955179ec53bbfc9b49",
+    "failover.csv": "473dadad0f45e13a0ff730dd6452cc84e03ab0966e2c35829ff9f9cca498a9a3",
+    "feedback.csv": "edfb2a138a72ec6cd05bdb3f4b167a20c87d4cf0d3dbe07ec82447a6eaebfe9b",
+    "first_returns.csv": "9604108d2260cc3161d487144fe230ce3783bf420736daf6e38c07f3a07949bc",
+    "loss.csv": "0e76aeded1ab3dd0fab5ad167f8a5c961e2cb3e6767adfd64551c8584c8346e5",
+    "protection.csv": "d95e916c80a0427669918aebbbe147db1a2ceff3b41ccb4279129d126215a163",
+    "report.md": "58808f8d8dbaad2d8b76054daf0aede9d9a818d7d7574853f1c6a292a050de5c",
+    "residency.csv": "89bdc8a7625f7510fafb4e06bc499c5a7181aee7989c32335719d414d22371f2",
+    "routing.csv": "0d91261ae01aed3c77158e17bf9e03044607e195f1bafaf18bbcce94c7b42511",
+    "routing_pooled.csv": "0e1e460232a922bfec7533ee6cdf0220f0608e850feb37e756ad6514ca338ec9",
+    "serial.csv": "3937519d65235234581335c0c596f3627ab8f4597d5366ad2cfd0ddc4f930ab5",
+    "sweeps.csv": "d0a5b3dbfa9c3b9f6e23b62c26a011d2d9dee4e398af852351a11e0f2d94b9f2",
+    "workers.csv": "f514f87ea6322ed0d1950d6d67f8a1f0b0386ccf4bb5ec07b21b14850524b29a"
+  }
+}

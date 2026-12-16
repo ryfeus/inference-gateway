@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export UV_CACHE_DIR="${UV_CACHE_DIR:-$PWD/.uv-cache}"
+export UV_PYTHON_INSTALL_DIR="${UV_PYTHON_INSTALL_DIR:-$PWD/.uv-python}"
+mode="${1:---full}"
+case "$mode" in
+  --fast|--full) ;;
+  *) echo "Usage: ./scripts/verify [--fast|--full]" >&2; exit 2 ;;
+esac
+
+python3 scripts/check_repository_rails.py --development
+uv run --frozen ruff check .
+uv run --frozen ruff format --check .
+uv run --frozen mypy src
+uv run --frozen pytest
+
+if [[ "$mode" == "--full" ]]; then
+    uv build --no-sources
+    terraform fmt -check -recursive infra
+    terraform -chdir=infra/app init -backend=false -input=false -lockfile=readonly
+    terraform -chdir=infra/app validate
+fi

@@ -1,0 +1,5 @@
+mutation,same_handle,registration,common_tokens,original_tokens,new_tokens,elements,changed,max_kv_delta,fresh_vs_full_top,fresh_vs_full_max_abs,stale_vs_full_top,decisions,old_labels,fresh_labels
+unchanged,True,hit,22,22,22,202752,0,0.0,2,0.0,2,2,calendar/create,calendar/create
+append,False,encoded,17,22,29,156672,144474,3.3125,2,0.0011,1,2,calendar/create,mail/create
+edit,False,encoded,9,22,22,82944,74701,1.59375,2,0.0,1,2,calendar/create,calendar/cancel
+prepend,False,encoded,8,22,27,73728,68085,5.3125,2,0.0035,2,2,calendar/create,calendar/create

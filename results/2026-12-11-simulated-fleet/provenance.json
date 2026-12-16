@@ -1,0 +1,537 @@
+{
+  "simulated": true,
+  "physical_workers_launched": 0,
+  "fit": {
+    "prefill": {
+      "4096/0": 794.7904374959762,
+      "4096/3072": 307.5533750015893,
+      "8192/0": 1830.0295834997087,
+      "8192/6144": 638.1300630018814,
+      "16384/0": 4241.355021498748,
+      "16384/12288": 1701.9314165008836,
+      "8192/4096": 1070.0110835023224
+    },
+    "bins": [
+      {
+        "repeat": 0,
+        "width": 1,
+        "n": 1262,
+        "tokens": 9608.5,
+        "p50_ms": 39.463959,
+        "p95_ms": 74.787725
+      },
+      {
+        "repeat": 0,
+        "width": 2,
+        "n": 180,
+        "tokens": 19037.0,
+        "p50_ms": 45.702417,
+        "p95_ms": 83.820275
+      },
+      {
+        "repeat": 0,
+        "width": 4,
+        "n": 355,
+        "tokens": 45756,
+        "p50_ms": 61.64375,
+        "p95_ms": 112.602646
+      },
+      {
+        "repeat": 0,
+        "width": 5,
+        "n": 204,
+        "tokens": 62052.5,
+        "p50_ms": 70.992416,
+        "p95_ms": 472.560137
+      },
+      {
+        "repeat": 0,
+        "width": 6,
+        "n": 24,
+        "tokens": 70254.0,
+        "p50_ms": 83.999313,
+        "p95_ms": 564.735521
+      },
+      {
+        "repeat": 0,
+        "width": 6,
+        "n": 509,
+        "tokens": 78132,
+        "p50_ms": 80.5325,
+        "p95_ms": 118.497417
+      },
+      {
+        "repeat": 0,
+        "width": 7,
+        "n": 182,
+        "tokens": 72329.5,
+        "p50_ms": 75.770083,
+        "p95_ms": 129.709427
+      },
+      {
+        "repeat": 0,
+        "width": 7,
+        "n": 806,
+        "tokens": 78132.5,
+        "p50_ms": 77.321125,
+        "p95_ms": 111.426229
+      },
+      {
+        "repeat": 0,
+        "width": 7,
+        "n": 171,
+        "tokens": 82515,
+        "p50_ms": 82.577958,
+        "p95_ms": 124.121916
+      },
+      {
+        "repeat": 0,
+        "width": 8,
+        "n": 328,
+        "tokens": 79183.0,
+        "p50_ms": 81.101313,
+        "p95_ms": 121.270462
+      },
+      {
+        "repeat": 0,
+        "width": 8,
+        "n": 467,
+        "tokens": 92156,
+        "p50_ms": 87.725875,
+        "p95_ms": 122.371779
+      },
+      {
+        "repeat": 1,
+        "width": 1,
+        "n": 208,
+        "tokens": 10135.5,
+        "p50_ms": 39.699584,
+        "p95_ms": 71.401023
+      },
+      {
+        "repeat": 1,
+        "width": 2,
+        "n": 819,
+        "tokens": 19452,
+        "p50_ms": 45.886333,
+        "p95_ms": 79.591992
+      },
+      {
+        "repeat": 1,
+        "width": 3,
+        "n": 138,
+        "tokens": 35833.0,
+        "p50_ms": 56.117917,
+        "p95_ms": 92.800586
+      },
+      {
+        "repeat": 1,
+        "width": 5,
+        "n": 518,
+        "tokens": 61953.5,
+        "p50_ms": 71.033854,
+        "p95_ms": 117.78491
+      },
+      {
+        "repeat": 1,
+        "width": 6,
+        "n": 22,
+        "tokens": 59419.0,
+        "p50_ms": 429.217854,
+        "p95_ms": 641.14574
+      },
+      {
+        "repeat": 1,
+        "width": 6,
+        "n": 48,
+        "tokens": 69372.5,
+        "p50_ms": 79.797187,
+        "p95_ms": 524.921754
+      },
+      {
+        "repeat": 1,
+        "width": 6,
+        "n": 498,
+        "tokens": 77498.5,
+        "p50_ms": 70.565146,
+        "p95_ms": 108.757025
+      },
+      {
+        "repeat": 1,
+        "width": 7,
+        "n": 159,
+        "tokens": 69377,
+        "p50_ms": 75.387041,
+        "p95_ms": 120.92585
+      },
+      {
+        "repeat": 1,
+        "width": 7,
+        "n": 1495,
+        "tokens": 77658,
+        "p50_ms": 79.327292,
+        "p95_ms": 118.520983
+      },
+      {
+        "repeat": 1,
+        "width": 7,
+        "n": 114,
+        "tokens": 82261.0,
+        "p50_ms": 78.184833,
+        "p95_ms": 119.135663
+      },
+      {
+        "repeat": 1,
+        "width": 8,
+        "n": 177,
+        "tokens": 84724,
+        "p50_ms": 84.242,
+        "p95_ms": 127.754351
+      },
+      {
+        "repeat": 2,
+        "width": 1,
+        "n": 1262,
+        "tokens": 9608.5,
+        "p50_ms": 39.474396,
+        "p95_ms": 75.890226
+      },
+      {
+        "repeat": 2,
+        "width": 2,
+        "n": 180,
+        "tokens": 19037.5,
+        "p50_ms": 45.631938,
+        "p95_ms": 81.339234
+      },
+      {
+        "repeat": 2,
+        "width": 4,
+        "n": 356,
+        "tokens": 45754.0,
+        "p50_ms": 61.818729,
+        "p95_ms": 117.82749
+      },
+      {
+        "repeat": 2,
+        "width": 5,
+        "n": 204,
+        "tokens": 62047.5,
+        "p50_ms": 71.193604,
+        "p95_ms": 460.754436
+      },
+      {
+        "repeat": 2,
+        "width": 6,
+        "n": 25,
+        "tokens": 70251,
+        "p50_ms": 80.2505,
+        "p95_ms": 540.387241
+      },
+      {
+        "repeat": 2,
+        "width": 6,
+        "n": 508,
+        "tokens": 78131.0,
+        "p50_ms": 80.464437,
+        "p95_ms": 118.259579
+      },
+      {
+        "repeat": 2,
+        "width": 7,
+        "n": 182,
+        "tokens": 72330.0,
+        "p50_ms": 75.495375,
+        "p95_ms": 136.280808
+      },
+      {
+        "repeat": 2,
+        "width": 7,
+        "n": 805,
+        "tokens": 78135,
+        "p50_ms": 77.167,
+        "p95_ms": 115.939917
+      },
+      {
+        "repeat": 2,
+        "width": 7,
+        "n": 171,
+        "tokens": 82515,
+        "p50_ms": 82.550959,
+        "p95_ms": 118.059187
+      },
+      {
+        "repeat": 2,
+        "width": 8,
+        "n": 328,
+        "tokens": 79183.0,
+        "p50_ms": 80.792021,
+        "p95_ms": 115.962425
+      },
+      {
+        "repeat": 2,
+        "width": 8,
+        "n": 467,
+        "tokens": 92155,
+        "p50_ms": 87.062708,
+        "p95_ms": 117.794887
+      }
+    ],
+    "widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "steps": {
+      "1": [
+        [
+          4101.0,
+          31.87793516634782
+        ],
+        [
+          8442.0,
+          38.31769981564308
+        ],
+        [
+          9216.0,
+          39.106001435025576
+        ],
+        [
+          16896.0,
+          43.35240597507598
+        ]
+      ],
+      "2": [
+        [
+          19037.5,
+          45.702417
+        ]
+      ],
+      "3": [
+        [
+          35833.0,
+          56.117917
+        ]
+      ],
+      "4": [
+        [
+          45755.0,
+          61.7312395
+        ]
+      ],
+      "5": [
+        [
+          62047.5,
+          71.033854
+        ]
+      ],
+      "6": [
+        [
+          78131.0,
+          80.464437
+        ]
+      ],
+      "7": [
+        [
+          72329.5,
+          75.495375
+        ],
+        [
+          78132.5,
+          77.321125
+        ],
+        [
+          82515,
+          82.550959
+        ]
+      ],
+      "8": [
+        [
+          79183.0,
+          80.946667
+        ],
+        [
+          84724,
+          84.242
+        ],
+        [
+          92155.5,
+          87.39429150000001
+        ]
+      ]
+    },
+    "state_unit": 18432,
+    "encodes": [
+      [
+        1037,
+        122.44006500003479
+      ],
+      [
+        4109,
+        645.895385499955
+      ],
+      [
+        8205,
+        1772.2706289999905
+      ],
+      [
+        16397,
+        4736.567970000067
+      ]
+    ],
+    "queries": {
+      "1037": {
+        "1": 49.49866600003361,
+        "4": 59.371459000033155
+      },
+      "4109": {
+        "1": 49.77517300000045,
+        "4": 76.81394000002228
+      }
+    },
+    "kv_unit": 147456,
+    "read_ms": {
+      "gen": 7.592103878657023e-08,
+      "dec": 1.3335575378862338e-07
+    },
+    "write_ms": {
+      "gen": 7.614923185772366e-08,
+      "dec": 1.3738178420892088e-07
+    },
+    "state_proxy": {
+      "short": 64,
+      "long": 1776,
+      "extra": 54
+    }
+  },
+  "inputs_sha256": {
+    "results/2026-12-09-l4-scheduling/calibration.csv": "a43a68db3c0370d865b0e71a38c4f3232bdd4e5646a93d2d65eb06998abe4fbb",
+    "results/2026-12-10-l4-state-reuse/registrations.csv": "8cde5a56302214e10c1ffe931fd6ca23e1406ab366800c1dc3cc1dd03ae79bec",
+    "results/2026-12-11-l4-decision-scheduling/calibration.csv": "9a5f737c511f77c032b358378fda2ae0797a3758d98c23ea7a9bcf8a975966fc",
+    "results/2026-12-11-l4-cache-pressure/tiers.csv": "92f6160f546baa17375241f194532ffec3c29c54d5b2f532d1030647aa9c0de8",
+    "results/2026-12-11-l4-trace-replay/decisions.csv": "ca87eb32e021d9b2cbf361df4130135ca6ba2aa0929c0c01a8c3fa1ef6613298",
+    "results/2026-12-10-l4-overload/requests.csv": "ac983de20a2ffe50bd8a20cd290fb797b1a15a701c73e2a0765856f8a106e4d0",
+    "results/2026-12-10-l4-overload/repeats.csv": "2512b742f7a98b6a34df505a41b12426ce8b6560bc1048d12ef871107eb09b99",
+    "results/2026-12-11-l4-decision-scheduling/blocking.csv": "cc668d1bb151d9a6c0e8ed7d9e8bfdcb329f08449c68dad342a54fe271ac6312",
+    "results/2026-12-11-l4-decision-scheduling/runs.csv": "4742c63160d881eb2926c946b5a503631683a6e4410cc815d8f1738315147256",
+    "results/2026-12-11-l4-decision-scheduling/offers.csv": "5194f9b9d4527782c95644a1382cf7bffc4fbcd045d505d846ce3eecb3d79d85",
+    "experiments/agent-replay-v1.json": "571c1b846f3c5c6a480ebe1b4978e3719c76e103638732e7f36d4680446b5058",
+    "experiments/scheduling.json": "e95536752364ab049fbaf401f7cc89d06578d25669209302ec07980597b90289",
+    "experiments/overload.json": "516c7e421d9c5ba0289f35a80b81168ff1db37886e8074c4ef527310f0ff2b7b",
+    "serving/models.env": "597bc5f99557f37ab7e1ea7829da0daf5bbfa4bf743a7165f8a03216125f5e9d",
+    "experiments/fleet-anchors.json": "b7c64d32902879c474e67a0624fc2047fe72b4c288ce71f774336a07fc83f00d",
+    "experiments/fleet.json": "e8839702f7bf27d2e74d4179aa0a6e354b00083ce1623b741b24b05639b57f9d",
+    "benchmarks/fleet_calibration.py": "479a75706acc47a155bda64d26198dfcfae7ba4fc1ff5a1d2b36c84c2ab34299",
+    "benchmarks/fleet_sim.py": "87fe88666407a70f977b9fc2ea0ac0bc06316ef08ad1e2d4af0fc8dbf6b62a6d",
+    "benchmarks/fleet_workloads.py": "72133188de390371037b232b06ad937a6bf51ca27d567157feff3424253bcc74",
+    "benchmarks/fleet_report.py": "435a98db350fffaa60e00ab249243a3f5ce8aba7b0d4204453280615acf00c90",
+    "benchmarks/dispatch_cases.py": "a7f173a07edaa1c9b54443b9fd4991df232579ccefbdf1f68bc6d413dd05490e",
+    "benchmarks/trace_cases.py": "c6cbc1b5c6517f508c69b7562dc633582a55f3db775d529cc26ac3493a3babb7",
+    "benchmarks/overload.py": "051a895dcca9d01f79b4aed42fc86939cef171d4091966ba23204e08856ec9fe",
+    "benchmarks/scheduling.py": "a697f3c163d111cc1240183d2da8dab1350ef7b39185d03fb70a9cb9af07d304",
+    "benchmarks/report.py": "d87482580181fd6ed4acdd942b6af8a2a1d34fb6787d8f3835f82b67dbb8c3ca"
+  },
+  "config": {
+    "version": 1,
+    "workers": 4,
+    "step_tokens": 2048,
+    "max_streams": 8,
+    "decision_batch": 4,
+    "collect_ms": 4,
+    "queue_limit": 12,
+    "causal_slots": 76800,
+    "frozen_mib": 256,
+    "host_multiple": 2,
+    "link_gbps": 25,
+    "link_latency_ms": 0.25,
+    "switch_ms": 2000,
+    "usd_per_worker_hour": 0.9776,
+    "policies": [
+      "round_robin",
+      "fewest",
+      "least_work",
+      "locality",
+      "priority",
+      "predicted",
+      "replicate"
+    ],
+    "scenarios": {
+      "base": {},
+      "lighter": {
+        "spacing": 2
+      },
+      "heavier": {
+        "spacing": 0.5
+      },
+      "unique": {
+        "unique": true
+      },
+      "hot": {
+        "hot": true
+      },
+      "half_cache": {
+        "capacity": 0.5
+      },
+      "no_host": {
+        "host_multiple": 0
+      },
+      "slow_link": {
+        "link_gbps": 5
+      },
+      "fast_link": {
+        "link_gbps": 100
+      },
+      "fast_service": {
+        "scale": 0.8
+      },
+      "slow_service": {
+        "scale": 1.2
+      },
+      "two_workers": {
+        "workers": 2
+      }
+    },
+    "decision_groups": 4,
+    "group_orders": [
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ]
+    ],
+    "group_gap_ms": 7,
+    "generation_speedup": 3,
+    "mix_gap_ms": 12000,
+    "switch_costs_ms": [
+      0,
+      2000,
+      20000
+    ],
+    "limits": {
+      "median_ape_pct": 20,
+      "mean_attainment_pp": 10
+    }
+  },
+  "raw_outcomes_sha256": "03e2ce95669cf772707e0c7169df603c47f8cda511919f515937428b0d79d09f",
+  "simulations": 738,
+  "track_runs": 756,
+  "offers": 236088
+}

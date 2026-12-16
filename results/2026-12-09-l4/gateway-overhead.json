@@ -1,0 +1,23 @@
+{
+  "paired-decision-1": {
+    "pairs": 8,
+    "direct_latency_ms_median": 55.03867949983032,
+    "gateway_latency_ms_median": 57.01056200018684,
+    "paired_delta_latency_ms_median": 1.928002000113338
+  },
+  "paired-decision-2": {
+    "pairs": 8,
+    "direct_latency_ms_median": 102.58847699992657,
+    "gateway_latency_ms_median": 103.98929149982905,
+    "paired_delta_latency_ms_median": 1.904546499645221
+  },
+  "paired-generation-96": {
+    "pairs": 8,
+    "direct_latency_ms_median": 1080.8598130001883,
+    "gateway_latency_ms_median": 1082.3597834998964,
+    "paired_delta_latency_ms_median": 1.392528999986098,
+    "direct_ttft_ms_median": 51.6273185000955,
+    "gateway_ttft_ms_median": 53.073294500109114,
+    "paired_delta_ttft_ms_median": 1.3874094995571795
+  }
+}
