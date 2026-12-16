@@ -4,6 +4,8 @@
 
 This is a research gateway and a course in measuring inference systems. The experiments cover streaming generation, typed decisions, cache reuse, placement across GPUs and fleet simulation. The [39 reports](results/README.md#experiment-directory) include the cases where a policy failed.
 
+Reading *The model is the easy part*? [Find the evidence for each section](docs/article-evidence.md), check the two-L4 admission counts and locate the code behind the examples.
+
 ![Timely delivery and recovery under six admission policies](results/2026-12-10-l4-overload/attainment-and-recovery.png)
 
 ## Start on a laptop
